@@ -1,0 +1,42 @@
+<?php
+defined('BASEPATH') || exit('No direct script access allowed');
+
+abstract class Base_Controller extends CI_Controller
+{
+
+    public $pronero;
+    public function __construct()
+    {
+        parent::__construct();
+        $this->pronero = new SPS\Pronero('c081547e59a076e978ea9a6bac147a0c');
+    }
+
+    public  function media_download($folder = "")
+    {
+        if (!empty($_GET['file_name'])) {
+            $file_name = $_GET['file_name'];
+            $this->load->helper('download');
+            $path = config_item('media_path') . DIRECTORY_SEPARATOR;
+            if (!empty($folder)) {
+                $path .= $folder . '/' . $file_name;
+            } else {
+                $path .= $file_name;
+            }
+            if (file_exists($path)) {
+                force_download($path, null);
+            } else {
+                debug($file_name . ' not found');
+            }
+        }
+    }
+
+
+    protected function loadCommonData($page_name)
+    {
+        $cms = get_row('cms', array('page_name' => $page_name));
+        $data['cms'] = $cms;
+        $data['menu'] = $cms->menu;
+        $data['aLinks'] = $this->oMainModel->module(MODULE_LINKS)->all();
+        return $data;
+    }
+}
