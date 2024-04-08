@@ -1,0 +1,33 @@
+<?php
+
+require_once 'modules.php';
+
+const FILE_FORMAT = 'jpg|jpeg|png|gif|bmp|pdf|docx|doc';
+const DEFAULT_MEDIA_DIR = 'content';
+
+const GALLERY_CATEGORY = [
+    "academic_and_infrastructure" => 'Academic and Infrastructure',
+    "college_activity" => 'College Activity',
+    "department_activity" => "Department Activity",
+    "nss" => 'NSS',
+    "sports" => 'Sports',
+    "yoga" => 'Yoga',
+    'library' => 'Library'
+];
+
+const RESETABLE_TABLES = [
+    "banner", "career", "download", "enquiry", "gallery", "facility",
+    "job_application", "subscriber", "post_category", "post",
+    "page_component", "topper", "testimonial", "user_permission"
+];
+
+const BUTTON_DELETE = 'Delete';
+const BUTTON_EDIT = 'Edit';
+const BUTTON_SAVE = 'Save';
+const BUTTON_CANCEL = 'Cancel';
+const BUTTON_CLOSE = 'Close';
+const CONTROL_LABEL = 'col-md-3 control-label';
+const SERVICE_UNAVAILABLE = 'HTTP/1.1 503 Service Unavailable.';
+const STATUS = 'status';
+const IS_ERROR = 'is_error';
+const MEDIA_IQAC='media/iqac/';

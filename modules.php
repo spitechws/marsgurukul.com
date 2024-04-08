@@ -1,0 +1,39 @@
+<?php
+
+/************
+Modules
+***************/
+const MODULE_CMS= 'admin_cms';
+const MODULE_CUSTOM= 'admin_custom';
+const MODULE_TESTIMONIALS= 'admin_testimonial';
+const MODULE_PDF_UPLOADS= 'admin_uploads';
+const MODULE_SUCCESS_STORY= 'admin_success_story';
+const MODULE_POST= 'admin_post';
+const MODULE_GALLERY= 'admin_gallery';
+const MODULE_AWARDS= 'admin_awards';
+const MODULE_LINKS= 'admin_links';
+const MODULE_ANNOUNCEMENT= 'admin_announcement';
+const MODULE_IQAC= 'admin_iqac';
+const MODULE_DEPARTMENT= 'admin_department';
+const MODULE_DEPARTMENTAL_CONTACTS= 'admin_contact';
+const MODULE_TOP_FACULTY= 'admin_top_faculty';
+
+/************
+Routes
+***************/
+const MODULES = [
+    MODULE_CMS =>1,
+    MODULE_CUSTOM =>2,
+    MODULE_TESTIMONIALS =>7,
+    MODULE_PDF_UPLOADS =>16,
+    MODULE_SUCCESS_STORY =>20,
+    MODULE_POST =>25,
+    MODULE_GALLERY =>31,
+    MODULE_AWARDS =>33,
+    MODULE_LINKS =>36,
+    MODULE_ANNOUNCEMENT =>37,
+    MODULE_IQAC =>39,
+    MODULE_DEPARTMENT =>40,
+    MODULE_DEPARTMENTAL_CONTACTS =>41,
+    MODULE_TOP_FACULTY =>42,
+];
