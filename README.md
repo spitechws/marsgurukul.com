@@ -1,1 +1,0 @@
-# marsgurukul.com
