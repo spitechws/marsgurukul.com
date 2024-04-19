@@ -304,7 +304,7 @@ INSERT INTO `config` (`id`, `name`, `value`) VALUES
 (18, 'bulk_sms_param4', ''),
 (19, 'bulk_sms_param5', 'fdsfds'),
 (20, 'bulk_sms_param6', 'fdsfds'),
-(21, 'site_assets', 'assets-site'),
+(21, 'siteAsset', 'assets-site'),
 (27, 'version', '1.0.1'),
 (28, 'language', 'english'),
 (29, 'facebook', 'https://www.facebook.com/'),

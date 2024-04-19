@@ -1,10 +1,10 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-define('BASE_URL', 'http://localhost:8001/dlscollege.in/');
+define('BASE_URL', 'http://localhost/projects/php7/marsgurukul.com/');
 //---database settings-------
-define('APP_DB_HOST', 'db');
-define('APP_DB_NAME', 'dlscollege');
+define('APP_DB_HOST', 'localhost');
+define('APP_DB_NAME', 'marsgurukul');
 define('APP_DB_USER', 'root');
-define('APP_DB_PASS', 'test');
+define('APP_DB_PASS', '080589');
 define('APP_DB_PORT', 3307);

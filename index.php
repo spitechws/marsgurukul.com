@@ -16,6 +16,7 @@ if ($server == "localhost") {
     define('ENVIRONMENT', 'production');
 }
 
+
 /*
  * ---------------------------------------------------------------
  * SYSTEM DIRECTORY NAME
