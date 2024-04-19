@@ -1,0 +1,97 @@
+<?php
+
+class Admin_gallery extends Admin_Controller
+{
+
+    const TITLE = 'Gallery';
+    const VIEW_FOLDER = 'gallery';
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->load->model(self::TITLE . '_model', 'oMainModel');
+        $this->oMainModel->init($this, MODULE_GALLERY);
+    }
+
+    public function index()
+    {
+        $data['aGrid'] = $this->oMainModel->list();
+        $data['moduleUrl'] = $this->getModuleUrl();
+        $data['title'] = self::TITLE;
+        $data['breadcrumb'] = ['' => self::TITLE];
+        loadAdminView(self::VIEW_FOLDER . '/index', $data);
+        hide_message();
+    }
+
+    public function add($editId = 0)
+    {
+        if (isset($_POST['submitform'])) {
+            $response = $this->oMainModel->add();
+            if ($response['is_error'] == 0) {
+                set_message('Gallery saved successfully');
+                redirect($this->getModuleUrl());
+            } else {
+                set_message($response['msg'], 'e');
+            }
+        }
+        $data['aContentInfo'] = $this->oMainModel->details(['id' => $editId]);
+        $data['moduleUrl'] = $this->getModuleUrl();
+        $data['title'] = self::TITLE;
+        $data['breadcrumb'] = [$this->getModuleUrl() => self::TITLE, '' => 'Manage'];
+        loadAdminView(self::VIEW_FOLDER . '/form', $data);
+    }
+
+    public function add_image($gallery_id = 0)
+    {
+        $aContentInfo = get_row('content', array("id" => $gallery_id));
+        if (!isset($aContentInfo->id)) {
+            set_message('Selected gallery does not exist.', 'e');
+            redirect($this->getModuleUrl());
+        }
+        if (isset($_POST['submitform'])) {
+            $response = $this->oMainModel->addImage();
+            if (!$response[IS_ERROR]) {
+                set_message('Gallery image saved successfully');
+                redirect($this->getModuleUrl());
+            } else {
+                set_message($response['msg'], 'e');
+            }
+        }
+        $data['aGallery'] = $aContentInfo;
+        $data['moduleUrl'] = $this->getModuleUrl();
+        $data['title'] = "Add Image : " . $aContentInfo->title;
+        $data['breadcrumb'] = [$this->getModuleUrl() => self::TITLE, '' => 'Add Images to Gallery'];
+        loadAdminView(self::VIEW_FOLDER . '/image-form', $data);
+    }
+
+    public function delete($delete_id = 0)
+    {
+        $row = get_row('content', ['id' => $delete_id]);
+        if (isset($row->id)) {
+            $aGalleryImages = get_rows('content', ['parent_id' => $delete_id]);
+            foreach ($aGalleryImages as $row) {
+                if (!empty($row->image)) {
+                    $path = config_item('media_path') . DIRECTORY_SEPARATOR . 'content/' . $row->image;
+                    @unlink($path);
+                }
+            }
+            $this->oMainModel->delete(['parent_id' => $delete_id]);
+            $this->oMainModel->delete(['id' => $delete_id]);
+        }
+        set_message('Gallery deleted successfully');
+        redirect($this->getModuleUrl());
+    }
+
+    //------------Ajax Methods----------
+
+    public function delete_img()
+    {
+        $aWhere = ['id' => $_POST['rowId']];
+        $row = get_row('content', $aWhere);
+        if (!empty($row->image)) {
+            $path = config_item('media_path') . DIRECTORY_SEPARATOR . 'content/' . $row->image;
+            @unlink($path);
+            $this->oMainModel->delete($aWhere);
+        }
+    }
+}
