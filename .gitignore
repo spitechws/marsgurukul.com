@@ -24,3 +24,5 @@ bin-release/
 
 !media/.keep
 .scannerwork
+
+vendor

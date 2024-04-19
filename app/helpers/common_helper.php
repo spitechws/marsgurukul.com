@@ -452,9 +452,13 @@ function admin_url()
     return base_url() . 'admin/';
 }
 
-function site_assets()
+function siteAsset($url = '')
 {
-    return base_url() . 'theme/' . config_item('site_theme') . '/assets/';
+    $theme = 'theme/' . config_item('site_theme') . '/assets/';
+    if (!empty($url)) {
+        $theme .= $url;
+    }
+    return base_url($theme);
 }
 
 function checkTheme()

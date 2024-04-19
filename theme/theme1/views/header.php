@@ -12,18 +12,26 @@
     <!-- Place favicon.ico in the root directory -->
 
     <!-- CSS here -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.min.css">
-    <link rel="stylesheet" href="css/aos.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-    <link rel="stylesheet" href="css/icofont.min.css">
-    <link rel="stylesheet" href="css/slick.css">
-    <link rel="stylesheet" href="css/custom.css">
-    <link rel="stylesheet" href="css/swiper-bundle.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/owl.carousel.css">
-    <link rel="stylesheet" href="css/owl.theme.green.css">
-    <!-- <link rel="stylesheet" href="css/lightbox.min.css"> -->
+    <?php
+    $css = [
+        'css/bootstrap.min.css',
+        'css/animate.min.css',
+        'css/aos.min.css',
+        "css/magnific-popup.css",
+        "css/icofont.min.css",
+        "css/slick.css",
+        "css/custom.css",
+        "css/swiper-bundle.min.css",
+        "css/style.css",
+        "css/owl.carousel.css",
+        "css/owl.theme.green.css"
+    ];
+    foreach ($css as $link) {
+    ?>
+        <link rel="stylesheet" href="<?php echo siteAsset($link) ?>">
+    <?php
+    }
+    ?>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" />
     <script src="https://kit.fontawesome.com/dd6927e325.js" crossorigin="anonymous"></script>
@@ -40,8 +48,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
     <!-- Start WOWSlider.com HEAD section -->
-    <link rel="stylesheet" type="text/css" href="engine1/style.css" />
-    <script type="text/javascript" src="engine1/jquery.js"></script>
+    <link rel="stylesheet" type="text/css" href="<?php echo siteAsset('engine1/style.css')?>" />
+    <script type="text/javascript" src="<?php echo siteAsset('engine1/jquery.js')?>"></script>
     <!-- End WOWSlider.com HEAD section -->
 
 </head>
