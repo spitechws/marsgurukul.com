@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: db
--- Generation Time: Feb 08, 2024 at 03:28 PM
--- Server version: 8.3.0
--- PHP Version: 8.2.8
+-- Host: 127.0.0.1:3306
+-- Generation Time: Apr 19, 2024 at 04:51 AM
+-- Server version: 10.11.7-MariaDB-cll-lve
+-- PHP Version: 7.2.34
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `dlscollege`
+-- Database: `u440197273_marsgurukul`
 --
 
 -- --------------------------------------------------------
@@ -28,21 +28,21 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `career` (
-  `career_id` int NOT NULL,
-  `job_title` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `job_description` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `posts` int DEFAULT NULL,
-  `status` int NOT NULL DEFAULT '1' COMMENT '0=Inactive,1=Active',
-  `salary` int NOT NULL DEFAULT '0',
-  `location` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
-  `sequence_no` int NOT NULL DEFAULT '1',
+  `career_id` int(11) NOT NULL,
+  `job_title` varchar(300) DEFAULT NULL,
+  `job_description` mediumtext DEFAULT NULL,
+  `posts` int(11) DEFAULT NULL,
+  `status` int(11) NOT NULL DEFAULT 1 COMMENT '0=Inactive,1=Active',
+  `salary` int(11) NOT NULL DEFAULT 0,
+  `location` varchar(100) NOT NULL DEFAULT '',
+  `sequence_no` int(11) NOT NULL DEFAULT 1,
   `created_date` datetime NOT NULL,
-  `created_by` int DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
   `edited_date` datetime NOT NULL,
-  `edited_by` int DEFAULT NULL,
-  `job_type` int DEFAULT '0',
-  `work_mode` int DEFAULT '0',
-  `hr_contact` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT ''
+  `edited_by` int(11) DEFAULT NULL,
+  `job_type` int(11) DEFAULT 0,
+  `work_mode` int(11) DEFAULT 0,
+  `hr_contact` varchar(100) DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -52,14 +52,14 @@ CREATE TABLE `career` (
 --
 
 CREATE TABLE `category` (
-  `id` int NOT NULL,
-  `module_id` int DEFAULT NULL,
-  `category` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `slug` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `module_id` int(11) DEFAULT NULL,
+  `category` varchar(150) DEFAULT NULL,
+  `slug` varchar(150) DEFAULT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int NOT NULL DEFAULT '1',
+  `created_by` int(11) NOT NULL DEFAULT 1,
   `edited_date` datetime NOT NULL,
-  `edited_by` int DEFAULT NULL
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -76,21 +76,21 @@ INSERT INTO `category` (`id`, `module_id`, `category`, `slug`, `created_date`, `
 --
 
 CREATE TABLE `cms` (
-  `cms_id` int NOT NULL,
-  `page_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `page_title` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `page_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `short_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `cms_id` int(11) NOT NULL,
+  `page_name` varchar(100) DEFAULT NULL,
+  `page_title` mediumtext DEFAULT NULL,
+  `image` varchar(255) DEFAULT NULL,
+  `page_content` mediumtext DEFAULT NULL,
+  `short_content` text DEFAULT NULL,
   `created_date` datetime NOT NULL,
   `edited_date` datetime NOT NULL,
-  `created_by` int NOT NULL,
+  `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `meta_keywords` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `meta_description` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `meta_robots` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'index,follow',
-  `sequence_no` int NOT NULL DEFAULT '1',
-  `menu` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL
+  `meta_keywords` mediumtext DEFAULT NULL,
+  `meta_description` mediumtext DEFAULT NULL,
+  `meta_robots` varchar(100) NOT NULL DEFAULT 'index,follow',
+  `sequence_no` int(11) NOT NULL DEFAULT 1,
+  `menu` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -259,15 +259,15 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 --
 
 CREATE TABLE `comments` (
-  `comment_id` int NOT NULL,
-  `title` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `post_id` int NOT NULL,
-  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `web_user_id` int NOT NULL COMMENT 'pk of web user table',
+  `comment_id` int(11) NOT NULL,
+  `title` text NOT NULL,
+  `post_id` int(11) NOT NULL,
+  `content` text NOT NULL,
+  `web_user_id` int(11) NOT NULL COMMENT 'pk of web user table',
   `created_date` datetime NOT NULL,
   `edited_date` datetime NOT NULL,
-  `created_by` int NOT NULL,
-  `edited_by` int DEFAULT NULL
+  `created_by` int(11) NOT NULL,
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -277,9 +277,9 @@ CREATE TABLE `comments` (
 --
 
 CREATE TABLE `config` (
-  `id` int NOT NULL,
-  `name` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `value` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci
+  `id` int(11) NOT NULL,
+  `name` varchar(300) NOT NULL,
+  `value` mediumtext DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -287,9 +287,9 @@ CREATE TABLE `config` (
 --
 
 INSERT INTO `config` (`id`, `name`, `value`) VALUES
-(1, 'site_name', 'DLS College'),
-(2, 'site_url', 'http://aareality.in/'),
-(3, 'site_email', 'info@dlscollege.in'),
+(1, 'site_name', 'marsgurukul'),
+(2, 'site_url', 'https://marsgurukul.com/'),
+(3, 'site_email', 'info@marsgurukul.com'),
 (7, 'date_format', NULL),
 (8, 'site_logo', 'dls-logo.png'),
 (9, 'site_favicon', 'sonkar_college1.png'),
@@ -324,7 +324,7 @@ INSERT INTO `config` (`id`, `name`, `value`) VALUES
 (47, 'is_multilingual', '0'),
 (48, 'is_suspended', '0'),
 (49, 'is_underconstruction', '0'),
-(50, 'site_theme', 'theme2'),
+(50, 'site_theme', 'theme1'),
 (51, 'datetime_format', NULL),
 (52, 'logo_height', '80'),
 (53, 'logo_width', '150'),
@@ -346,18 +346,18 @@ INSERT INTO `config` (`id`, `name`, `value`) VALUES
 --
 
 CREATE TABLE `contact` (
-  `id` int NOT NULL,
-  `department` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `designation` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `qualification` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `photo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `category` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `mobile` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `department` varchar(50) DEFAULT NULL,
+  `designation` varchar(50) DEFAULT NULL,
+  `qualification` varchar(50) DEFAULT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `photo` text DEFAULT NULL,
+  `category` varchar(300) DEFAULT NULL,
+  `mobile` varchar(20) DEFAULT NULL,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int DEFAULT NULL,
-  `edited_by` int DEFAULT NULL
+  `created_by` int(11) DEFAULT NULL,
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -376,18 +376,18 @@ INSERT INTO `contact` (`id`, `department`, `designation`, `qualification`, `name
 --
 
 CREATE TABLE `content` (
-  `id` int NOT NULL,
-  `parent_id` int NOT NULL DEFAULT '0',
-  `module_id` int DEFAULT NULL,
-  `category_id` int NOT NULL DEFAULT '0',
-  `title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `image` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `slug` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `short_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `long_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `id` int(11) NOT NULL,
+  `parent_id` int(11) NOT NULL DEFAULT 0,
+  `module_id` int(11) DEFAULT NULL,
+  `category_id` int(11) NOT NULL DEFAULT 0,
+  `title` varchar(150) DEFAULT NULL,
+  `image` text DEFAULT NULL,
+  `slug` varchar(150) DEFAULT NULL,
+  `short_content` mediumtext DEFAULT NULL,
+  `long_content` text DEFAULT NULL,
   `date` date DEFAULT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int NOT NULL,
+  `created_by` int(11) NOT NULL,
   `edited_date` datetime NOT NULL,
   `edited_by` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
@@ -424,16 +424,16 @@ INSERT INTO `content` (`id`, `parent_id`, `module_id`, `category_id`, `title`, `
 --
 
 CREATE TABLE `department` (
-  `id` int NOT NULL,
-  `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `vision` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `facilities` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `courses` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `id` int(11) NOT NULL,
+  `name` varchar(100) DEFAULT NULL,
+  `vision` text DEFAULT NULL,
+  `facilities` text DEFAULT NULL,
+  `courses` text DEFAULT NULL,
   `created_date` datetime NOT NULL,
   `edited_date` datetime NOT NULL,
-  `created_by` int NOT NULL,
+  `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `sequence_no` int NOT NULL DEFAULT '1'
+  `sequence_no` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -450,13 +450,13 @@ INSERT INTO `department` (`id`, `name`, `vision`, `facilities`, `courses`, `crea
 --
 
 CREATE TABLE `iqac_meetings` (
-  `id` int NOT NULL,
-  `composition` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `no_of_meeting` int DEFAULT NULL,
+  `id` int(11) NOT NULL,
+  `composition` varchar(50) DEFAULT NULL,
+  `no_of_meeting` int(11) DEFAULT NULL,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int DEFAULT NULL,
-  `edited_by` int DEFAULT NULL
+  `created_by` int(11) DEFAULT NULL,
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -473,12 +473,12 @@ INSERT INTO `iqac_meetings` (`id`, `composition`, `no_of_meeting`, `edited_date`
 --
 
 CREATE TABLE `job_application` (
-  `application_id` int NOT NULL,
-  `career_id` int DEFAULT NULL,
-  `name` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `mobile` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `email` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `resume` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `application_id` int(11) NOT NULL,
+  `career_id` int(11) DEFAULT NULL,
+  `name` varchar(250) DEFAULT NULL,
+  `mobile` varchar(100) DEFAULT NULL,
+  `email` varchar(250) DEFAULT NULL,
+  `resume` mediumtext DEFAULT NULL,
   `created_date` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
@@ -489,13 +489,13 @@ CREATE TABLE `job_application` (
 --
 
 CREATE TABLE `media` (
-  `id` int NOT NULL,
-  `file` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `content_id` int NOT NULL,
+  `id` int(11) NOT NULL,
+  `file` mediumtext DEFAULT NULL,
+  `content_id` int(11) NOT NULL,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int DEFAULT NULL,
-  `edited_by` int DEFAULT NULL
+  `created_by` int(11) DEFAULT NULL,
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -505,20 +505,20 @@ CREATE TABLE `media` (
 --
 
 CREATE TABLE `message_templates` (
-  `template_id` int NOT NULL,
-  `template` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `subject` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `from_name` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `from_email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `bcc` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `cc` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `message` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `type` enum('sms','email') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'sms',
-  `sequence_id` int DEFAULT NULL,
-  `created_by` int DEFAULT NULL,
+  `template_id` int(11) NOT NULL,
+  `template` varchar(300) NOT NULL,
+  `subject` mediumtext NOT NULL,
+  `from_name` varchar(300) NOT NULL,
+  `from_email` varchar(100) NOT NULL,
+  `bcc` varchar(100) NOT NULL,
+  `cc` varchar(100) NOT NULL,
+  `message` mediumtext NOT NULL,
+  `type` enum('sms','email') NOT NULL DEFAULT 'sms',
+  `sequence_id` int(11) DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
   `created_date` date DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `edited_by` int DEFAULT NULL
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -535,17 +535,17 @@ INSERT INTO `message_templates` (`template_id`, `template`, `subject`, `from_nam
 --
 
 CREATE TABLE `modules` (
-  `id` int NOT NULL,
-  `group_id` int NOT NULL,
-  `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `display_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `url` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `icon` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'glyphicon glyphicon-th',
-  `status` int NOT NULL DEFAULT '1',
+  `id` int(11) NOT NULL,
+  `group_id` int(11) NOT NULL,
+  `title` varchar(200) NOT NULL,
+  `display_name` varchar(50) NOT NULL,
+  `url` text NOT NULL,
+  `icon` varchar(200) NOT NULL DEFAULT 'glyphicon glyphicon-th',
+  `status` int(11) NOT NULL DEFAULT 1,
   `edited_date` date DEFAULT NULL,
   `created_date` date DEFAULT NULL,
-  `created_by` int DEFAULT NULL,
-  `edited_by` int DEFAULT NULL
+  `created_by` int(11) DEFAULT NULL,
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -575,15 +575,15 @@ INSERT INTO `modules` (`id`, `group_id`, `title`, `display_name`, `url`, `icon`,
 --
 
 CREATE TABLE `module_group` (
-  `id` int NOT NULL,
-  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `selected_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `icon` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `sequence_no` int NOT NULL DEFAULT '1',
+  `id` int(11) NOT NULL,
+  `title` varchar(100) NOT NULL,
+  `selected_id` varchar(100) NOT NULL,
+  `icon` varchar(100) NOT NULL,
+  `sequence_no` int(11) NOT NULL DEFAULT 1,
   `created_date` datetime DEFAULT NULL,
-  `created_by` int DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `edited_by` int DEFAULT NULL
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -600,9 +600,9 @@ INSERT INTO `module_group` (`id`, `title`, `selected_id`, `icon`, `sequence_no`,
 --
 
 CREATE TABLE `subscriber` (
-  `subscriber_id` int NOT NULL,
-  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `subscriber_id` int(11) NOT NULL,
+  `name` varchar(50) DEFAULT NULL,
+  `email` varchar(50) DEFAULT NULL,
   `created_date` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
@@ -613,15 +613,15 @@ CREATE TABLE `subscriber` (
 --
 
 CREATE TABLE `uploads` (
-  `id` int NOT NULL,
-  `module` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT 'iqac',
-  `file_name` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `category` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `title` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `id` int(11) NOT NULL,
+  `module` varchar(50) DEFAULT 'iqac',
+  `file_name` mediumtext DEFAULT NULL,
+  `category` varchar(300) DEFAULT NULL,
+  `title` mediumtext DEFAULT NULL,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int DEFAULT NULL,
-  `edited_by` int DEFAULT NULL
+  `created_by` int(11) DEFAULT NULL,
+  `edited_by` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -649,20 +649,20 @@ INSERT INTO `uploads` (`id`, `module`, `file_name`, `category`, `title`, `edited
 --
 
 CREATE TABLE `user` (
-  `user_id` int NOT NULL,
-  `role_id` int NOT NULL COMMENT 'User role id',
-  `name` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `mobile` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `email` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `password` varchar(192) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `status` int NOT NULL DEFAULT '1',
-  `photo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `quote` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `role_id` int(11) NOT NULL COMMENT 'User role id',
+  `name` varchar(300) NOT NULL,
+  `mobile` varchar(20) NOT NULL,
+  `email` varchar(300) NOT NULL,
+  `password` varchar(192) NOT NULL,
+  `status` int(11) NOT NULL DEFAULT 1,
+  `photo` text NOT NULL,
+  `quote` varchar(200) NOT NULL,
   `created_date` date DEFAULT NULL,
   `edited_date` date DEFAULT NULL,
-  `created_by` int NOT NULL,
+  `created_by` int(11) NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `sequence_no` int NOT NULL DEFAULT '1'
+  `sequence_no` int(11) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
@@ -679,15 +679,15 @@ INSERT INTO `user` (`user_id`, `role_id`, `name`, `mobile`, `email`, `password`,
 --
 
 CREATE TABLE `user_permission` (
-  `id` int NOT NULL,
-  `user_id` int NOT NULL,
-  `module_id` int NOT NULL,
-  `add_permission` int NOT NULL DEFAULT '0',
-  `edit_permission` int NOT NULL DEFAULT '0',
-  `delete_permission` int NOT NULL DEFAULT '0',
-  `company_id` int NOT NULL DEFAULT '1',
-  `view_permission` int NOT NULL DEFAULT '0',
-  `export_permission` int NOT NULL DEFAULT '0'
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `module_id` int(11) NOT NULL,
+  `add_permission` int(11) NOT NULL DEFAULT 0,
+  `edit_permission` int(11) NOT NULL DEFAULT 0,
+  `delete_permission` int(11) NOT NULL DEFAULT 0,
+  `company_id` int(11) NOT NULL DEFAULT 1,
+  `view_permission` int(11) NOT NULL DEFAULT 0,
+  `export_permission` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -697,11 +697,11 @@ CREATE TABLE `user_permission` (
 --
 
 CREATE TABLE `user_role` (
-  `role_id` int NOT NULL,
-  `role` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `role_id` int(11) NOT NULL,
+  `role` varchar(100) NOT NULL,
   `created_date` datetime DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `created_by` int NOT NULL DEFAULT '0',
+  `created_by` int(11) NOT NULL DEFAULT 0,
   `edited_by` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
@@ -841,115 +841,115 @@ ALTER TABLE `user_role`
 -- AUTO_INCREMENT for table `career`
 --
 ALTER TABLE `career`
-  MODIFY `career_id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `career_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `cms`
 --
 ALTER TABLE `cms`
-  MODIFY `cms_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=179;
+  MODIFY `cms_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=179;
 
 --
 -- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `comment_id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `comment_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `config`
 --
 ALTER TABLE `config`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
 
 --
 -- AUTO_INCREMENT for table `contact`
 --
 ALTER TABLE `contact`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `content`
 --
 ALTER TABLE `content`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `department`
 --
 ALTER TABLE `department`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `iqac_meetings`
 --
 ALTER TABLE `iqac_meetings`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `job_application`
 --
 ALTER TABLE `job_application`
-  MODIFY `application_id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `application_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `media`
 --
 ALTER TABLE `media`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `message_templates`
 --
 ALTER TABLE `message_templates`
-  MODIFY `template_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `template_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `modules`
 --
 ALTER TABLE `modules`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT for table `module_group`
 --
 ALTER TABLE `module_group`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `subscriber`
 --
 ALTER TABLE `subscriber`
-  MODIFY `subscriber_id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `subscriber_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `uploads`
 --
 ALTER TABLE `uploads`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `user_permission`
 --
 ALTER TABLE `user_permission`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `user_role`
 --
 ALTER TABLE `user_role`
-  MODIFY `role_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `role_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
