@@ -7,7 +7,7 @@
         $activeClass = 'hide';
     }
     $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
-    echo form_open_multipart(get_current_url(), $attribute);
+    echo form_open_multipart(currentURL(), $attribute);
     echo form_hidden('id', $edit_id);
     show_message();
     ?>
@@ -31,7 +31,7 @@
                 </td>
                 <td>
                     <?php
-                    $url = media_download_url($value, 'site_settings');
+                    $url = mediaDownloadURL($value, 'site_settings');
                     if ($url) {
                     ?>
                         <div class="col-md-4">

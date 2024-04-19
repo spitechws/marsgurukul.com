@@ -8,7 +8,7 @@
         $activeClass = 'hide';
     }
     $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
-    echo form_open_multipart(get_current_url(), $attribute);
+    echo form_open_multipart(currentURL(), $attribute);
     echo form_hidden('id', $edit_id);
     ?>
     <table class="table table-bordered">
@@ -51,7 +51,7 @@
                 $columns = 4;
                 if (!empty($aMeeting) && is_array($aMeeting))
                 {
-                    $i = get_grid_sn();
+                    $i = getGridSN();
                     foreach ($aMeeting as $row)
                     {
                 ?>

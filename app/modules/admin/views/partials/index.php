@@ -10,7 +10,7 @@
         </div>
         <div class="col-md-10">
             <?php get_breadcrumb($breadcrumb) ?>
-            <?php include_once(module_path('admin') . $view_name); ?>
+            <?php include_once(modulePath('admin') . $view_name); ?>
         </div>
     </div>
     <?php include_once('footer-admin.php'); ?>

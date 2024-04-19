@@ -7,7 +7,7 @@
         $activeClass = 'hide';
     }
     $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
-    echo form_open_multipart(get_current_url(), $attribute);
+    echo form_open_multipart(currentURL(), $attribute);
     echo form_hidden('id', $edit_id);
     ?>
     <table class="table table-bordered">
@@ -73,7 +73,7 @@
                 <?php
                 $columns = 5;
                 if (!empty($aPDF) && is_array($aPDF)) {
-                    $i = get_grid_sn();
+                    $i = getGridSN();
                     foreach ($aPDF as $row) {
                         $delete_url = $moduleUrl . 'delete/' . $action . '/' . $row->id;
                 ?>
@@ -81,7 +81,7 @@
                             <td><?php echo $i ?></td>
                             <td><?php echo pdfCategory($action)[$row->category] ?></td>
                             <td><?php echo $row->title ?></td>
-                            <td><a href="<?php echo media_download_url($row->file_name, $action) ?>" target="_blank">Preview</a></td>
+                            <td><a href="<?php echo mediaDownloadURL($row->file_name, $action) ?>" target="_blank">Preview</a></td>
                             <td class="text-center">
                                 <a onclick="return confirm('Are you sure want to delete #<?php echo $i; ?>')" href="<?php echo $delete_url; ?>" class="btn btn-md btn-danger">Delete</a>
                             </td>

@@ -7,9 +7,10 @@
     <title>Welcome To Gurukul International School</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
     <!-- Place favicon.ico in the root directory -->
+
+    <?php  metaTags($cms)?>
 
     <!-- CSS here -->
     <?php
@@ -46,16 +47,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <!-- Start WOWSlider.com HEAD section -->
-    <link rel="stylesheet" type="text/css" href="<?php echo siteAsset('engine1/style.css')?>" />
-    <script type="text/javascript" src="<?php echo siteAsset('engine1/jquery.js')?>"></script>
-    <!-- End WOWSlider.com HEAD section -->
+    <link rel="stylesheet" type="text/css" href="<?php echo siteAsset('engine1/style.css') ?>" />
+    <script type="text/javascript" src="<?php echo siteAsset('engine1/jquery.js') ?>"></script>
 
 </head>
-
-
-<!-- Side quick Links -->
 <div id="side-quick-links">
     <ul>
         <li class="call">
@@ -72,14 +67,7 @@
                 <p><a href="https://wa.me/8184072000" target="_blank" class="National_Enquiry_Whatsapp text-white">+91 7752-796424</a></p>
             </div>
         </li>
-        <!-- <li class="vertualtour">
-      <div class="content">
-        <a href="#" target="_blank"><i class="fa fa fa-binoculars" aria-hidden="true"></i></a>
-        <p> <a href="#" target="_blank">Virtual Tour</a></p>
-      </div>
-    </li> -->
     </ul>
 </div>
-<!-- /Side quick Links -->
 
 <body class="body__wrapper">

@@ -432,7 +432,7 @@ function copyFolder($source, $destination)
     }
 }
 
-function media_download_url(string $file_name = null, string $dir = '')
+function mediaDownloadURL(string $file_name = null, string $dir = '')
 {
     if ($file_name) {
         $path = config_item('media_path') . DIRECTORY_SEPARATOR;
@@ -447,9 +447,9 @@ function media_download_url(string $file_name = null, string $dir = '')
     return false;
 }
 
-function admin_url()
+function adminURL()
 {
-    return base_url() . 'admin/';
+    return base_url('admin') . '/';
 }
 
 function siteAsset($url = '')
@@ -468,12 +468,12 @@ function checkTheme()
         debug("Theme Folder not exit, please check or change the site theme from admin > System Settings");
     }
 }
-function theme_url()
+function themeURL()
 {
     return base_url() . 'theme/' . config_item('site_theme') . '/';
 }
 
-function module_path($module_name, $module_directory = 'views')
+function modulePath($module_name, $module_directory = 'views')
 {
     $path = config_item('root_path') . 'app/modules/' . $module_name . '/';
     if ($module_directory != '') {
@@ -481,13 +481,13 @@ function module_path($module_name, $module_directory = 'views')
     }
     return $path;
 }
-function get_current_url()
+function currentURL()
 {
     return current_url() . '?' . $_SERVER['QUERY_STRING'];
 }
 
 
-function get_grid_sn()
+function getGridSN()
 {
     $ci = &get_instance();
     $page = 0;
@@ -504,28 +504,6 @@ function get_grid_sn()
     }
     return $sn;
 }
-
-function get_visiter_counter()
-{
-
-    $file = __DIR__ . '/counter.spi';
-    $myfile = fopen($file, "r");
-    $number1 = @fread($myfile, filesize($file));
-
-    $number = $number1 + 1;
-    @fclose($myfile);
-
-    $myfile = fopen($file, "w");
-    @fwrite($myfile, $number);
-
-    $number = str_split(str_pad($number, 6, 0, STR_PAD_LEFT));
-    $html = '<div class="visiter-counter-container"><ul id="visitor-counter">';
-    for ($i = 0; $i < count($number); $i++) {
-        $html .= '<li style="display:inline">' . $number[$i] . '</li>';
-    }
-    $html .= '</ul></div>';
-    echo $html;
-};
 
 function get_go_to_top()
 {
@@ -547,7 +525,6 @@ function get_breadcrumb($breadcrumb = [])
     if (isset($breadcrumb) && is_array($breadcrumb) && !empty($breadcrumb)) {
         foreach ($breadcrumb as $link => $label) {
             if ($link != '') {
-                //$link = base_url() . $link;
                 $link = '<a href="' . $link . '">
 				<span class="glyphicon glyphicon-arrow"></span>' . lang($label) . '
 				</a>';
@@ -704,7 +681,7 @@ function get_grid($aGrid)
                 <?php
                 //debug($aGrid);
                 if (isset($aGrid->body) && is_array($aGrid->body) && !empty($aGrid->body)) {
-                    $i = get_grid_sn();
+                    $i = getGridSN();
                     foreach ($aGrid->body as $row) {
                         //print_r($grid_row);
                 ?>

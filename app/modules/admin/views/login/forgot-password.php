@@ -1,9 +1,9 @@
-<?php include_once(module_path('admin') . 'partials/header.php'); ?>
+<?php include_once(modulePath('admin') . 'partials/header.php'); ?>
 <div class="row">
     <div class="col-xs-10 col-xs-offset-1 col-sm-8 col-sm-offset-2 col-md-4 col-md-offset-4">
         <div class="login-panel panel panel-default login-box">
             <div class="form-group text-center">
-                <a href="<?php echo admin_url() ?>"><?php site_logo(); ?></a>
+                <a href="<?php echo adminURL() ?>"><?php site_logo(); ?></a>
             </div>
             <div class="panel-heading">
                 <?php echo lang('Password Reset'); ?>
@@ -43,4 +43,4 @@
     <!-- /.col-->
 </div>
 <!-- /.row -->
-<?php include_once(module_path('admin') . 'partials/footer.php'); ?>
+<?php include_once(modulePath('admin') . 'partials/footer.php'); ?>

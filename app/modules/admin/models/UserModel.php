@@ -94,7 +94,7 @@ class UserModel extends MY_Model
                     $subject = $template->subject;
                     $message = $template->message;
                     $message = str_replace('[[NAME]]', $row->name, $message);
-                    $message = str_replace('[[LOGIN_URL]]', admin_url(), $message);
+                    $message = str_replace('[[LOGIN_URL]]', adminURL(), $message);
                     $message = str_replace('[[USERNAME]]', $row->email, $message);
                     $message = str_replace('[[PASSWORD]]', $password, $message);
                     $message = str_replace('[[SITENAME]]', config_item('site_name'), $message);

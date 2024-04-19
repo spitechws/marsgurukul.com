@@ -70,7 +70,7 @@
                                 <?php
                                 $columns = 6;
                                 if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)) {
-                                    $i = get_grid_sn();
+                                    $i = getGridSN();
                                     foreach ($aGrid->rows as $row) {
                                         $delete_url = $moduleUrl . 'delete/' . $row->id;
                                 ?>

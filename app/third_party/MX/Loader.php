@@ -65,8 +65,8 @@ class MX_Loader extends CI_Loader
 		if (empty($module)) return;
 		foreach (Modules::$locations as $location => $offset) {
 			/* only add a module path if it exists */
-			if (is_dir($module_path = $location . $module . '/') && !in_array($module_path, $this->_ci_model_paths)) {
-				array_unshift($this->_ci_model_paths, $module_path);
+			if (is_dir($modulePath = $location . $module . '/') && !in_array($modulePath, $this->_ci_model_paths)) {
+				array_unshift($this->_ci_model_paths, $modulePath);
 			}
 		}
 	}
