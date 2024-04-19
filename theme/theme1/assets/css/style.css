@@ -114,9 +114,9 @@ body {
 }
 
 p {
-  font-size: 16px;
+  font-size: 18px;
   margin-bottom: 15px;
-  color: var(--contentColor);
+  color: #000000;
 }
 
 a {
@@ -878,7 +878,7 @@ li {
 Header Area
 -------------------------------*/
 .header__area.sticky {
-  position: fixed;
+  /* position: fixed; */
   top: 0;
   background-color: #0c0e2b;
   color: white;
@@ -2238,7 +2238,7 @@ Mobile Menu
 }
 
 .mobile-logo img {
-  max-width: 80px;
+  max-width: 277px;
 }
 
 .mobile-off-canvas .mobile-aside-button:hover {

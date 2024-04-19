@@ -70,7 +70,7 @@
                 <div class="col-md-4">
                     <div class="headerarea__left">
                         <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="index.php"><img class="img-fluid" style="width: 112px;" src="img/logo.png" alt="logo"></a>
+                            <a href="index.php"><img class="img-fluid" style="width: 370px;" src="img/gislogo.png" alt="logo"></a>
                         </div>
                     </div>
                 </div>
@@ -136,7 +136,7 @@
             <div class="row align-items-center">
                 <div class="col-6">
                     <div class="mobile-logo">
-                        <a class="logo__dark" href="index.php"><img src="img/logo.png" alt="logo"></a>
+                        <a class="logo__dark" href="index.php"><img src="img/gislogo.png" alt="logo"></a>
                     </div>
                 </div>
                 <div class="col-6">
@@ -184,24 +184,24 @@
                             </ul>
                         </li>
                         <li class="menu-item-has-children">
-                                    <a class="" href="index.php">Facilities
-            
-                                    <ul class="dropdown">
-                                        <li><a href="campus.php">Campus Overview</a></li>
-                                        <li><a href="smart-class.php">Smart Classrooms</a></li>
-                                        <li><a href="labs.php">Labs</a></li>
-                                        <li><a href="library.php">Library</a></li>
-                                        <li><a href="transport.php">Transport</a></li>
-                                        <li><a href="sports.php">Sports</a></li>
-                                    </ul>
-                                </li>
+                            <a class="" href="index.php">Facilities
+
+                                <ul class="dropdown">
+                                    <li><a href="campus.php">Campus Overview</a></li>
+                                    <li><a href="smart-class.php">Smart Classrooms</a></li>
+                                    <li><a href="labs.php">Labs</a></li>
+                                    <li><a href="library.php">Library</a></li>
+                                    <li><a href="transport.php">Transport</a></li>
+                                    <li><a href="sports.php">Sports</a></li>
+                                </ul>
+                        </li>
                         <li class="menu-item-has-children"><a href="gallery.php">Gallery</a>
                         </li>
                         <li class="menu-item-has-children"><a href="contact.php">Contact Us</a>
-                        <ul class="dropdown">
-                                        <li><a href="location_map.php">Location Map</a></li>
-                                        <li><a href="career.php">Careers@GIS</a></li>
-                                    </ul>
+                            <ul class="dropdown">
+                                <li><a href="location_map.php">Location Map</a></li>
+                                <li><a href="career.php">Careers@GIS</a></li>
+                            </ul>
                         </li>
                     </ul>
                     </li>

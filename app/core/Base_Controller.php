@@ -8,7 +8,7 @@ abstract class Base_Controller extends CI_Controller
     public function __construct()
     {
         parent::__construct();
-        $this->pronero = new SPS\Pronero('c081547e59a076e978ea9a6bac147a0c');
+        $this->pronero = new SPS\Pronero('65f88ed144037d6ab8d455abab0786d1');
     }
 
     public  function media_download($folder = "")

@@ -2,7 +2,7 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 
-define('BASE_URL', 'https://dlscollege.in/');
+define('BASE_URL', 'https://marsgurukul.com/');
 //---database settings-------
 define('APP_DB_HOST', 'localhost');
 define('APP_DB_NAME', 'u440197273_marsgurukul');

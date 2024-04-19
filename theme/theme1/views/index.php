@@ -21,7 +21,7 @@
                          <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Admission 2023-24</font> <span><a href="" target="_blank" style="color:#1e5639;">Click here</a></span>
+                                 <font ">Admission 2023-24</font> <span><a href="" target=" _blank" style="color:#1e5639;">Click here</a></span>
                              </h3>
                              <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
                          </div>
@@ -31,7 +31,7 @@
                          <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Prospectus</font> <span><a href="" target="_blank">Click here</a></span>
+                                 <font ">Prospectus</font> <span><a href="" target=" _blank">Click here</a></span>
                              </h3>
                              <p>Click on the link above to find out more about Delhi Public School Janjgir.</p>
                          </div>
@@ -50,39 +50,39 @@
                              </h3>
                              <p>The Career guidance and counselling programme at DPS Janjgir aims to help students make more informed and better educational and career choices. </p>
                          </div>
-                         <span class="number">03</span> <i class="fa fa-leaf" aria-hidden="true"></i>
+                         <span class=" number">03</span> <i class="fa fa-leaf" aria-hidden="true"></i>
+                         </div>
                      </div>
-                 </div>
 
-                 <div class="col-sm-12 col-md-6 " style="padding-top:30px">
-                     <div class="choose-cnt">
-                         <h2>Welcome to <span>GIS, Janjgir</span> </h2>
-                         <p align="justify">Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. </p>
+                     <div class="col-sm-12 col-md-6 " style="padding-top:30px">
+                         <div class="choose-cnt">
+                             <h2>Welcome to <span>GIS, Janjgir</span> </h2>
+                             <p align="justify">Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. </p>
 
-                         <div class="equipmets">
-                             <h3>GIS Campus Tour</h3>
-                             <div class="owl-carousel owl-theme">
-                                 <div class="item">
-                                     <img src="img/gallery/1.JPG" alt="">
-                                 </div>
-                                 <div class="item">
-                                     <img src="img/gallery/2.JPG" alt="">
-                                 </div>
-                                 <div class="item">
-                                     <img src="img/gallery/3.JPG" alt="">
-                                 </div>
-                                 <div class="item">
-                                     <img src="img/gallery/4.JPG" alt="">
-                                 </div>
-                                 <div class="item">
-                                     <img src="img/gallery/5.JPG" alt="">
+                             <div class="equipmets">
+                                 <h3>GIS Campus Tour</h3>
+                                 <div class="owl-carousel owl-theme">
+                                     <div class="item">
+                                         <img src="img/gallery/1.JPG" alt="">
+                                     </div>
+                                     <div class="item">
+                                         <img src="img/gallery/2.JPG" alt="">
+                                     </div>
+                                     <div class="item">
+                                         <img src="img/gallery/3.JPG" alt="">
+                                     </div>
+                                     <div class="item">
+                                         <img src="img/gallery/4.JPG" alt="">
+                                     </div>
+                                     <div class="item">
+                                         <img src="img/gallery/5.JPG" alt="">
+                                     </div>
                                  </div>
                              </div>
                          </div>
                      </div>
                  </div>
              </div>
-         </div>
      </section>
 
 
@@ -310,8 +310,6 @@
              </div>
          </div>
      </div>
-
-
 
      <section>
          <div class="container justify-content-center  col-md-12 col-sm-12 col-12 ">
@@ -544,24 +542,24 @@
                  <div class="gallery ">
 
                      <div>
-                     <a href="img/gallery/1.JPG" data-lightbox="mygallery"><span><img src="img/gallery/1.JPG" /></span></a>
-                     <a href="img/gallery/2.JPG" data-lightbox="mygallery"><span><img src="img/gallery/2.JPG" /></span></a>
-                     <a href="img/gallery/3.JPG" data-lightbox="mygallery"><span><img src="img/gallery/3.JPG" /></span></a>
-                     <a href="img/gallery/4.JPG" data-lightbox="mygallery"><span><img src="img/gallery/4.JPG" /></span></a>
-                         
+                         <a href="img/gallery/1.JPG" data-lightbox="mygallery"><span><img src="img/gallery/1.JPG" /></span></a>
+                         <a href="img/gallery/2.JPG" data-lightbox="mygallery"><span><img src="img/gallery/2.JPG" /></span></a>
+                         <a href="img/gallery/3.JPG" data-lightbox="mygallery"><span><img src="img/gallery/3.JPG" /></span></a>
+                         <a href="img/gallery/4.JPG" data-lightbox="mygallery"><span><img src="img/gallery/4.JPG" /></span></a>
+
                      </div>
 
                      <div>
-                     <a href="img/gallery/5.JPG" data-lightbox="mygallery"><span><img src="img/gallery/5.JPG" /></span></a>
-                     <a href="img/gallery/6.JPG" data-lightbox="mygallery"><span><img src="img/gallery/6.JPG" /></span></a>
-                     <a href="img/gallery/7.JPG" data-lightbox="mygallery"><span><img src="img/gallery/7.JPG" /></span></a>
-                     <a href="img/gallery/8.JPG" data-lightbox="mygallery"><span><img src="img/gallery/8.JPG" /></span></a>
+                         <a href="img/gallery/5.JPG" data-lightbox="mygallery"><span><img src="img/gallery/5.JPG" /></span></a>
+                         <a href="img/gallery/6.JPG" data-lightbox="mygallery"><span><img src="img/gallery/6.JPG" /></span></a>
+                         <a href="img/gallery/7.JPG" data-lightbox="mygallery"><span><img src="img/gallery/7.JPG" /></span></a>
+                         <a href="img/gallery/8.JPG" data-lightbox="mygallery"><span><img src="img/gallery/8.JPG" /></span></a>
                      </div>
                      <div>
-                     <a href="img/gallery/9.JPG" data-lightbox="mygallery"><span><img src="img/gallery/9.JPG" /></span></a>
-                     <a href="img/gallery/10.JPG" data-lightbox="mygallery"><span><img src="img/gallery/10.JPG" /></span></a>
-                     <a href="img/gallery/1.JPG" data-lightbox="mygallery"><span><img src="img/gallery/1.JPG" /></span></a>
-                     <a href="img/gallery/2.JPG" data-lightbox="mygallery"><span><img src="img/gallery/2.JPG" /></span></a>
+                         <a href="img/gallery/9.JPG" data-lightbox="mygallery"><span><img src="img/gallery/9.JPG" /></span></a>
+                         <a href="img/gallery/10.JPG" data-lightbox="mygallery"><span><img src="img/gallery/10.JPG" /></span></a>
+                         <a href="img/gallery/1.JPG" data-lightbox="mygallery"><span><img src="img/gallery/1.JPG" /></span></a>
+                         <a href="img/gallery/2.JPG" data-lightbox="mygallery"><span><img src="img/gallery/2.JPG" /></span></a>
                      </div>
                  </div>
                  <!-- <img src="img/gallery/next.png" id="nextBtn" /> -->
