@@ -15,21 +15,23 @@ class Dashboard_model extends MY_Model
 
     public function profile()
     {
-        $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $editId = $this->input->post('user_id');
         $this->form_validation->set_rules('name', 'Name', 'required');
+        $this->form_validation->set_rules('mobile', 'Mobile', "required|valid_unique_mobile[user,mobile,user_id,$editId]");
         if ($this->form_validation->run()) {
             $name = $this->input->post('name', true);
+            $mobile = $this->input->post('mobile', true);
             $aInput = array(
-                "name" => filterValue($name)
+                "name" => filterValue($name),
+                "mobile" => filterValue($mobile)
             );
             $_POST['rowId'] = $editId;
             parent::save($this->tbl_name, $aInput, 'user_id', 1);
+            $this->response['is_error'] = 0;
         } else {
-            $response['is_error'] = 1;
-            $response['msg'] = validation_errors();
+            $this->response['msg'] = validation_errors();
         }
-        return $response;
+        return $this->response;
     }
 
     public function changePassword()

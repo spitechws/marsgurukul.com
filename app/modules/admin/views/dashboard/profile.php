@@ -42,7 +42,7 @@
 							} elseif (isset($aContentInfo->mobile)) {
 								$mobile = $aContentInfo->mobile;
 							} ?>
-							<input disabled="disabled" id="mobile" name="mobile" type="text" class="form-control" placeholder="Mobile Number" value="<?php echo $mobile ?>">
+							<input id="mobile" name="mobile" type="text" class="form-control" placeholder="Mobile Number" value="<?php echo $mobile ?>">
 							<div id="error_mobile" class="error"><?php echo form_error('mobile') ?></div>
 						</div>
 					</div>
@@ -62,11 +62,7 @@
 						</div>
 					</div>
 
-					<!-- Form actions -->
-					<div class="form-group">
-						<div class="col-md-9 col-md-offset-3 error" id="errorMessages">
-						</div>
-					</div>
+					<!-- Form actions -->			
 					<div class="form-group">
 						<div class="col-md-6 col-md-offset-3">
 							<input type="hidden" name="submitform" id="submitform" value="submit">
