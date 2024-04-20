@@ -87,13 +87,12 @@ function dbScan()
 
 function isSuperadmin()
 {
-    debug($_SESSION['aUser']);
-    return $_SESSION['aUser']->role_id == "0";
+    return $_SESSION['aUser']->role_id == USER_ROLE_SUPERADMIN;
 }
 
 function isAdmin()
 {
-    return $_SESSION['aUser']->role_id == "1";
+    return $_SESSION['aUser']->role_id == USER_ROLE_ADMIN;
 }
 
 function loadAdminView($view_name, $data)
@@ -152,6 +151,7 @@ function underconstruction()
 
 function getMenu()
 {
+   
     $ci = &get_instance();
     $ci->db->select('*');
     $ci->db->from(tbl_prefix() . 'module_group');
@@ -160,7 +160,7 @@ function getMenu()
     foreach ($results as $key => $value) {
         $ci->db->select('t1.*');
         $ci->db->from(tbl_prefix() . 'modules as t1');
-        if (isset($_SESSION['aUser']->role_id) && $_SESSION['aUser']->role_id > 1) {
+        if (isset($_SESSION['aUser']->role_id) && $_SESSION['aUser']->role_id > 2) {
             $ci->db->join(tbl_prefix() . 'user_permission as t2', 't1.id=t2.module_id', 'LEFT');
             $ci->db->where('t2.user_id', $_SESSION['aUser']->user_id);
             $ci->db->where('t2.view_permission', 1);

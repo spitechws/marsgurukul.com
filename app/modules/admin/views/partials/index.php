@@ -1,19 +1,19 @@
-<?php include_once('header-admin.php'); ?>
+<?php require_once('header-admin.php'); ?>
 <!doctype html>
 <html lang="hn">
 
 <body>
-    <?php include_once('top-bar.php'); ?>
+    <?php require_once('topbar.php'); ?>
     <div style="overflow-x:hidden;">
         <div class="col-md-2">
-            <?php include_once('side-bar.php'); ?>
+            <?php require_once('sidebar.php'); ?>
         </div>
         <div class="col-md-10">
             <?php get_breadcrumb($breadcrumb) ?>
-            <?php include_once(modulePath('admin') . $view_name); ?>
+            <?php require_once(modulePath('admin') . $view_name); ?>
         </div>
     </div>
-    <?php include_once('footer-admin.php'); ?>
+    <?php require_once('footer-admin.php'); ?>
 </body>
 
 </html>

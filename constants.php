@@ -2,6 +2,17 @@
 
 require_once 'modules.php';
 
+
+//User Roles
+const USER_ROLE_SUPERADMIN = 1;
+const USER_ROLE_ADMIN = 2;
+const USER_ROLE_OPERATOR = 3;
+const USER_ROLES = [
+    USER_ROLE_SUPERADMIN => 'SuperAdmin',
+    USER_ROLE_ADMIN => 'Admin',
+    USER_ROLE_OPERATOR => 'Operator',
+];
+
 const FILE_FORMAT = 'jpg|jpeg|png|gif|bmp|pdf|docx|doc';
 const DEFAULT_MEDIA_DIR = 'content';
 
@@ -30,4 +41,4 @@ const CONTROL_LABEL = 'col-md-3 control-label';
 const SERVICE_UNAVAILABLE = 'HTTP/1.1 503 Service Unavailable.';
 const STATUS = 'status';
 const IS_ERROR = 'is_error';
-const MEDIA_IQAC='media/iqac/';
+const MEDIA_IQAC = 'media/iqac/';

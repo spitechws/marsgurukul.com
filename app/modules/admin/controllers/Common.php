@@ -12,24 +12,21 @@ class Common extends Admin_Controller
     public function load_subcategory()
     {
         $category_id = $_POST['category_id'];
-        $this->oMainModel->setTable('sub_category');
-        $aData = $this->oMainModel->getRecords('sub_category_id,title', array("category_id" => $category_id), array("sort" => "title", "order" => "asc"));
+        $aData = get_rows('sub_category', ["category_id" => $category_id], 'sub_category_id,title');
         echo json_encode($aData);
     }
 
     public function load_state()
     {
         $country_id = $_POST['country_id'];
-        $this->oMainModel->setTable('state');
-        $aState = $this->oMainModel->getRecords('state_id,state_name', array("country_id" => $country_id), array("sort" => "state_name", "order" => "asc"));
+        $aState = get_rows('state',["country_id" => $country_id],'state_id,state_name');
         echo json_encode($aState);
     }
 
     public function load_city()
     {
         $state_id = $_POST['state_id'];
-        $this->oMainModel->setTable('city');
-        $aCity = $this->oMainModel->getRecords('city_id,city_name', array("state_id" => $state_id), array("sort" => "city_name", "order" => "asc"));
+        $aCity = get_rows('city',["state_id" => $state_id],'city_id,city_name');
         echo json_encode($aCity);
     }
 

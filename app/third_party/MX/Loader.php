@@ -279,7 +279,7 @@ class MX_Loader extends CI_Loader
 			list($path, $file) = Modules::find('constants', $this->_module, 'config/');
 			/* module constants file */
 			if ($path != false) {
-				include_once $path . $file . EXT;
+				require_once $path . $file . EXT;
 			}
 			list($path, $file) = Modules::find('autoload', $this->_module, 'config/');
 			/* module autoload file */

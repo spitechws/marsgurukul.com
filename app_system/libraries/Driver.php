@@ -139,8 +139,8 @@ class CI_Driver_Library
 					}
 
 					// Include both sources and mark found
-					include_once($basepath);
-					include_once($file);
+					require_once($basepath);
+					require_once($file);
 					$found = true;
 					break;
 				}
@@ -162,7 +162,7 @@ class CI_Driver_Library
 					if (file_exists($file))
 					{
 						// Include source
-						include_once($file);
+						require_once($file);
 						break;
 					}
 				}

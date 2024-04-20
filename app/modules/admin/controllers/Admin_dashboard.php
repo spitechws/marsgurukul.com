@@ -32,7 +32,7 @@ class Admin_dashboard extends Admin_Controller
             }
         }
         $editId = $_SESSION['aUser']->user_id;
-        $data['aContentInfo'] = $this->oMainModel->getRecord('*', ["user_id" => $editId]);
+        $data['aContentInfo'] = get_row('user', ["user_id" => $editId]);
         $data['moduleUrl'] = $this->getModuleUrl();
         $data['title'] = "Profile";
         $data['breadcrumb'] = ['' => 'Profile'];

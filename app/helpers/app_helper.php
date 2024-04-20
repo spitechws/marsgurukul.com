@@ -63,3 +63,43 @@ function site_favicon()
     $html = '<link rel="icon" href="' . $img_src . '" sizes="16x16 32x32" type="image/png">';
     echo $html;
 }
+
+function pdfCategory($category)
+{
+    $academic_calendar = [
+        'academic_calendar' => 'Academic Calendar'
+    ];
+    $naac = [
+        "naac_certificate" => "NAAC Certificate",
+        "self_study_report" => "Self Study Report",
+        "iiqa" => "Institutional Information for Quality Assessment(IIQA)",
+        "annual_uality_assurance_reports" => "Annual Quality Assurance Reports",
+    ];
+    $iqac = [
+        "aqar_link" => "AQAR Link",
+        'student_satisfaction_survey' => "Student Satisfaction Survey",
+        "programme_outcome_and_course_outcome" => "Programme Outcome and Course Outcome",
+        "procedure_and_policies" => "Procedure and Policies",
+        "best-practices" => "Best Practices",
+        "distinctiveness" => "Distinctiveness",
+        "feedback" => "Feedback",
+        "audit " => "Audit ",
+        "facilities_for_divyangjan" => "Facilities for Divyangjan",
+        "annual_reports" => "Annual Reports",
+        "women_cell" => "Women Cell",
+        "policies" => "Policies",
+        'iqac_composition' => 'IQAC Composition',
+        'library'=>'Library',
+        'miscellaneous'=>'Miscellaneous',
+    ];
+    $merit_list = [
+        'merit_list' => 'Merit List PDFs'
+    ];
+    $data = [
+        'academic_calendar' => $academic_calendar,
+        'naac' => $naac,
+        'iqac' => $iqac,
+        'merit_list' => $merit_list,
+    ];
+    return $data[$category];
+}

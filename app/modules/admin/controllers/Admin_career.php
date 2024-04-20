@@ -34,7 +34,7 @@ class Admin_career extends Admin_Controller
                 set_message($response['msg'], 'e');
             }
         }
-        $aContentInfo = $this->oMainModel->getRecord('t1.*', array("career_id" => $editId));
+        $aContentInfo = get_row('career', ["career_id" => $editId]);
         $data['aContentInfo'] = $aContentInfo;
 
         $data['moduleUrl'] = $this->getModuleUrl();

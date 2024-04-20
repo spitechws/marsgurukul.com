@@ -9,27 +9,18 @@ class Admin extends Base_Controller
         $this->load->model('UserModel', 'oMainModel');
     }
 
-
-
     public function index()
     {
         if (isset($_SESSION['aUser']) && $_SESSION['aUser']->user_id > 0) {
-            redirect(base_url() . 'admin_dashboard/');
+            redirect(base_url('admin_dashboard'));
         }
         if (isset($_POST['submitform'])) {
-            $lastId = $this->oMainModel->login();
-            if (is_object($lastId) && !empty($lastId)) {
-                $_SESSION['aUser'] = $lastId;
-                redirect(base_url() . 'admin_dashboard/');
-            } elseif ($lastId == "Invalid") {
-                set_message('Invalid login details', 'e');
-                redirect(adminURL());
-            } elseif ($lastId == "Inactive") {
-                set_message(lang('Your account is not active. Please contact administrator'), 'e');
-                redirect(adminURL());
+            $response = $this->oMainModel->login();
+            if ($response['is_error']) {
+                set_message($response['msg'], 'e');
             } else {
-                set_message($lastId, 'e');
-                redirect(adminURL());
+                $_SESSION['aUser'] = $response['msg'];
+                redirect(base_url('admin_dashboard'));
             }
         }
         $data['title'] = lang("Log in");
@@ -46,7 +37,7 @@ class Admin extends Base_Controller
     public function forgot_password()
     {
         if (isset($_SESSION['aUser']) && $_SESSION['aUser']->user_id > 0) {
-            redirect(base_url() . 'admin_dashboard/');
+            redirect(base_url('admin_dashboard'));
         }
         if (isset($_POST['submitform'])) {
             $lastId = $this->oMainModel->forgot_password();

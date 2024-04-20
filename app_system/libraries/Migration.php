@@ -281,7 +281,7 @@ class CI_Migration
 				$previous = $number;
 			}
 
-			include_once($file);
+			require_once($file);
 			$class = 'Migration_' . ucfirst(strtolower($this->_get_migration_name(basename($file, '.php'))));
 
 			// Validate the migration file structure

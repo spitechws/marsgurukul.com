@@ -787,3 +787,9 @@ function get_search($moduleUrl)
         </div>
     <?php
 }
+
+
+function object2Array($object)
+{
+    return json_decode(json_encode($object), true);
+}
