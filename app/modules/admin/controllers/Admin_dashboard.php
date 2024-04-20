@@ -63,12 +63,12 @@ class Admin_dashboard extends Admin_Controller
     {
         if (isset($_POST['submitform'])) {
             $reesponse = $this->oMainModel->saveSettings();
-            if ($reesponse['is_error'] == 0) {
-                set_message('Details saved successfully');
-            } else {
+            if ($reesponse['is_error']) {
                 set_message($reesponse['msg'], 'e');
+            } else {
+                set_message('Settings updated successfully');
+                redirect($this->getModuleUrl() . 'app_settings/');
             }
-            redirect($this->getModuleUrl() . 'app_settings');
         }
         $data['aContentInfo'] = (object) get_config();
         $data['moduleUrl'] = $this->getModuleUrl();

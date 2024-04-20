@@ -20,8 +20,8 @@
                         <div class="panel-body">
 
                             <div class="form-group">
-                                <label class="col-md-4 ">Theme<span class="required">*</span></label>
-                                <div class="col-md-8">
+                                <label class="col-md-2">Theme<span class="required">*</span></label>
+                                <div class="col-md-10">
                                     <?php
                                     $site_theme = '';
                                     if (isset($_POST['site_theme'])) {
@@ -37,8 +37,8 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-md-4 ">Google Map URL<span class="required">*</span></label>
-                                <div class="col-md-8">
+                                <label class="col-md-2">Google Map URL<span class="required">*</span></label>
+                                <div class="col-md-10">
                                     <a href="https://www.google.com/maps/" target="_blank">Generate Google Map URL</a>
                                     <?php
                                     $google_map = '';
@@ -53,8 +53,8 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="col-md-4 ">Copyright Text<span class="required">*</span></label>
-                                <div class="col-md-8">
+                                <label class="col-md-2">Copyright Text<span class="required">*</span></label>
+                                <div class="col-md-10">
                                     <?php
                                     $copyright_text = '';
                                     if (isset($_POST['copyright_text'])) {
@@ -68,25 +68,21 @@
                                 </div>
                             </div>
 
-                            <div class="panel panel-primary">
-                                <div class="panel-heading"><?php echo lang('Google Analytics') ?></div>
-                                <div class="panel-body">
-                                    <div class="form-group">
-                                        <div class="col-md-12">
-                                            <?php
-                                            $google_analytics_code = '';
-                                            if (isset($_POST['google_analytics_code'])) {
-                                                $google_analytics_code = $_POST['google_analytics_code'];
-                                            } elseif (isset($aContentInfo->google_analytics_code)) {
-                                                $google_analytics_code = $aContentInfo->google_analytics_code;
-                                            }
-                                            ?>
-                                            <textarea rows="10" id="google_analytics_code" name="google_analytics_code" class="form-control"><?php echo $google_analytics_code ?></textarea>
-                                        </div>
-                                    </div>
+                            <div class="form-group">
+                                <label class="col-md-2">Google Analytics</label>
+                                <div class="col-md-10">
+                                    <?php
+                                    $google_analytics_code = '';
+                                    if (isset($_POST['google_analytics_code'])) {
+                                        $google_analytics_code = $_POST['google_analytics_code'];
+                                    } elseif (isset($aContentInfo->google_analytics_code)) {
+                                        $google_analytics_code = $aContentInfo->google_analytics_code;
+                                    }
+                                    ?>
+                                    <textarea rows="10" id="google_analytics_code" name="google_analytics_code" class="form-control"><?php echo $google_analytics_code ?></textarea>
                                 </div>
                             </div>
-                            
+
                         </div>
                     </div>
 
@@ -94,7 +90,7 @@
 
                 <!-- Form actions -->
                 <div class="form-group">
-                    <div class="col-md-8 col-md-offset-3">
+                    <div class="col-md-10 col-md-offset-3">
                         <input type="hidden" name="submitform" id="submitform" value="submit">
                         <button type="button" onclick="formValidate('form1')" class="btn btn-primary btn-md">Save</button>
                         &nbsp;&nbsp;&nbsp;
