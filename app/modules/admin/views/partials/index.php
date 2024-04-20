@@ -5,12 +5,14 @@
 <body>
     <?php require_once('topbar.php'); ?>
     <div style="overflow-x:hidden;">
-        <div class="col-md-2">
-            <?php require_once('sidebar.php'); ?>
-        </div>
-        <div class="col-md-10">
-            <?php get_breadcrumb($breadcrumb) ?>
-            <?php require_once(modulePath('admin') . $view_name); ?>
+        <div class="row">
+            <div class="col-md-2">
+                <?php require_once('sidebar.php'); ?>
+            </div>
+            <div class="col-md-10">
+                <?php get_breadcrumb($breadcrumb) ?>
+                <?php require_once(modulePath('admin') . $view_name); ?>
+            </div>
         </div>
     </div>
     <?php require_once('footer-admin.php'); ?>
