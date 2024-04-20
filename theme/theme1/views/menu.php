@@ -30,7 +30,7 @@
                 <div class="col-md-4">
                     <div class="headerarea__left">
                         <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="index.php"><img class="img-fluid" style="width: 370px;" src="img/gislogo.png" alt="logo"></a>
+                            <a href="index.php"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png')?>" alt="logo"></a>
                         </div>
                     </div>
                 </div>
