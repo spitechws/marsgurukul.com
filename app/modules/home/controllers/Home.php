@@ -53,6 +53,7 @@ class Home extends Base_Controller
                 $data['aAward'] = $this->oMainModel->module(MODULE_AWARDS)->all();
                 $data['aSuccessStory'] = $this->oMainModel->module(MODULE_SUCCESS_STORY)->all();
                 $data['aAnnouncement'] = $this->oMainModel->module(MODULE_ANNOUNCEMENT)->all();
+                $data['aBanner'] = $this->oMainModel->module(MODULE_BANNER)->all();
                 break;
 
             case "category":

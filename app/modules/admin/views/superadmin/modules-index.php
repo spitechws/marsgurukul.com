@@ -26,7 +26,7 @@
                                 $i = 1;
                                 foreach ($aGrid as $row)
                                 {
-                                    $status = status()[$row->status];
+                                    $status = STATUS_ARRAY[$row->status];
                                     $url = base_url() . $row->url;
                             ?>
                                     <tr>

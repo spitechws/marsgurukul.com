@@ -13,6 +13,11 @@ const USER_ROLES = [
     USER_ROLE_OPERATOR => 'Operator',
 ];
 
+const STATUS_ARRAY=[
+    0=>'Inactive',
+    1=>'Active'
+];
+
 const FILE_FORMAT = 'jpg|jpeg|png|gif|bmp|pdf|docx|doc';
 const DEFAULT_MEDIA_DIR = 'content';
 
