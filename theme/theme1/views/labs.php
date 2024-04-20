@@ -35,10 +35,10 @@
   <div class="row">
     <h3>Computer Labs</h3>
     <div class="col-md-6">
-      <img src="img/lab1.jpg" data-aos="fade-right">
+      <img src="<?php echo siteAsset('img/lab1.jpg')?>" data-aos="fade-right">
     </div>
     <div class="col-md-6">
-      <img src="img/computer_lab-1.jpg" data-aos="fade-left">
+      <img src="<?php echo siteAsset('img/computer_lab-1.jpg')?>" data-aos="fade-left">
     </div>
     <div class="col-md-12 mt-3" data-aos="zoom-out">
       <p>Gurukul International School, Janjgir. place where learner lives in the world of Aces. Users nurture the service provided by computers. Computer in computer labs are typically equipped with internet access and are typically arranged in rows, so that every workstation has a similar view of one end of the room to facilitate lecturing or presentation, or in clusters, to facilitate small group work. </p>
@@ -50,10 +50,10 @@
   <div class="row">
     <h3>Science Labs</h3>
     <div class="col-md-6">
-      <img src="img/lab4-1.jpg" data-aos="fade-right">
+      <img src="<?php echo siteAsset('img/lab4-1.jpg')?>" data-aos="fade-right">
     </div>
     <div class="col-md-6">
-      <img src="img/lab5.jpg" data-aos="fade-left">
+      <img src="<?php echo siteAsset('img/lab5.jpg')?>" data-aos="fade-left">
     </div>
     <div class="col-md-12 mt-3" data-aos="zoom-out">
       <p>Controlled conditions to conduct researches & Place which makes student remember the concepts better.
@@ -66,10 +66,10 @@
   <div class="row">
     <h3>Maths Lab</h3>
     <div class="col-md-6">
-      <img src="img/lab1-1.jpg" data-aos="fade-right">
+      <img src="<?php echo siteAsset('img/lab1-1.jpg')?>" data-aos="fade-right">
     </div>
     <div class="col-md-6">
-      <img src="img/lab2.jpg" data-aos="fade-left">
+      <img src="<?php echo siteAsset('img/lab2.jpg')?>" data-aos="fade-left">
     </div>
     <div class="col-md-12 mt-3" data-aos="zoom-out">
       <p>Place to enjoy mathematics through informal exploration.
@@ -82,10 +82,10 @@
   <div class="row">
     <h3>Language Lab</h3>
     <div class="col-md-6">
-      <img src="img/lib1.jpg" data-aos="fade-right">
+      <img src="<?php echo siteAsset('img/lib1.jpg')?>" data-aos="fade-right">
     </div>
     <div class="col-md-6">
-      <img src="img/Language-Lab-2.jpg" data-aos="fade-left">
+      <img src="<?php echo siteAsset('img/Language-Lab-2.jpg')?>" data-aos="fade-left">
     </div>
     <div class="col-md-12 mt-3" data-aos="zoom-out">
       <p>Place which plays vital role in language learning process, not depended on technology alone but uses teacher’s technique and skills to guide learners towards the nuances of the English Language.</p>

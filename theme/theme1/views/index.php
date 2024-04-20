@@ -21,7 +21,7 @@
                          <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Admission 2023-24</font> <span><a href="" target=" _blank" style="color:#1e5639;">Click here</a></span>
+                                 <font>Admission 2023-24</font> <span><a href="" target=" _blank" style="color:#1e5639;">Click here</a></span>
                              </h3>
                              <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
                          </div>
@@ -31,7 +31,7 @@
                          <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Prospectus</font> <span><a href="" target=" _blank">Click here</a></span>
+                                 <font>Prospectus</font> <span><a href="" target=" _blank">Click here</a></span>
                              </h3>
                              <p>Click on the link above to find out more about Delhi Public School Janjgir.</p>
                          </div>
@@ -39,14 +39,10 @@
                      </div>
                      <div class="choose-list">
                          <div class="icon"><i class="fa fa-trophy" aria-hidden="true"></i></div>
-                         <!--<div class="list-cnt">
-                        <h3><font style="font-size: 25px;font-weight: 700;">Messages from Toppers</font> <span>Click here</span> </h3>
-                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummynibh euismod tincidunt ut laoreet dolore magna aliquam erat.</p>
-                        </div>
-                    -->
+                      
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Career & Guidance Cell</font> <span><a href="">Click here</a></span>
+                                 <font>Career & Guidance Cell</font> <span><a href="">Click here</a></span>
                              </h3>
                              <p>The Career guidance and counselling programme at DPS Janjgir aims to help students make more informed and better educational and career choices. </p>
                          </div>
@@ -63,19 +59,19 @@
                                  <h3>GIS Campus Tour</h3>
                                  <div class="owl-carousel owl-theme">
                                      <div class="item">
-                                         <img src="img/gallery/1.JPG" alt="">
+                                         <img src="<?php echo siteAsset('img/gallery/1.JPG')?>" alt="">
                                      </div>
                                      <div class="item">
-                                         <img src="img/gallery/2.JPG" alt="">
+                                         <img src="<?php echo siteAsset('img/gallery/2.JPG')?>" alt="">
                                      </div>
                                      <div class="item">
-                                         <img src="img/gallery/3.JPG" alt="">
+                                         <img src="<?php echo siteAsset('img/gallery/3.JPG')?>" alt="">
                                      </div>
                                      <div class="item">
-                                         <img src="img/gallery/4.JPG" alt="">
+                                         <img src="<?php echo siteAsset('img/gallery/4.JPG')?>" alt="">
                                      </div>
                                      <div class="item">
-                                         <img src="img/gallery/5.JPG" alt="">
+                                         <img src="<?php echo siteAsset('img/gallery/5.JPG')?>" alt="">
                                      </div>
                                  </div>
                              </div>
@@ -115,7 +111,7 @@
                  </div>
                  <div class="col-md-6">
                      <div class="about pt-5">
-                         <img src="img/about.jpg" style="" class="img-fluid mx-auto rounded" alt="">
+                         <img src="<?php echo siteAsset('img/about.jpg')?>" style="" class="img-fluid mx-auto rounded" alt="">
                      </div>
 
                  </div>
@@ -139,7 +135,7 @@
                                  <a href="#">Read More <i class="fa-solid fa-arrow-right"></i></a>
                              </div>
                              <div class="col-md-6 head-row " data-aos="fade-left">
-                                 <a href="#"><img src="img/rajesh.jpg" alt=""></a>
+                                 <a href="#"><img src="<?php echo siteAsset('img/rajesh.jpg')?>" alt=""></a>
                              </div>
                          </div>
                      </div>
@@ -152,7 +148,7 @@
                                  <a href="#">Read More <i class="fa-solid fa-arrow-right"></i></a>
                              </div>
                              <div class="col-md-6 head-row" data-aos="fade-left">
-                                 <a href="#"><img src="img/satish.jpg" alt=""></a>
+                                 <a href="#"><img src="<?php echo siteAsset('img/satish.jpg')?>" alt=""></a>
                              </div>
                          </div>
                      </div>
@@ -171,13 +167,13 @@
                  </div>
                  <div class=" col-md-12 col-sm-12 col-12 service__wrap__content">
                      <div class="service__animate__shape__2">
-                         <img loading="lazy" src="img/service/service__shape__bg__1.png" alt="">
+                         <img loading="lazy" src="<?php echo siteAsset('img/service/service__shape__bg__1.png')?>" alt="">
                      </div>
                      <div class="row">
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="img/f2.png" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f2.png')?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Smart Class Room</h3>
@@ -191,7 +187,7 @@
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="img/f1.png" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f1.png')?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Sports</h3>
@@ -206,7 +202,7 @@
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="img/f4.png" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f4.png')?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Play School</h3>
@@ -221,7 +217,7 @@
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="img/f3.png" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f3.png')?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Mess Facility</h3>
@@ -252,7 +248,7 @@
                  <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
                      <div class="counterarea__text__wraper">
                          <div class="counter__img">
-                             <img loading="lazy" src="img/counter/counter__1.png" alt="counter">
+                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__1.png')?>" alt="counter">
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
@@ -267,7 +263,7 @@
                  <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
                      <div class="counterarea__text__wraper">
                          <div class="counter__img">
-                             <img loading="lazy" src="img/counter/counter__2.png" alt="counter">
+                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__2.png')?>" alt="counter">
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
@@ -282,7 +278,7 @@
                  <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
                      <div class="counterarea__text__wraper">
                          <div class="counter__img">
-                             <img loading="lazy" src="img/counter/counter__3.png" alt="counter">
+                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__3.png')?>" alt="counter">
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
@@ -411,117 +407,7 @@
              </div>
          </div>
      </section>
-     <!-- Announcement Section End -->
-
-
-     <!-- <section class="information-section">
-         <div class="container">
-             <div class="aboutarea__button text-center">
-                 <div class="default__small__button">Our Information</div>
-             </div>
-             <div class="aboutarea__headding heading__underline text-center mb-5">
-                 <h2>Latest Update & Notifications</h2>
-             </div>
-             <div class="row">
-                 <div class="col-lg-4 col-sm-6 mb-3">
-                     <div class="card">
-                         <div class="first-card">
-                             <h4 id="information">C.B.S.E Circulars</h4>
-                             <marquee behavior="" direction="down">
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                                 <hr>
-
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                                 <hr>
-
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                             </marquee>
-                         </div>
-                     </div>
-                 </div>
-                 <div class="col-lg-4 col-sm-6 mb-3">
-                     <div class="card">
-                         <div class="first-card">
-                             <h4 id="information">C.B.S.E Circulars</h4>
-                             <marquee behavior="" direction="up">
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                                 <hr>
-
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                                 <hr>
-
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                             </marquee>
-
-                         </div>
-                     </div>
-                 </div>
-                 <div class="col-lg-4 col-sm-6 mb-3">
-                     <div class="card">
-                         <div class="first-card">
-                             <h4 id="information">Notice Board</h4>
-                             <marquee behavior="" direction="down">
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                                 <hr>
-
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                                 <hr>
-
-                                 <div class="title">
-                                     <h6>Veer Gatha CBSE Circular</h6>
-                                 </div>
-                                 <div class="date">
-                                     <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                                 </div>
-                             </marquee>
-
-                         </div>
-                     </div>
-                 </div>
-             </div>
-         </div>
-     </section> -->
-     <!-- gallery -->
+   
 
      <section class="gal-sec" style="background-image:url('img/gal-bg-4.jpg')">
 
@@ -536,7 +422,7 @@
 
          <div class="container-fluid">
              <div class="gallery-wrap">
-                 <!-- <img src="img/gallery/back.png" id="backBtn" /> -->
+                
                  <p id="backBtn" style="font-size: 28px"><i class="fa-solid fa-angle-left"></i></p>
 
                  <div class="gallery ">
@@ -548,85 +434,12 @@
                          <a href="img/gallery/4.JPG" data-lightbox="mygallery"><span><img src="img/gallery/4.JPG" /></span></a>
 
                      </div>
-
-                     <div>
-                         <a href="img/gallery/5.JPG" data-lightbox="mygallery"><span><img src="img/gallery/5.JPG" /></span></a>
-                         <a href="img/gallery/6.JPG" data-lightbox="mygallery"><span><img src="img/gallery/6.JPG" /></span></a>
-                         <a href="img/gallery/7.JPG" data-lightbox="mygallery"><span><img src="img/gallery/7.JPG" /></span></a>
-                         <a href="img/gallery/8.JPG" data-lightbox="mygallery"><span><img src="img/gallery/8.JPG" /></span></a>
-                     </div>
-                     <div>
-                         <a href="img/gallery/9.JPG" data-lightbox="mygallery"><span><img src="img/gallery/9.JPG" /></span></a>
-                         <a href="img/gallery/10.JPG" data-lightbox="mygallery"><span><img src="img/gallery/10.JPG" /></span></a>
-                         <a href="img/gallery/1.JPG" data-lightbox="mygallery"><span><img src="img/gallery/1.JPG" /></span></a>
-                         <a href="img/gallery/2.JPG" data-lightbox="mygallery"><span><img src="img/gallery/2.JPG" /></span></a>
-                     </div>
-                 </div>
-                 <!-- <img src="img/gallery/next.png" id="nextBtn" /> -->
+                    
+                 </div>                 
                  <p id="nextBtn" style="font-size: 28px"><i class="fa-solid fa-angle-right"></i></p>
              </div>
          </div>
-     </section>
-     <!-- <div class="container">
-         <div class="aboutarea__button text-center">
-             <div class="default__small__button">Our Gallery</div>
-         </div>
-         <div class="aboutarea__headding heading__underline text-center mb-5">
-             <h2>Creative Showcase</h2>
-         </div>
-         <div class="row mb-5">
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/1.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/1.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/2.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/2.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/3.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/3.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/4.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/4.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-         </div>
-         <div class="row mb-5">
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/5.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/5.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/6.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/6.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/7.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/7.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-             <div class="col-md-3">
-                 <div class="gallery">
-                     <a href="img/gallery/8.JPG" data-lightbox="mygallery" data-title="pic1">
-                         <img src="img/gallery/8.JPG" class="img-fluid mb-3"></a>
-                 </div>
-             </div>
-         </div>
-     </div> -->
+     </section>    
 
      <section id="carousel">
          <div class="container mt-5">
@@ -638,43 +451,12 @@
              </div>
              <div class="owl-carousel owl-theme">
                  <div class="item">
-
                      <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
                          <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
                          <img src="img/testimonial1.png" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
                          <h4 class="mb-5">Student Name</h4>
                      </div>
-
-                 </div>
-                 <div class="item">
-                     <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                         <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
-                         <img src="img/testimonial1.png" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
-                         <h4 class="mb-5">Student Name</h4>
-                     </div>
-                 </div>
-                 <div class="item">
-                     <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                         <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
-                         <img src="img/testimonial1.png" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
-                         <h4 class="mb-5">Student Name</h4>
-                     </div>
-                 </div>
-                 <div class="item">
-                     <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                         <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
-                         <img src="img/testimonial1.png" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
-                         <h4 class="mb-5">Student Name</h4>
-                     </div>
-                 </div>
-                 <div class="item">
-                     <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                         <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
-                         <img src="img/testimonial1.png" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
-                         <h4 class="mb-5">Student Name</h4>
-                     </div>
-                 </div>
-
+                 </div> 
              </div>
          </div>
      </section>
