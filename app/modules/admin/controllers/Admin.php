@@ -9,12 +9,7 @@ class Admin extends Base_Controller
         $this->load->model('UserModel', 'oMainModel');
     }
 
-    public function auth()
-    {
-        $spitechApi = new SpiTechApi();
-        $response = $spitechApi->getAuth('spitechtesting@gmail.com', 'Meta@190712');
-        debug($response);
-    }
+
 
     public function index()
     {
@@ -25,7 +20,6 @@ class Admin extends Base_Controller
             $lastId = $this->oMainModel->login();
             if (is_object($lastId) && !empty($lastId)) {
                 $_SESSION['aUser'] = $lastId;
-                updateConfig(array('language' => $language));
                 redirect(base_url() . 'admin_dashboard/');
             } elseif ($lastId == "Invalid") {
                 set_message('Invalid login details', 'e');

@@ -17,7 +17,7 @@ class Superadmin extends Admin_Controller
     public function index()
     {
         if (isset($_POST['submitform'])) {
-            $reesponse = $this->oMainModel->save_settings();
+            $reesponse = $this->oMainModel->saveSettings();
             if ($reesponse['is_error'] == 0) {
                 set_message('App settings saved successfully');
             } else {
@@ -39,7 +39,7 @@ class Superadmin extends Admin_Controller
     public function factory_reset()
     {
         if (isset($_POST) && !empty($_POST)) {
-            $reesponse = $this->oMainModel->factory_reset();
+            $reesponse = $this->oMainModel->factoryReset();
             if ($reesponse['status'] == 1) {
                 set_message($reesponse['message']);
             } else {
@@ -124,7 +124,7 @@ class Superadmin extends Admin_Controller
     public function message_template_add($edit_id = 0)
     {
         if (isset($_POST['submitform'])) {
-            $response = $this->oMainModel->message_template_add();
+            $response = $this->oMainModel->messageTemplateAdd();
             if ($response['is_error'] == 0) {
                 set_message('Message Template saved successfully');
                 redirect($this->getModuleUrl() . 'message_template/');
@@ -133,7 +133,7 @@ class Superadmin extends Admin_Controller
             }
         }
 
-        $data['aContentInfo'] = $this->oMainModel->get_message_template_details('', array('t1.template_id' => $edit_id));
+        $data['aContentInfo'] = $this->oMainModel->get_message_template_details('', ['t1.template_id' => $edit_id]);
 
         $data['moduleUrl'] = $this->getModuleUrl();
         $data['title'] = lang("Message Templates");

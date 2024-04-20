@@ -44,16 +44,16 @@ class UserModel extends MY_Model
         if ($this->form_validation->run()) {
             $email = $this->input->post('email');
             $password = $this->input->post('password');
-            $apiResponse =$this->pronero->login($email, $password);
+            $apiResponse = $this->pronero->login($email, $password);
             if (!empty($apiResponse->data->id)) {
                 $lastId = $apiResponse->data;
             } else {
                 $lastId = 'Invalid';
             }
         } else {
-            $lastId = validation_errors();
+            $this->response['msg'] = validation_errors();
         }
-        return $lastId;
+        return $this->response;
     }
 
     public function profile()
@@ -108,32 +108,6 @@ class UserModel extends MY_Model
                 }
             } else {
                 $lastId = "This email id is not registered with us.";
-            }
-        } else {
-            $lastId = validation_errors();
-        }
-        return $lastId;
-    }
-
-    public function changePass()
-    {
-        $editId = $_SESSION['aUser']->user_id;
-        $this->form_validation->set_rules('password', 'Old Password', 'required');
-        $this->form_validation->set_rules('new_password', 'New Password', 'required');
-        $this->form_validation->set_rules('re_password', 'Re Password', 'required|matches[new_password]');
-        if ($this->form_validation->run()) {
-            $password = $this->input->post('password', true);
-            $re_password = $this->input->post('re_password', true);
-            parent::setTable('user');
-            $row = parent::getRecord('password', array("user_id" => $editId, "password" => md5($password)));
-            if (isset($row) && is_object($row) && !empty($row)) {
-                $aInput = array(
-                    "password" => md5(filterValue($re_password))
-                );
-                $_POST['rowId'] = $editId;
-                $lastId = parent::save($this->tbl_name, $aInput, 'user_id');
-            } else {
-                $lastId = "Please enter correct old passowrd.";
             }
         } else {
             $lastId = validation_errors();
@@ -251,8 +225,7 @@ class UserModel extends MY_Model
                 "user_id" => $user_id,
                 "module_id" => $data->id
             );
-            parent::setTable('user_permission');
-            $row = parent::getRecord('*', $input_array);
+            $row = get_row('user_permission', $input_array);
             if (empty($row)) {
                 $this->db->insert(tbl_prefix() . 'user_permission', $input_array);
             }

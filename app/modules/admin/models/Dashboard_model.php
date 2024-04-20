@@ -18,17 +18,14 @@ class Dashboard_model extends MY_Model
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $editId = $this->input->post('user_id');
         $this->form_validation->set_rules('name', 'Name', 'required');
-        if ($this->form_validation->run())
-        {
+        if ($this->form_validation->run()) {
             $name = $this->input->post('name', true);
             $aInput = array(
                 "name" => filterValue($name)
             );
             $_POST['rowId'] = $editId;
             parent::save($this->tbl_name, $aInput, 'user_id', 1);
-        }
-        else
-        {
+        } else {
             $response['is_error'] = 1;
             $response['msg'] = validation_errors();
         }
@@ -42,28 +39,21 @@ class Dashboard_model extends MY_Model
         $this->form_validation->set_rules('password', 'Old Password', 'required');
         $this->form_validation->set_rules('new_password', 'New Password', 'required');
         $this->form_validation->set_rules('re_password', 'Re Password', 'required|matches[new_password]');
-        if ($this->form_validation->run())
-        {
+        if ($this->form_validation->run()) {
             $password = $this->input->post('password', true);
             $re_password = $this->input->post('re_password', true);
-            parent::setTable('user');
-            $row = parent::getRecord('password', array("user_id" => $editId, "password" => md5($password)));
-            if (isset($row) && is_object($row) && !empty($row))
-            {
+            $row = get_row('user', ["user_id" => $editId, "password" => md5($password)]);
+            if (isset($row) && is_object($row) && !empty($row)) {
                 $aInput = array(
                     "password" => md5(filterValue($re_password))
                 );
                 $_POST['rowId'] = $editId;
                 parent::save($this->tbl_name, $aInput, 'user_id');
-            }
-            else
-            {
+            } else {
                 $response['is_error'] = 1;
                 $response['msg'] = "Please enter correct old passowrd.";
             }
-        }
-        else
-        {
+        } else {
             $response['is_error'] = 1;
             $response['msg'] = validation_errors();
         }
@@ -95,20 +85,16 @@ class Dashboard_model extends MY_Model
             "youtube" => $_POST['youtube'],
             'facebook_posts_iframe' => $_POST['facebook_posts_iframe']
         );
-        foreach ($aInput as $key => $value)
-        {
+        foreach ($aInput as $key => $value) {
             $aWhere = ["name" => $key];
             $row = get_row('config', $aWhere);
-            if (empty($row->name))
-            {
+            if (empty($row->name)) {
                 $data = [
                     "name" => $key,
                     "value" => $value
                 ];
                 $this->db->insert(tbl_prefix() . 'config', $data);
-            }
-            else
-            {
+            } else {
                 $this->db->update(tbl_prefix() . 'config', ["value" => $value], $aWhere);
             }
         }

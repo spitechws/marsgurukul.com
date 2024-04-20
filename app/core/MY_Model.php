@@ -6,9 +6,8 @@ if (!defined('BASEPATH'))
 class MY_Model extends CI_Model
 {
     protected $printQry = false;
-    protected $response = ['is_error' => '0', 'msg' => ''];
-    public $tbl_name = '';
-    public $aJoin = []; // array("sTableName","sCondition","sType");
+    protected $response = ['is_error' => '1', 'msg' => ''];
+    public $tbl_name = '';   
     protected $module;
 
     public function __construct()
@@ -22,13 +21,7 @@ class MY_Model extends CI_Model
         $this->setModule($moduleUrl);
         $controllerObject->setModuleUrl($moduleUrl);
     }
-
-
-    public function setJoin($aJoinArray)
-    {
-        $this->aJoin = $aJoinArray;
-    }
-
+   
     public  function setTable($tbl_name)
     {
         $this->tbl_name = $tbl_name;
@@ -47,13 +40,10 @@ class MY_Model extends CI_Model
         return $response;
     }
 
-
-
     public function deleteMedia($tbl_name, $img_field_name, $aWhere)
     {
         $this->db->trans_start();
-        $this->setTable($tbl_name);
-        $aMedia = $this->getRecord($img_field_name, $aWhere);
+        $aMedia = get_row($tbl_name,$aWhere,$img_field_name);
         $this->db->trans_complete();
         if ($this->printQry) {
             debug($this->db->last_query());
@@ -62,69 +52,6 @@ class MY_Model extends CI_Model
             remove_media($aMedia->$img_field_name);
         }
     }
-
-    public function getRecord($str_select = '*', $aWhere = [])
-    {
-        $this->db->trans_start();
-
-        if ($str_select != '') {
-            $this->db->select($str_select);
-        } else {
-            $this->db->select('t1.*');
-        }
-        $this->db->from(tbl_prefix() . $this->tbl_name . ' as t1');
-        if (isset($this->aJoin) && is_array($this->aJoin) && !empty($this->aJoin)) {
-            foreach ($this->aJoin as $value) {
-                $this->db->join(tbl_prefix() . $value['0'], $value['1'], $value['2']);
-            }
-        }
-        if (is_array($aWhere)) {
-            $this->db->where($aWhere);
-        }
-        $response = $this->db->get()->row();
-        $this->db->trans_complete();
-        if ($this->printQry) {
-            debug($this->db->last_query());
-        }
-        return $response;
-    }
-
-    public function getRecords($str_select = '*', $aWhere = [], $aFilter = [])
-    {
-        $this->db->trans_start();
-        if ($str_select != '') {
-            $this->db->select($str_select);
-        } else {
-            $this->db->select('t1.*');
-        }
-        $this->db->from(tbl_prefix() . $this->tbl_name . ' as t1');
-        if (isset($this->aJoin) && is_array($this->aJoin) && !empty($this->aJoin)) {
-            foreach ($this->aJoin as $value) {
-                $this->db->join(tbl_prefix() . $value['0'], $value['1'], $value['2']);
-            }
-        }
-        if (is_array($aWhere)) {
-            $this->db->where($aWhere);
-        }
-        if (isset($aFilter['sort']) && isset($aFilter['order'])) {
-            $this->db->order_by($aFilter['sort'], $aFilter['order']);
-        }
-
-        if (isset($aFilter['limit']) && isset($aFilter['offset'])) {
-            if ($aFilter['offset'] > 0) {
-                $aFilter['offset'] = ($aFilter['offset'] - 1) * $aFilter['limit'];
-            }
-            $this->db->limit($aFilter['limit'], $aFilter['offset']);
-        }
-
-        $response = $this->db->get()->result();
-        $this->db->trans_complete();
-        if ($this->printQry) {
-            debug($this->db->last_query());
-        }
-        return $response;
-    }
-
 
     /*
       pagination with query;

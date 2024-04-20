@@ -87,6 +87,7 @@ function dbScan()
 
 function isSuperadmin()
 {
+    debug($_SESSION['aUser']);
     return $_SESSION['aUser']->role_id == "0";
 }
 

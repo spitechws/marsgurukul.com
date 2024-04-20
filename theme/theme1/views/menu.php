@@ -18,46 +18,6 @@
                 </li>
             </ul>
         </div>
-        <!-- <div class="row">
-            <div class=" col-md-3">
-                <div class="topbar__left">
-                    <ul>
-                        <li>
-                            <i class="bi bi-telephone-fill"></i> +91-8184071000, +91-8184072000
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class=" col-md-3">
-                <div class="topbar__left">
-                    <ul>
-                        <li>
-                            <i class="bi bi-envelope"></i> info@marsgurukul.com
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class=" col-md-6">
-                <div class="topbar__right">
-                    <div class="topbar__icon">
-                        <i class="bi bi-geo-alt-fill"></i>
-                    </div>
-                    <div class="topbar__text">
-                        <p>Banari, Janjgir Road, Janjgir, Dist. Janjgir Champa- 495668, Chhattisgarh</p>
-                    </div>
-                    <div class="topbar__list">
-                        <ul>
-                            <li>
-                                <a href="#"><i class="icofont-facebook"></i></a>
-                            </li>
-                            <li>
-                                <a href="#"><i class="icofont-instagram"></i></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div> -->
     </div>
 </div>
 <!-- topbar__section__end -->
