@@ -1,7 +1,7 @@
 <div class="row">
     <div>
         <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
+            <div class="panel-heading"><?php echo $title; ?> : Manage</div>
             <div class="panel-body">
                 <?php
                 $edit_id = 0;

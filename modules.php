@@ -17,6 +17,7 @@ const MODULE_IQAC= 'admin_iqac';
 const MODULE_DEPARTMENT= 'admin_department';
 const MODULE_DEPARTMENTAL_CONTACTS= 'admin_contact';
 const MODULE_TOP_FACULTY= 'admin_top_faculty';
+const MODULE_BANNER= 'admin_banner';
 
 /************
 Routes
@@ -36,4 +37,5 @@ const MODULES = [
     MODULE_DEPARTMENT =>40,
     MODULE_DEPARTMENTAL_CONTACTS =>41,
     MODULE_TOP_FACULTY =>42,
+    MODULE_BANNER =>43,
 ];

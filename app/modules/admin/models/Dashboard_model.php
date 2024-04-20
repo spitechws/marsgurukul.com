@@ -66,8 +66,6 @@ class Dashboard_model extends MY_Model
     {
         $site_logo = fileUpload('site_logo', 'site_settings');
         $site_favicon = fileUpload('site_favicon', 'site_settings');
-
-
         $aInput = array(
             "site_logo" => $site_logo['file'],
             "site_favicon" => $site_favicon['file'],
@@ -100,6 +98,7 @@ class Dashboard_model extends MY_Model
                 $this->db->update(tbl_prefix() . 'config', ["value" => $value], $aWhere);
             }
         }
+        $this->response['is_error'] = 0;
         return $this->response;
     }
 }

@@ -87,7 +87,7 @@
                     <div class="col-md-8">
                         <?php
                         $value = formValue($field, $aContentInfo);
-                        formSelect($field, status(), $value, ['class' => 'form-control']);
+                        formSelect($field, STATUS_ARRAY, $value, ['class' => 'form-control']);
                         formError($field);
                         ?>
                     </div>

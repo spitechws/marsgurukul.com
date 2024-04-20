@@ -13,9 +13,20 @@
                         </div>
                         <div class="footerarea__icon footerarea__icon__2" style="text-align:start;">
                             <ul>
-                                <li><a href="//facebook.com"><i class="icofont-facebook"></i></a></li>
-
-                                <li><a href="//linkedin.com"><i class="icofont-linkedin"></i></a></li>
+                                <?php
+                                if (config_item('facebook')) {
+                                ?>
+                                    <li><a href="<?php echo config_item('facebook'); ?>"><i class="icofont-facebook"></i></a></li>
+                                <?php
+                                }
+                                ?>
+                                <?php
+                                if (config_item('linkedin')) {
+                                ?>
+                                    <li><a href="<?php echo config_item('linkedin'); ?>"><i class="icofont-linkedin"></i></a></li>
+                                <?php
+                                }
+                                ?>
 
                             </ul>
                         </div>
@@ -32,7 +43,7 @@
                                 <li>
                                     <a href="">Home</a>
                                 </li>
-                                
+
                                 <li>
                                     <a href="admission-policy.php">Academics</a>
                                 </li>
@@ -84,7 +95,7 @@
         <div class="footerarea__copyright__wrapper footerarea__copyright__wrapper__2">
             <div class="col-md-12">
                 <div class="footerarea__copyright__content footerarea__copyright__content__2 text-center">
-                    <p>Design And Develop By <span><a target="_blank" href="https://www.spitech.in/">SpiTech Web Services Pvt. Ltd</a></span> </p>
+                    <p>&copy; <?php echo config_item('copyright_text'); ?> </p>
                 </div>
             </div>
 
@@ -103,28 +114,35 @@
 
 
 <!-- JS here -->
-<script src="js/vendor/modernizr-3.5.0.min.js"></script>
-<script src="js/vendor/jquery-3.6.0.min.js"></script>
-<script src="js/popper.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/isotope.pkgd.min.js"></script>
-<script src="js/slick.min.js"></script>
-<script src="js/jquery.meanmenu.min.js"></script>
-<script src="js/ajax-form.js"></script>
-<script src="js/wow.min.js"></script>
-<script src="js/jquery.scrollUp.min.js"></script>
-<script src="js/imagesloaded.pkgd.min.js"></script>
-<script src="js/jquery.magnific-popup.min.js"></script>
-<script src="js/waypoints.min.js"></script>
-<script src="js/jquery.counterup.min.js"></script>
-<script src="js/plugins.js"></script>
-<script src="js/swiper-bundle.min.js"></script>
-<script src="js/main.js"></script>
-<script src="js/owl.carousel.min.js"></script>
-<script src="js/custom.js"></script>
-<!-- <script src="js/lightbox-plus-jquery.min.js"></script> -->
+<?php
+$css = [
+    'js/vendor/modernizr-3.5.0.min.js',
+    "js/vendor/jquery-3.6.0.min.js",
+    "js/popper.min.js",
+    "js/bootstrap.min.js",
+    "js/isotope.pkgd.min.js",
+    "js/slick.min.js",
+    "js/jquery.meanmenu.min.js",
+    "js/ajax-form.js",
+    "js/wow.min.js",
+    "js/jquery.scrollUp.min.js",
+    "js/imagesloaded.pkgd.min.js",
+    "js/jquery.magnific-popup.min.js",
+    "js/waypoints.min.js",
+    "js/jquery.counterup.min.js",
+    "js/plugins.js",
+    "js/swiper-bundle.min.js",
+    "js/main.js",
+    "js/owl.carousel.min.js",
+    "js/custom.js"
+];
+foreach ($css as $link) {
+?>
+    <script src="<?php echo siteAsset($link) ?>"></script>
+<?php
+}
+?>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
-
 <script>
     $(document).ready(function() {
         $('.owl-carousel').owlCarousel({
@@ -146,56 +164,52 @@
     })
 </script>
 
-<script>$(document).ready(function(){
+<script>
+    $(document).ready(function() {
 
-$(".filter-button").click(function(){
-    var value = $(this).attr('data-filter');
-    
-    if(value == "all")
-    {
-        $('.filter').show('1000');
-    }
-    else
-    {
+        $(".filter-button").click(function() {
+            var value = $(this).attr('data-filter');
 
-        $(".filter").not('.'+value).hide('3000');
-        $('.filter').filter('.'+value).show('3000');
-        
-    }
-});
+            if (value == "all") {
+                $('.filter').show('1000');
+            } else {
 
-if ($(".filter-button").removeClass("active")) {
-$(this).removeClass("active");
-}
-$(this).addClass("active");
+                $(".filter").not('.' + value).hide('3000');
+                $('.filter').filter('.' + value).show('3000');
 
-});</script>
+            }
+        });
+
+        if ($(".filter-button").removeClass("active")) {
+            $(this).removeClass("active");
+        }
+        $(this).addClass("active");
+
+    });
+</script>
 
 <script>
-        let scrollContainer = document.querySelector(".gallery");
-        let nextBtn = document.getElementById("nextBtn");
-        let backBtn = document.getElementById("backBtn");
-        let img = document.getElementById("1stImg");
+    let scrollContainer = document.querySelector(".gallery");
+    let nextBtn = document.getElementById("nextBtn");
+    let backBtn = document.getElementById("backBtn");
+    let img = document.getElementById("1stImg");
 
-        scrollContainer.addEventListener("wheel", (evt) => {
-            evt.preventDefault();
-            scrollContainer.scrollLeft += evt.deltaY;
-            scrollContainer.style.scrollBehavior = "auto";
-        });
+    scrollContainer.addEventListener("wheel", (evt) => {
+        evt.preventDefault();
+        scrollContainer.scrollLeft += evt.deltaY;
+        scrollContainer.style.scrollBehavior = "auto";
+    });
 
-        nextBtn.addEventListener("click", () => {
-            scrollContainer.style.scrollBehavior = "smooth";
-            scrollContainer.scrollLeft += 900;
-        });
+    nextBtn.addEventListener("click", () => {
+        scrollContainer.style.scrollBehavior = "smooth";
+        scrollContainer.scrollLeft += 900;
+    });
 
-        backBtn.addEventListener("click", () => {
-            scrollContainer.style.scrollBehavior = "smooth";
-            scrollContainer.scrollLeft -= 900;
-        });
-    </script>
-
-
-
+    backBtn.addEventListener("click", () => {
+        scrollContainer.style.scrollBehavior = "smooth";
+        scrollContainer.scrollLeft -= 900;
+    });
+</script>
 </body>
 
 </html>

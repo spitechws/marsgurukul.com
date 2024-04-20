@@ -1,25 +1,26 @@
 <?php
 
+
 class Admin_banner extends Admin_Controller
 {
+
+    const TITLE = 'Banner';
+    const VIEW_FOLDER = 'banner';
 
     public function __construct()
     {
         parent::__construct();
-        checkAdminLogin();
-        parent::setModuleUrl('admin_banner');
-        $this->load->model('Banner_model', 'oMainModel');
+        $this->load->model(ucwords(str_replace(' ', '_', strtolower(self::TITLE)) . '_model'), 'oMainModel');
+        $this->oMainModel->init($this, MODULE_BANNER);
     }
 
     public function index()
     {
-        $str_select = 't1.*';
-        $data['aGrid'] = $this->oMainModel->get_list($str_select);
+        $data['aGrid'] = $this->oMainModel->list();
         $data['moduleUrl'] = $this->getModuleUrl();
-        $data['title'] = lang("Banner");
-        $data['menu'] = 'modules';
-        $data['breadcrumb'] = array('' => 'Banner');
-        loadAdminView('banner/index', $data);
+        $data['title'] = ucwords(self::TITLE);
+        $data['breadcrumb'] = ['' => $data['title']];
+        loadAdminView(self::VIEW_FOLDER . '/index', $data);
         hide_message();
     }
 
@@ -29,32 +30,24 @@ class Admin_banner extends Admin_Controller
         if (isset($_POST['submitform'])) {
             $response = $this->oMainModel->add();
             if ($response['is_error'] == 0) {
-                set_message('Banner saved successfully');
+                set_message(ucwords(self::TITLE) . ' saved successfully');
                 redirect($this->getModuleUrl());
             } else {
                 set_message($response['msg'], 'e');
             }
         }
-        $aContentInfo = get_row('banner', array("banner_id" => $editId));
-        $data['aContentInfo'] = $aContentInfo;
 
+        $data['aContentInfo'] = $this->oMainModel->details(['id' => $editId]);
         $data['moduleUrl'] = $this->getModuleUrl();
-        $data['title'] = lang("Banner");
-        $data['menu'] = 'modules';
-        $data['breadcrumb'] = array('' => 'Banner');
-        loadAdminView('banner/form', $data);
+        $data['title'] = ucwords(self::TITLE);
+        $data['breadcrumb'] = [$this->getModuleUrl() => $data['title'], '' => 'Manage'];
+        loadAdminView(self::VIEW_FOLDER . '/form', $data);
     }
 
-    public function delete($delete_id = 0)
+    public function delete($id = 0)
     {
-        $aWhere = array("banner_id" => $delete_id);
-        $row = get_row('banner', $aWhere);
-        if (isset($row->banner_id)) {
-            $file_path = config_item('media_path') . DIRECTORY_SEPARATOR . 'banner/' . $row->image;
-            @unlink($file_path);
-            $this->db->delete(tbl_prefix() . 'banner', $aWhere);
-            set_message("Banner deleted succesffully");
-            redirect($this->getModuleUrl());
-        }
+        $this->oMainModel->delete(["id" => $id]);
+        set_message(ucwords(self::TITLE) . " deleted succesffully");
+        redirect($this->getModuleUrl());
     }
 }
