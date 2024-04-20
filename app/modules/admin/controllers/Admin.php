@@ -40,12 +40,11 @@ class Admin extends Base_Controller
             redirect(base_url('admin_dashboard'));
         }
         if (isset($_POST['submitform'])) {
-            $lastId = $this->oMainModel->forgot_password();
-            if ($lastId > 0) {
-                set_message("Your new password is sent to your email id");
-                redirect(adminURL());
+            $response = $this->oMainModel->forgotPassword();
+            if ($response['is_error']) {
+                set_message($response['msg'], 'e');
             } else {
-                set_message($lastId, 'e');
+                set_message($response['msg']);
             }
         }
         $data['title'] = lang('Password Reset');

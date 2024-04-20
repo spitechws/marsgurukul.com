@@ -61,13 +61,28 @@ class UserModel extends MY_Model
                 $this->response['is_error'] = 0;
                 $this->response['msg'] = (object)$user;
             } else {
-                $this->response['msg'] = '';
+                $this->response['msg'] = $apiResponse->message[0];
             }
         } else {
             $this->response['msg'] = validation_errors();
         }
         return $this->response;
     }
+
+    public function forgotPassword()
+    {
+        $this->form_validation->set_rules('email', 'Email Id', 'required|valid_email');
+        if ($this->form_validation->run()) {
+            $email = $this->input->post('email', true);
+            $apiResponse = $this->pronero->forgotPassword($email);
+            $this->response['is_error'] = 0;
+            $this->response['msg'] = $apiResponse->message[0];
+        } else {
+            $this->response['msg'] = validation_errors();
+        }
+        return $this->response;
+    }
+
 
     public function profile()
     {
@@ -86,16 +101,6 @@ class UserModel extends MY_Model
         return $lastId;
     }
 
-    public function forgot_password()
-    {
-        $this->form_validation->set_rules('email', 'Email Id', 'required|valid_email');
-        if ($this->form_validation->run()) {
-            $email = $this->input->post('email', true);
-        } else {
-            $lastId = validation_errors();
-        }
-        return $lastId;
-    }
 
     public function add()
     {
