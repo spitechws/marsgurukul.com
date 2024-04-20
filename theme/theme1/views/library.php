@@ -34,10 +34,10 @@
 <div class="container smart-class">
   <div class="row">
     <div class="col-md-6">
-      <img src="img/lib2.jpg" data-aos="fade-right">
+      <img src="img/lib2.jpg')?>" data-aos="fade-right">
     </div>
     <div class="col-md-6">
-      <img src="img/lib1.jpg" data-aos="fade-left">
+      <img src="img/lib1.jpg')?>" data-aos="fade-left">
     </div>
     <div class="col-md-12 mt-3" data-aos="zoom-out">
       <p>“A place without books is a body without a soul”
