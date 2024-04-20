@@ -3,8 +3,8 @@
     <div class="">
         <div class="top-nav">
             <ul>
-                <li><a href="index.php"><i class="fa-solid fa-house"></i> Home</a></li>
-                <li><a href="disclosure.php" class="disclosure"> CBSE Mandatory Disclosure</a></li>
+                <li><a href="<?php echo base_url() ?>"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
                 <li><a href="#" class="phone"><i class="fa-solid fa-phone-volume"></i> +91-8184071000</a></li>
                 <li><a href="#" class="whats"><i class="fa-brands fa-whatsapp"></i> +91-8184072000</a></li>
                 <li><a href="#"><i class="fa-regular fa-envelope"></i> info@marsgurukul.com</a></li>
@@ -30,7 +30,7 @@
                 <div class="col-md-4">
                     <div class="headerarea__left">
                         <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="index.php"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png')?>" alt="logo"></a>
+                            <a href="index.php"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo"></a>
                         </div>
                     </div>
                 </div>
@@ -96,7 +96,9 @@
             <div class="row align-items-center">
                 <div class="col-6">
                     <div class="mobile-logo">
-                        <a class="logo__dark" href="index.php"><img src="img/gislogo.png" alt="logo"></a>
+                        <a class="logo__dark" href="index.php">
+                            <img src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo">
+                        </a>
                     </div>
                 </div>
                 <div class="col-6">
@@ -104,7 +106,9 @@
                         <div class="headerarea__right">
                         </div>
                         <div class="mobile-off-canvas">
-                            <a class="mobile-aside-button" href="#"><i class="icofont-navigation-menu" style="color:#00a5db"></i></a>
+                            <a class="mobile-aside-button" href="#">
+                                <i class="icofont-navigation-menu" style="color:#00a5db"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
