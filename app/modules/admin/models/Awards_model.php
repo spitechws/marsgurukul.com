@@ -23,11 +23,11 @@ class Awards_model extends Content_model
                 "image" => $image,
             );
             $lastId = $this->saveContent($aInput);
+            $this->response['is_error'] = 0;
             $this->response['msg'] = $lastId;
         }
         else
         {
-            $this->response['is_error'] = 1;
             $this->response['msg'] = validation_errors();
         }
         return $this->response;

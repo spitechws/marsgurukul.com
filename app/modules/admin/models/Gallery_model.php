@@ -17,8 +17,8 @@ class Gallery_model extends Content_model
             );
             $lastId = $this->saveContent($aInput);
             $this->response['msg'] = $lastId;
+            $this->response['is_error'] = 0;
         } else {
-            $this->response['is_error'] = 1;
             $this->response['msg'] = validation_errors();
         }
         return $this->response;
@@ -61,12 +61,11 @@ class Gallery_model extends Content_model
                     "image " => $image['file'],
                 );
                 $this->response['msg'] = $this->saveContent($aInput);
+                $this->response['is_error'] = 0;
             } else {
-                $this->response['is_error'] = 1;
                 $this->response['msg'] = $image['file'];
             }
         } else {
-            $this->response['is_error'] = 1;
             $this->response['msg'] = validation_errors();
         }
         return $this->response;

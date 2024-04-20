@@ -15,17 +15,15 @@
                                 <th width="15%">Role</th>
                                 <th width="15%">Email</th>
                                 <th width="20%">Mobile</th>
-                                <th width="10%">Status</th>
                                 <th width="*">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php
                             $columns = 5;
-                            if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)) {
-                                $i = get_grid_sn();
+                            if (!empty($aGrid->rows)) {
+                                $i = getGridSN();
                                 foreach ($aGrid->rows as $row) {
-                                    $status = status();
                                     $status = $status[$row->status]
                             ?>
                                     <tr>

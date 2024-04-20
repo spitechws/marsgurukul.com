@@ -607,7 +607,7 @@ class CI_Loader
 			{
 				if (file_exists($path . 'helpers/' . $ext_helper . '.php'))
 				{
-					include_once($path . 'helpers/' . $ext_helper . '.php');
+					require_once($path . 'helpers/' . $ext_helper . '.php');
 					$ext_loaded = true;
 				}
 			}
@@ -621,7 +621,7 @@ class CI_Loader
 					show_error('Unable to load the requested file: helpers/' . $helper . '.php');
 				}
 
-				include_once($base_helper);
+				require_once($base_helper);
 				$this->_ci_helpers[$helper] = true;
 				log_message('info', 'Helper loaded: ' . $helper);
 				continue;
@@ -632,7 +632,7 @@ class CI_Loader
 			{
 				if (file_exists($path . 'helpers/' . $helper . '.php'))
 				{
-					include_once($path . 'helpers/' . $helper . '.php');
+					require_once($path . 'helpers/' . $helper . '.php');
 
 					$this->_ci_helpers[$helper] = true;
 					log_message('info', 'Helper loaded: ' . $helper);
@@ -961,7 +961,7 @@ class CI_Loader
 		}
 		else
 		{
-			include($_ci_path); // include() vs include_once() allows for multiple views with the same name
+			include($_ci_path); // include() vs require_once() allows for multiple views with the same name
 		}
 
 		log_message('info', 'File loaded: ' . $_ci_path);
@@ -1074,7 +1074,7 @@ class CI_Loader
 				continue;
 			}
 
-			include_once($filepath);
+			require_once($filepath);
 			return $this->_ci_init_library($class, '', $params, $object_name);
 		}
 
@@ -1140,7 +1140,7 @@ class CI_Loader
 			if (file_exists($path = $path . 'libraries/' . $file_path . $library_name . '.php'))
 			{
 				// Override
-				include_once($path);
+				require_once($path);
 				if (class_exists($prefix . $library_name, false))
 				{
 					return $this->_ci_init_library($library_name, $prefix, $params, $object_name);
@@ -1152,7 +1152,7 @@ class CI_Loader
 			}
 		}
 
-		include_once(BASEPATH . 'libraries/' . $file_path . $library_name . '.php');
+		require_once(BASEPATH . 'libraries/' . $file_path . $library_name . '.php');
 
 		// Check for extensions
 		$subclass = config_item('subclass_prefix') . $library_name;
@@ -1160,7 +1160,7 @@ class CI_Loader
 		{
 			if (file_exists($path = $path . 'libraries/' . $file_path . $subclass . '.php'))
 			{
-				include_once($path);
+				require_once($path);
 				if (class_exists($subclass, false))
 				{
 					$prefix = config_item('subclass_prefix');

@@ -12,9 +12,8 @@ $autoload['libraries'] = array(
 $autoload['drivers'] = [];
 
 $autoload['helper'] = array(
-    'url', 'app', 'html', 'db', 'form', 'app_export',
-    'ckeditor', 'module', 'language', 'file', 'dataset',
-    'sms_email', 'common'
+    'url', 'app', 'html', 'db', 'form',
+    'ckeditor', 'module', 'language', 'file','common'
 );
 
 $autoload['config'] = [];

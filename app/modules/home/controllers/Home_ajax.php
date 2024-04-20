@@ -62,40 +62,5 @@ class Home_ajax extends Admin_Controller
         echo json_encode($response);
     }
 
-    function get_location()
-    {
-        $search_text = $_POST['term'];
-        $location_object_array = $this->oMainModel->get_location($search_text);
-        $response = array("data" => $location_object_array);
-        $response['csrf_token_name'] = $this->security->get_csrf_token_name();
-        $response['csrf_hash'] = $this->security->get_csrf_hash();
-        echo json_encode($response);
-    }
-
-    //------home---------
-    function load_state()
-    {
-        $response = array("data" => "", "csrf_token_name" => "", "csrf_hash" => "");
-        $country_id = $_POST['country_id'];
-        $this->oMainModel->setTable('state');
-        $aState = $this->oMainModel->getRecords('state_id,state_name', array("country_id" => $country_id), array("sort" => "state_name", "order" => "asc"));
-
-        $response['data'] = $aState;
-        $response['csrf_token_name'] = $this->security->get_csrf_token_name();
-        $response['csrf_hash'] = $this->security->get_csrf_hash();
-        echo json_encode($response);
-    }
-
-    function load_city()
-    {
-        $response = array("data" => "", "csrf_token_name" => "", "csrf_hash" => "");
-        $state_id = $_POST['state_id'];
-        $this->oMainModel->setTable('city');
-        $aCity = $this->oMainModel->getRecords('city_id,city_name', array("state_id" => $state_id), array("sort" => "city_name", "order" => "asc"));
-
-        $response['data'] = $aCity;
-        $response['csrf_token_name'] = $this->security->get_csrf_token_name();
-        $response['csrf_hash'] = $this->security->get_csrf_hash();
-        echo json_encode($response);
-    }
+   
 }

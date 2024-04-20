@@ -11,7 +11,7 @@
                     $activeClass = 'hide';
                 }
                 $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
-                echo form_open_multipart(get_current_url(), $attribute);
+                echo form_open_multipart(currentURL(), $attribute);
                 echo form_hidden('id', $edit_id);
                 show_message();
                 ?>

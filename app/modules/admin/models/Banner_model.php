@@ -6,15 +6,15 @@ if (!defined('BASEPATH'))
 class Banner_model extends MY_Model
 {
 
-    function __construct()
+    public function __construct()
     {
         parent::__construct();
         parent::setTable('banner');
     }
 
-    function add()
+    public function add()
     {
-        //debug($_FILES);
+       
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $editId = $this->input->post('banner_id');
         $this->form_validation->set_rules('caption', lang('Image Caption'), "required");
@@ -23,7 +23,7 @@ class Banner_model extends MY_Model
             $short_description = $this->input->post('short_description', true);
 
             $image = '';
-            $row = parent::getRecord('*', array("banner_id" => $editId));
+            $row = get_row('banner', ["banner_id" => $editId]);
             if (isset($_FILES['image']['name']) && $_FILES['image']['name'] != "") {
                 $image = upload_media('image', 'jpg|jpeg|png|gif|bmp', 'banner');
                 if (isset($image['error'])) {
@@ -62,7 +62,7 @@ class Banner_model extends MY_Model
         return $response;
     }
 
-    function get_list($str_select = '*', $aWhere = [])
+    public function get_list($str_select = '*', $aWhere = [])
     {
 
         $this->db->select($str_select);

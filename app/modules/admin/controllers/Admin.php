@@ -9,33 +9,18 @@ class Admin extends Base_Controller
         $this->load->model('UserModel', 'oMainModel');
     }
 
-    public function auth()
-    {
-        $spitechApi = new SpiTechApi();
-        $response = $spitechApi->getAuth('spitechtesting@gmail.com', 'Meta@190712');
-        debug($response);
-    }
-
     public function index()
     {
         if (isset($_SESSION['aUser']) && $_SESSION['aUser']->user_id > 0) {
-            redirect(base_url() . 'admin_dashboard/');
+            redirect(base_url('admin_dashboard'));
         }
         if (isset($_POST['submitform'])) {
-            $lastId = $this->oMainModel->login();
-            if (is_object($lastId) && !empty($lastId)) {
-                $_SESSION['aUser'] = $lastId;
-                updateConfig(array('language' => $language));
-                redirect(base_url() . 'admin_dashboard/');
-            } elseif ($lastId == "Invalid") {
-                set_message('Invalid login details', 'e');
-                redirect(admin_url());
-            } elseif ($lastId == "Inactive") {
-                set_message(lang('Your account is not active. Please contact administrator'), 'e');
-                redirect(admin_url());
+            $response = $this->oMainModel->login();
+            if ($response['is_error']) {
+                set_message($response['msg'], 'e');
             } else {
-                set_message($lastId, 'e');
-                redirect(admin_url());
+                $_SESSION['aUser'] = $response['msg'];
+                redirect(base_url('admin_dashboard'));
             }
         }
         $data['title'] = lang("Log in");
@@ -46,21 +31,20 @@ class Admin extends Base_Controller
     public  function logout()
     {
         session_destroy();
-        header('location:' . admin_url());
+        header('location:' . adminURL());
     }
 
     public function forgot_password()
     {
         if (isset($_SESSION['aUser']) && $_SESSION['aUser']->user_id > 0) {
-            redirect(base_url() . 'admin_dashboard/');
+            redirect(base_url('admin_dashboard'));
         }
         if (isset($_POST['submitform'])) {
-            $lastId = $this->oMainModel->forgot_password();
-            if ($lastId > 0) {
-                set_message("Your new password is sent to your email id");
-                redirect(admin_url());
+            $response = $this->oMainModel->forgotPassword();
+            if ($response['is_error']) {
+                set_message($response['msg'], 'e');
             } else {
-                set_message($lastId, 'e');
+                set_message($response['msg']);
             }
         }
         $data['title'] = lang('Password Reset');

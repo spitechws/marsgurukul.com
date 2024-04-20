@@ -12,12 +12,11 @@ class UserModel extends MY_Model
         parent::setTable('user');
     }
 
-    public function user_list($aWhere = [])
+    public function userList($aWhere = [])
     {
-        $str_select = 't1.*,t2.role';
+        $str_select = 't1.*';
         $this->db->select($str_select);
         $this->db->from(tbl_prefix() . 'user as t1');
-        $this->db->join(tbl_prefix() . 'user_role as t2', 't1.role_id=t2.role_id');
         if (isset($_GET['search_key']) && $_GET['search_key'] != '') {
             $this->db->like('t1.name', $_GET['search_key']);
             $this->db->or_like('t1.mobile', $_GET['search_key']);
@@ -28,9 +27,9 @@ class UserModel extends MY_Model
         if ($this->uri->segment(3)) {
             $offset = $this->uri->segment(3);
         }
-        $this->db->where("t1.role_id>", 1);
+        $this->db->where("t1.role_id !=", USER_ROLE_SUPERADMIN);
         $this->db->where($aWhere);
-        $this->db->order_by("t1.sequence_no", 'asc');
+        $this->db->order_by("t1.name", 'asc');
         $this->db->limit($limit, $offset);
         $res = $this->db->get()->result();
         $res = parent::customPagination($res);
@@ -44,17 +43,46 @@ class UserModel extends MY_Model
         if ($this->form_validation->run()) {
             $email = $this->input->post('email');
             $password = $this->input->post('password');
-            $apiResponse =$this->pronero->login($email, $password);
+            $apiResponse = $this->pronero->login($email, $password);
             if (!empty($apiResponse->data->id)) {
-                $lastId = $apiResponse->data;
+                $email = $apiResponse->data->email;
+                //check user exist in the current database or not, if not then create with admin role by default
+                $row = get_row('user', ['email' => $email]);
+                if (empty($row->user_id)) {
+                    $aInput = [
+                        'name' => 'Admin',
+                        'email' => $email,
+                        'role_id' => USER_ROLE_ADMIN
+                    ];
+                    $this->db->insert(tbl_prefix() . 'user', $aInput);
+                }
+                $row = get_row('user', ['email' => $email]);
+                $user = array_merge(object2Array($row), object2Array($apiResponse->data));
+                $this->response['is_error'] = 0;
+                $this->response['msg'] = (object)$user;
             } else {
-                $lastId = 'Invalid';
+                $this->response['msg'] = $apiResponse->message[0];
             }
         } else {
-            $lastId = validation_errors();
+            $this->response['msg'] = validation_errors();
         }
-        return $lastId;
+        return $this->response;
     }
+
+    public function forgotPassword()
+    {
+        $this->form_validation->set_rules('email', 'Email Id', 'required|valid_email');
+        if ($this->form_validation->run()) {
+            $email = $this->input->post('email', true);
+            $apiResponse = $this->pronero->forgotPassword($email);
+            $this->response['is_error'] = 0;
+            $this->response['msg'] = $apiResponse->message[0];
+        } else {
+            $this->response['msg'] = validation_errors();
+        }
+        return $this->response;
+    }
+
 
     public function profile()
     {
@@ -73,73 +101,6 @@ class UserModel extends MY_Model
         return $lastId;
     }
 
-    public function forgot_password()
-    {
-        $this->form_validation->set_rules('email', 'Email Id', 'required|valid_email');
-        if ($this->form_validation->run()) {
-            $email = $this->input->post('email', true);
-            $row = get_row('user', array("email" => filterValue($email)));
-            if (isset($row) && is_object($row) && !empty($row)) {
-                if ($row->role_id == "0") {
-                    $lastId = "Superadmin Password Reset Not Allowed";
-                } else {
-                    $password = random_string(8);
-                    $aInput = array(
-                        "password" => md5($password)
-                    );
-                    $_POST['rowId'] = $row->user_id;
-                    $lastId = parent::save($this->tbl_name, $aInput, 'user_id');
-                    //---------sending mail------------
-                    $template = messageTemplate(1);
-                    $subject = $template->subject;
-                    $message = $template->message;
-                    $message = str_replace('[[NAME]]', $row->name, $message);
-                    $message = str_replace('[[LOGIN_URL]]', admin_url(), $message);
-                    $message = str_replace('[[USERNAME]]', $row->email, $message);
-                    $message = str_replace('[[PASSWORD]]', $password, $message);
-                    $message = str_replace('[[SITENAME]]', config_item('site_name'), $message);
-
-                    $arrParam = array(
-                        'to' => $row->email,
-                        'subject' => $subject,
-                        'message' => $message
-                    );
-                    send_spitech_mail($arrParam);
-                }
-            } else {
-                $lastId = "This email id is not registered with us.";
-            }
-        } else {
-            $lastId = validation_errors();
-        }
-        return $lastId;
-    }
-
-    public function changePass()
-    {
-        $editId = $_SESSION['aUser']->user_id;
-        $this->form_validation->set_rules('password', 'Old Password', 'required');
-        $this->form_validation->set_rules('new_password', 'New Password', 'required');
-        $this->form_validation->set_rules('re_password', 'Re Password', 'required|matches[new_password]');
-        if ($this->form_validation->run()) {
-            $password = $this->input->post('password', true);
-            $re_password = $this->input->post('re_password', true);
-            parent::setTable('user');
-            $row = parent::getRecord('password', array("user_id" => $editId, "password" => md5($password)));
-            if (isset($row) && is_object($row) && !empty($row)) {
-                $aInput = array(
-                    "password" => md5(filterValue($re_password))
-                );
-                $_POST['rowId'] = $editId;
-                $lastId = parent::save($this->tbl_name, $aInput, 'user_id');
-            } else {
-                $lastId = "Please enter correct old passowrd.";
-            }
-        } else {
-            $lastId = validation_errors();
-        }
-        return $lastId;
-    }
 
     public function add()
     {
@@ -251,8 +212,7 @@ class UserModel extends MY_Model
                 "user_id" => $user_id,
                 "module_id" => $data->id
             );
-            parent::setTable('user_permission');
-            $row = parent::getRecord('*', $input_array);
+            $row = get_row('user_permission', $input_array);
             if (empty($row)) {
                 $this->db->insert(tbl_prefix() . 'user_permission', $input_array);
             }

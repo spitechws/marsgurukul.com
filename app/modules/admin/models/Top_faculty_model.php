@@ -18,10 +18,10 @@ class Top_faculty_model extends Content_model
             );
             $lastId = $this->saveContent($aInput);
             $this->response['msg'] = $lastId;
+            $this->response['is_error'] = 0;
         }
         else
         {
-            $this->response['is_error'] = 1;
             $this->response['msg'] = validation_errors();
         }
         return $this->response;

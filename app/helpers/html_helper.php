@@ -1,43 +1,31 @@
 <?php
 
-function meta_tags($cms)
+function metaTags($cms)
 {
     $html = '<meta charset="utf-8" />';
     $html .= "\n\t" . '<meta http-equiv="X-UA-Compatible" content="IE=edge" />';
     $html .= "\n\t" . '<meta name="viewport" content="width=device-width, initial-scale=1" />';
-    if (isset($cms->meta_description) && $cms->meta_description != '') {
-        $html .= "\n\t" . '<meta name="description" content="' . $cms->meta_description . '"/>';
-    }
-    if (isset($cms->meta_keywords) && $cms->meta_keywords != '') {
-        $html .= "\n\t" . '<meta name="keywords" content="' . $cms->meta_keywords . '" />';
-    }
-    if (isset($cms->meta_robots) && $cms->meta_robots != '') {
-        $html .= "\n\t" . '<meta name="robots" content="' . $cms->meta_robots . '" />';
+    if (!empty($cms)) {
+        if (isset($cms->meta_description) && $cms->meta_description != '') {
+            $html .= "\n\t" . '<meta name="description" content="' . $cms->meta_description . '"/>';
+        }
+        if (isset($cms->meta_keywords) && $cms->meta_keywords != '') {
+            $html .= "\n\t" . '<meta name="keywords" content="' . $cms->meta_keywords . '" />';
+        }
+        if (isset($cms->meta_robots) && $cms->meta_robots != '') {
+            $html .= "\n\t" . '<meta name="robots" content="' . $cms->meta_robots . '" />';
+        }
     }
     echo $html;
 }
 
-function google_analytics()
+function googleAnalytics()
 {
     $code = config_item('google_analytics_code');
     if (isset($code) && $code != '') {
         echo $code;
     }
 }
-
-function get_review_star($rating)
-{
-    $html = '<span>';
-    for ($i = 1; $i <= $rating; $i++) {
-        $html .= '<span class="fa fa-star star-checked"></span>';
-    }
-    for ($i = $rating; $i <= 5; $i++) {
-        $html .= '<span class="fa fa-star"></span>';
-    }
-    $html .= '</span>';
-    echo $html;
-}
-
 
 //forms
 function formButton($action, $url = '', $msg = '')
@@ -122,7 +110,7 @@ function formOpen(string $name, array $hidden = [], string $method = "post")
     if ($method == 'post') {
         $attribute['enctype'] = "multipart/form-data";
     }
-    $html = form_open(get_current_url(), $attribute);
+    $html = form_open(currentURL(), $attribute);
     foreach ($hidden as $key => $value) {
         $html .= form_hidden($key, $value);
     }

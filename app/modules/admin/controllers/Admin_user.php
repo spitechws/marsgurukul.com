@@ -2,7 +2,6 @@
 
 class Admin_user extends Admin_Controller
 {
-
     public function __construct()
     {
         parent::__construct();
@@ -13,12 +12,22 @@ class Admin_user extends Admin_Controller
 
     public function index()
     {
-        $data['aGrid'] = $this->oMainModel->user_list();
+        $data['aGrid'] = $this->oMainModel->userList();
         $data['moduleUrl'] = $this->getModuleUrl();
         $data['title'] = "User";
         $data['menu'] = 'config';
-        $data['breadcrumb'] = array('' => 'Users');
+        $data['breadcrumb'] = ['' => 'Users'];
         loadAdminView('user/index', $data);
+        hide_message();
+    }
+
+    public function role()
+    {
+        $data['moduleUrl'] = $this->getModuleUrl();
+        $data['title'] = "Role";
+        $data['menu'] = 'config';
+        $data['breadcrumb'] = ['admin_user' => 'Users',''=>'Role'];
+        loadAdminView('user/role', $data);
         hide_message();
     }
 
@@ -32,8 +41,8 @@ class Admin_user extends Admin_Controller
             redirect($this->getModuleUrl());
         }
 
-        $this->oMainModel->setTable('user');
-        $data['aContentInfo'] = $this->oMainModel->getRecord('*', array("user_id" => $user_id));
+        
+        $data['aContentInfo'] = get_row('user', array("user_id" => $user_id));
         $data['aUserMenu'] = $this->oMainModel->get_permissions($user_id);
         $data['user_id'] = $user_id;
         if (empty($data['aContentInfo'])) {
@@ -49,7 +58,7 @@ class Admin_user extends Admin_Controller
 
     public function add($editId = 0)
     {
-        debug(SpiTechApi::API_KEY);
+       
         if (isset($_POST['submitform'])) {
             $response = $this->oMainModel->add();
             if ($response['is_error'] == 0) {
@@ -59,10 +68,8 @@ class Admin_user extends Admin_Controller
                 set_message($response['msg'], 'e');
             }
         }
-        $data['aContentInfo'] = $this->oMainModel->getRecord('*', array("user_id" => $editId));
+        $data['aContentInfo'] = get_row('user', array("user_id" => $editId));
         $this->oMainModel->setTable('user_role');
-        $data['aRole'] = $this->oMainModel->getRecords('*', array("role_id >" => 1));
-
         $data['moduleUrl'] = $this->getModuleUrl();
         $data['title'] = "User";
         $data['menu'] = 'admin';

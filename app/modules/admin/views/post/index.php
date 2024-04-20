@@ -22,7 +22,7 @@
                                 <?php
                                 $columns = 4;
                                 if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)) {
-                                    $i = get_grid_sn();
+                                    $i = getGridSN();
                                     foreach ($aGrid->rows as $row) {
                                 ?>
                                         <tr>
