@@ -2,29 +2,29 @@
 <?php require_once('menu.php') ?>
 
 <div class="breadcrumbarea" style="background:url('img/counter.jpg');">
-    <div class="container">
-        <div class="row">
-            <div class="col-xl-12">
-                <div class="breadcrumb__content__wraper aos-init aos-animate" data-aos="fade-up">
-                    <div class="breadcrumb__title">
-                        <h2 class="heading">Mess Fees</h2>
-                    </div>
-                    <div class="breadcrumb__inner">
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li>Mess Fees</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-12">
+        <div class="breadcrumb__content__wraper aos-init aos-animate" data-aos="fade-up">
+          <div class="breadcrumb__title">
+            <h2 class="heading">Mess Fees</h2>
+          </div>
+          <div class="breadcrumb__inner">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li>Mess Fees</li>
+            </ul>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
 
 <div class="container mess-1 mt-5">
   <h1>Our Mess</h1>
   <div class="row">
-  <div class="col-md-6" data-aos="zoom-out">
+    <div class="col-md-6" data-aos="zoom-out">
       <p>“A clean and hygienic food develops healthy mind and body” is the motto on which our mess is working days and nights so as to develop the overall physical features of healthy child – tomorrow’s future.
 
         To compensate with it we have a separate, well spacious, clean & hygienic dining hall where healthy and nutritious pure vegetarian food is served with purified RO drinking water.
@@ -32,7 +32,7 @@
         Food for each student is provided under supervision or special guidance of well-educated teachers. A caring with sharing factor always works inside the cool atmosphere of canteen. Canteen always teaches candidates to have spirit of oneness i.e.- they sit for food together and get up from their table at once.</p>
     </div>
     <div class="col-md-6">
-      <img src="img/mess.jpg" data-aos="zoom-in">
+      <img src="<?php echo siteAsset('img/mess.jpg') ?>" data-aos="zoom-in">
     </div>
   </div>
 </div>
