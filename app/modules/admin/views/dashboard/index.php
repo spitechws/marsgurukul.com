@@ -16,8 +16,8 @@
             <a href="<?php echo base_url($url); ?>">
                 <div class="panel panel-blue panel-widget ">
                     <div class="row no-padding">
-                        <div class="col-sm-3 col-lg-5 widget-left">
-                            <em class="glyphicon glyphicon-th"></em>
+                        <div class=" mb-2 col-sm-3 col-lg-5 widget-left bg-danger">
+                            <i class=" new-icon bi bi-arrow-right-circle-fill"></i>
                         </div>
                         <div class="col-sm-9 col-lg-7 widget-right">
                             <div class="text-muted"><?php echo $lable; ?></div>

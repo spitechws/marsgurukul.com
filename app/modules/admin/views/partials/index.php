@@ -9,7 +9,7 @@
             <div class="col-md-2">
                 <?php require_once('sidebar.php'); ?>
             </div>
-            <div class="col-md-10">
+            <div class="col-md-10 p-2">
                 <?php get_breadcrumb($breadcrumb) ?>
                 <?php require_once(modulePath('admin') . $view_name); ?>
             </div>
