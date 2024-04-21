@@ -586,8 +586,8 @@ function get_search_form($controls, $module_url, $search_key_place_holder = '', 
     }
     $search_key_place_holder = lang($search_key_place_holder);
 
-    $html = '<div class="col-xs-12 no-padding table-search">
-	<form method="get"><div class="form-group">';
+    $html = ' <div class="col-xs-12 no-padding table-search">
+	<form method="get"><div class="form-group"><div class="row">';
 
     $search_col = 3;
     $from_date_col = 0;
@@ -621,7 +621,7 @@ function get_search_form($controls, $module_url, $search_key_place_holder = '', 
         $html .= '&nbsp;<button type="button" onclick="goto(\'' . $module_url . $add_url . '/\')" class="btn btn-primary" title="' . lang('Add') . '">
 		<i class="glyphicon glyphicon-plus"></i>&nbsp;' . lang('Add') . '</button>';
     }
-    $html .= '</div>';
+    $html .= '</div></div>';
     $html .= '</div></form></div>';
     echo $html;
 }
