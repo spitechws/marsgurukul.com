@@ -12,7 +12,7 @@
     <link href="<?php assets(); ?>bootstrap-table/bootstrap-table.css" rel="stylesheet">
     <link href="<?php assets(); ?>bootstrap-table/extensions/reorder-rows/bootstrap-table-reorder-rows.css" rel="stylesheet">
     <link href="<?php assets(); ?>css/styles.css" rel="stylesheet">
-    <link href="<?php assets(); ?>css/theme.css" rel="stylesheet">
+    <link href="<?php assets(); ?>css/admin.css" rel="stylesheet">
     <script src="<?php assets(); ?>js/jquery-1.11.1.min.js"></script>
     <script src="<?php echo base_url(); ?>ckeditor/ckeditor.js"></script>
     <!---Custom Javascript-->

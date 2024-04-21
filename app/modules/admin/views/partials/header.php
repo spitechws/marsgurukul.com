@@ -8,7 +8,7 @@
 <link href="<?php assets();?>css/bootstrap.min.css" rel="stylesheet">
 <link href="<?php assets();?>css/datepicker3.css" rel="stylesheet">
 <link href="<?php assets();?>css/styles.css" rel="stylesheet">
-<link href="<?php assets();?>css/theme.css" rel="stylesheet">
+<link href="<?php assets();?>css/admin.css" rel="stylesheet">
 <script src="<?php assets();?>js/jquery-1.11.1.min.js" ></script>
 <!--[if lt IE 9]>
 <script src="js/html5shiv.js"></script>

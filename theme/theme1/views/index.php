@@ -2,7 +2,6 @@
  <?php require_once('menu.php') ?>
  <?php require_once('slider.php') ?>
  <main class="main_wrapper overflow-hidden">
-
      <div class="container mt-5 mb-5">
          <div class="row">
              <div class="col-md-12 news-sec">
@@ -39,7 +38,7 @@
                      </div>
                      <div class="choose-list">
                          <div class="icon"><i class="fa fa-trophy" aria-hidden="true"></i></div>
-                      
+
                          <div class="list-cnt">
                              <h3>
                                  <font>Career & Guidance Cell</font> <span><a href="">Click here</a></span>
@@ -47,38 +46,38 @@
                              <p>The Career guidance and counselling programme at DPS Janjgir aims to help students make more informed and better educational and career choices. </p>
                          </div>
                          <span class=" number">03</span> <i class="fa fa-leaf" aria-hidden="true"></i>
-                         </div>
                      </div>
+                 </div>
 
-                     <div class="col-sm-12 col-md-6 " style="padding-top:30px">
-                         <div class="choose-cnt">
-                             <h2>Welcome to <span>GIS, Janjgir</span> </h2>
-                             <p align="justify">Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. </p>
+                 <div class="col-sm-12 col-md-6 " style="padding-top:30px">
+                     <div class="choose-cnt">
+                         <h2>Welcome to <span>GIS, Janjgir</span> </h2>
+                         <p align="justify">Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. </p>
 
-                             <div class="equipmets">
-                                 <h3>GIS Campus Tour</h3>
-                                 <div class="owl-carousel owl-theme">
-                                     <div class="item">
-                                         <img src="<?php echo siteAsset('img/gallery/1.JPG')?>" alt="">
-                                     </div>
-                                     <div class="item">
-                                         <img src="<?php echo siteAsset('img/gallery/2.JPG')?>" alt="">
-                                     </div>
-                                     <div class="item">
-                                         <img src="<?php echo siteAsset('img/gallery/3.JPG')?>" alt="">
-                                     </div>
-                                     <div class="item">
-                                         <img src="<?php echo siteAsset('img/gallery/4.JPG')?>" alt="">
-                                     </div>
-                                     <div class="item">
-                                         <img src="<?php echo siteAsset('img/gallery/5.JPG')?>" alt="">
-                                     </div>
+                         <div class="equipmets">
+                             <h3>GIS Campus Tour</h3>
+                             <div class="owl-carousel owl-theme">
+                                 <div class="item">
+                                     <img src="<?php echo siteAsset('img/gallery/1.JPG') ?>" alt="">
+                                 </div>
+                                 <div class="item">
+                                     <img src="<?php echo siteAsset('img/gallery/2.JPG') ?>" alt="">
+                                 </div>
+                                 <div class="item">
+                                     <img src="<?php echo siteAsset('img/gallery/3.JPG') ?>" alt="">
+                                 </div>
+                                 <div class="item">
+                                     <img src="<?php echo siteAsset('img/gallery/4.JPG') ?>" alt="">
+                                 </div>
+                                 <div class="item">
+                                     <img src="<?php echo siteAsset('img/gallery/5.JPG') ?>" alt="">
                                  </div>
                              </div>
                          </div>
                      </div>
                  </div>
              </div>
+         </div>
      </section>
 
 
@@ -111,7 +110,7 @@
                  </div>
                  <div class="col-md-6">
                      <div class="about pt-5">
-                         <img src="<?php echo siteAsset('img/about.jpg')?>" style="" class="img-fluid mx-auto rounded" alt="">
+                         <img src="<?php echo siteAsset('img/about.jpg') ?>" style="" class="img-fluid mx-auto rounded" alt="">
                      </div>
 
                  </div>
@@ -135,7 +134,7 @@
                                  <a href="#">Read More <i class="fa-solid fa-arrow-right"></i></a>
                              </div>
                              <div class="col-md-6 head-row " data-aos="fade-left">
-                                 <a href="#"><img src="<?php echo siteAsset('img/rajesh.jpg')?>" alt=""></a>
+                                 <a href="#"><img src="<?php echo siteAsset('img/rajesh.jpg') ?>" alt=""></a>
                              </div>
                          </div>
                      </div>
@@ -148,7 +147,7 @@
                                  <a href="#">Read More <i class="fa-solid fa-arrow-right"></i></a>
                              </div>
                              <div class="col-md-6 head-row" data-aos="fade-left">
-                                 <a href="#"><img src="<?php echo siteAsset('img/satish.jpg')?>" alt=""></a>
+                                 <a href="#"><img src="<?php echo siteAsset('img/satish.jpg') ?>" alt=""></a>
                              </div>
                          </div>
                      </div>
@@ -167,13 +166,13 @@
                  </div>
                  <div class=" col-md-12 col-sm-12 col-12 service__wrap__content">
                      <div class="service__animate__shape__2">
-                         <img loading="lazy" src="<?php echo siteAsset('img/service/service__shape__bg__1.png')?>" alt="">
+                         <img loading="lazy" src="<?php echo siteAsset('img/service/service__shape__bg__1.png') ?>" alt="">
                      </div>
                      <div class="row">
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f2.png')?>" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f2.png') ?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Smart Class Room</h3>
@@ -187,7 +186,7 @@
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f1.png')?>" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f1.png') ?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Sports</h3>
@@ -202,7 +201,7 @@
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f4.png')?>" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f4.png') ?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Play School</h3>
@@ -217,7 +216,7 @@
                          <div class=" col-md-3 col-sm-12" data-aos="fade-up">
                              <div class="single__service">
                                  <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f3.png')?>" class="img-fluid" alt="">
+                                     <img src="<?php echo siteAsset('img/f3.png') ?>" class="img-fluid" alt="">
                                  </div>
                                  <div class="service__content service__content__2">
                                      <h3>Mess Facility</h3>
@@ -248,7 +247,7 @@
                  <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
                      <div class="counterarea__text__wraper">
                          <div class="counter__img">
-                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__1.png')?>" alt="counter">
+                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__1.png') ?>" alt="counter">
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
@@ -263,7 +262,7 @@
                  <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
                      <div class="counterarea__text__wraper">
                          <div class="counter__img">
-                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__2.png')?>" alt="counter">
+                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__2.png') ?>" alt="counter">
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
@@ -278,7 +277,7 @@
                  <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
                      <div class="counterarea__text__wraper">
                          <div class="counter__img">
-                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__3.png')?>" alt="counter">
+                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__3.png') ?>" alt="counter">
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
@@ -407,7 +406,7 @@
              </div>
          </div>
      </section>
-   
+
 
      <section class="gal-sec" style="background-image:url('img/gal-bg-4.jpg')">
 
@@ -422,24 +421,24 @@
 
          <div class="container-fluid">
              <div class="gallery-wrap">
-                
+
                  <p id="backBtn" style="font-size: 28px"><i class="fa-solid fa-angle-left"></i></p>
 
                  <div class="gallery ">
 
                      <div>
-                         <a href="img/gallery/1.JPG" data-lightbox="mygallery"><span><img src="img/gallery/1.JPG" /></span></a>
-                         <a href="img/gallery/2.JPG" data-lightbox="mygallery"><span><img src="img/gallery/2.JPG" /></span></a>
-                         <a href="img/gallery/3.JPG" data-lightbox="mygallery"><span><img src="img/gallery/3.JPG" /></span></a>
-                         <a href="img/gallery/4.JPG" data-lightbox="mygallery"><span><img src="img/gallery/4.JPG" /></span></a>
+                         <a href="img/gallery/1.JPG" data-lightbox="mygallery"><span><img src="<?php echo siteAsset('img/gallery/1.JPG') ?>" /></span></a>
+                         <a href="img/gallery/2.JPG" data-lightbox="mygallery"><span><img src="<?php echo siteAsset('img/gallery/2.JPG') ?>" /></span></a>
+                         <a href="img/gallery/3.JPG" data-lightbox="mygallery"><span><img src="<?php echo siteAsset('img/gallery/3.JPG') ?>" /></span></a>
+                         <a href="img/gallery/4.JPG" data-lightbox="mygallery"><span><img src="<?php echo siteAsset('img/gallery/4.JPG') ?>" /></span></a>
 
                      </div>
-                    
-                 </div>                 
+
+                 </div>
                  <p id="nextBtn" style="font-size: 28px"><i class="fa-solid fa-angle-right"></i></p>
              </div>
          </div>
-     </section>    
+     </section>
 
      <section id="carousel">
          <div class="container mt-5">
@@ -453,10 +452,10 @@
                  <div class="item">
                      <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
                          <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
-                         <img src="img/testimonial1.png" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
+                         <img src="<?php echo siteAsset('img/testimonial1.png') ?>" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
                          <h4 class="mb-5">Student Name</h4>
                      </div>
-                 </div> 
+                 </div>
              </div>
          </div>
      </section>

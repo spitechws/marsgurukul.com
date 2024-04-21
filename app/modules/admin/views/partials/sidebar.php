@@ -1,4 +1,4 @@
-	<ul class="nav menu">
+	<ul class="nav menu admin-sidebar">
 
 		<?php
 		$menu = $menu ? $menu : 'modules';

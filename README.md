@@ -15,3 +15,8 @@
 4. Run all the migrations from db/migrations.sql
 5. Set database details and baseurl in app/config/development/constants.php
 6. Done, now you can open this project in your localhost
+
+
+## Integrations Steps
+- replace all src="img/gislogo.png"  with src="<?php echo siteAsset('img/gislogo.png') ?>"
+- replace all link href="disclosure.php"  with href="<?php echo base_url('disclosure') ?>"
