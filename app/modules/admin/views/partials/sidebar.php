@@ -84,11 +84,15 @@
 		// Show/hide module section
 		$('.parent > a').click(function() {
 			$(this).siblings('.children').collapse('toggle');
+			// Hide super admin section when module section is clicked
+			$('#sub-item-superadmin').collapse('hide');
 		});
 
 		// Show/hide super admin section
 		$('#superadmin-link').click(function() {
-			$('#sub-item-superadmin').collapse('toggle');
+			$(this).siblings('.children').collapse('toggle');
+			// Hide module section when super admin section is clicked
+			$('.children.collapse').collapse('hide');
 		});
 	});
 </script>
