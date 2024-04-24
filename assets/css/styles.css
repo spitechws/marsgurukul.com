@@ -16,7 +16,7 @@ p {
 a,
 a:hover,
 a:focus {
-  color: #30a5ff;
+  color: #dc3545;
   text-decoration: none !important;
 }
 
@@ -343,7 +343,9 @@ a.bg-danger:hover {
 .panel-default .panel-heading {
   background: #fff;
   border-bottom: 1px solid #ccc;
-  color: #5f6468;
+  color: #000000 !important;
+  padding: 6px;
+  font-family: math;
 }
 
 .panel-footer {
@@ -499,6 +501,7 @@ a.bg-danger:hover {
 
 .panel-widget {
   background: #fff;
+  margin-bottom: 10px;
 }
 
 /*Jumbotron*/
@@ -548,7 +551,7 @@ a.bg-danger:hover {
 
 .nav-pills li.active a,
 .nav-pills li.active a:hover {
-  background: #30a5ff;
+  background: #dc3545;
 }
 
 .tab-content {
@@ -696,10 +699,11 @@ a.bg-danger:hover {
 
 .breadcrumb {
   border-radius: 0;
-  padding: 10px 15px;
-  background: #fff;
+  padding: 5px 1px;
+  background: #dc3545;
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
   margin-bottom: 15px;
+  margin-left: 11px;
 }
 
 h1.page-header {
@@ -961,7 +965,7 @@ a.todo-list-item:focus {
 }
 
 .table-search div {
-  padding: 0px;
+  padding: 4px;
   margin-right: 5px;
 }
 
@@ -1001,4 +1005,27 @@ a.todo-list-item:focus {
 
 .pagination a:hover:not(.active) {
   background-color: #ddd;
+}
+.breadcrumb li {
+  margin-left: 7px !important;
+  color: #ffffff !important;
+  font-family: math !important;
+  font-weight: 600 !important;
+}
+.legend {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+}
+legend {
+  font-size: 17px;
+  font-weight: 600;
+  color: #198754;
+  font-family: math;
+}
+
+label {
+  font-size: 16px;
+  font-weight: 600;
+  font-family: math;
+  color: black;
 }

@@ -1,16 +1,15 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-body">
                 <?php
                 $edit_id = 0;
                 $activeClass = '';
-                if (isset($aContentInfo->id))
-                {
+                if (isset($aContentInfo->id)) {
                     $edit_id = $aContentInfo->id;
-                    $activeClass = 'hide';
+                    $activeClass = 'd-none';
                 }
-                $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
+                $attribute = array("id" => "form1", "method" => "post", "class" => "row g-3");
                 echo form_open_multipart(currentURL(), $attribute);
                 echo form_hidden('id', $edit_id);
                 show_message();
@@ -18,31 +17,43 @@
                 <fieldset>
                     <legend>Add/Edit</legend>
                     <div class="form-group">
-                        <label class="col-md-3 control-label">Title<span class="required">*</span></label>
-                        <div class="col-md-8">
-                            <?php
-                            $title = formValue('title', $aContentInfo);
-                            $extra = ["validate" => "Required", "class" => "form-control"];
-                            echo form_input('title', $title, $extra);
-                            formError('title');
-                            ?>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <label class="col-md-2 col-form-label">Title<span class="required">*</span></label>
+                            </div>
+
+
+                            <div class="col-md-7">
+                                <?php
+                                $title = formValue('title', $aContentInfo);
+                                $extra = ["validate" => "Required", "class" => "form-control"];
+                                echo form_input('title', $title, $extra);
+                                formError('title');
+                                ?>
+                            </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="col-md-3 control-label">Link URL<span class="required">*</span></label>
-                        <div class="col-md-8">
-                            <?php
-                            $short_content = formValue('short_content', $aContentInfo);
-                            $extra = ["validate" => "Required", "class" => "form-control"];
-                            echo form_input('short_content', $short_content, $extra);
-                            formError('short_content');
-                            ?>
+                        <div class="row">
+                            <div class="col-md-5">
+                                <label class="col-md-2 col-form-label">Link URL<span class="required">*</span></label>
+                            </div>
+
+
+                            <div class="col-md-7">
+                                <?php
+                                $short_content = formValue('short_content', $aContentInfo);
+                                $extra = ["validate" => "Required", "class" => "form-control"];
+                                echo form_input('short_content', $short_content, $extra);
+                                formError('short_content');
+                                ?>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <div class="col-md-6 col-md-offset-3">
+                    <div class="form-group text-center">
+                        <div class="col-md-12 ">
                             <?php formButton(BUTTON_SAVE) ?>
                             &nbsp;&nbsp;&nbsp;
                             <?php formButton(BUTTON_CANCEL) ?>
