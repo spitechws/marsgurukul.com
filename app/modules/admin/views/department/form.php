@@ -73,9 +73,9 @@
                         </div>
                     </div>
 
-
-
                     <div class="col-md-12 text-center mt-3">
+
+                    <div class="col-md-7 col-md-offset-5">
                         <input type="hidden" name="submitform" id="submitform" value="submit">
                         <button type="button" onclick="formValidate('form1')" class="btn btn-primary btn-md">Save</button>
                         &nbsp;&nbsp;&nbsp;
