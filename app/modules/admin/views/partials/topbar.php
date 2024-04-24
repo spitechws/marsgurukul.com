@@ -27,7 +27,7 @@
                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <?php echo $_SESSION['aUser']->name; ?>
                     </a>
-                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown" style="    margin-left: -79px;">
                         <li><a class="dropdown-item" href="<?php echo base_url('admin_dashboard/profile') ?>">Profile</a></li>
                         <li><a class="dropdown-item" href="<?php echo base_url('admin_dashboard/change_password') ?>">Change Password</a></li>
                         <?php if (isAdmin() || isSuperadmin()) { ?>

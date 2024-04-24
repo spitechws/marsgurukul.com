@@ -1,5 +1,9 @@
 <div class="row">
+
+    <div class="card bg-transparent">
+
     <div class="card">
+
         <div class="card-header"><?php echo $title ?> : Manage</div>
         <div class="card-body">
             <?php

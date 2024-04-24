@@ -100,7 +100,7 @@
                             </div>
                         </div>
                         <div class="panel panel-danger ">
-                            <div class="panel-heading bg-danger p-2 text-white">General Settings</div>
+                            <div class="panel-heading bg-danger p-2 text-white" style="color: white !importent;">General Settings</div>
                             <div class="row">
 
                             </div>
