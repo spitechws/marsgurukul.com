@@ -23,7 +23,7 @@
                                 <?php
                                 if (config_item('linkedin')) {
                                 ?>
-                                    <li><a href="<?php echo config_item('linkedin'); ?>"><i class="icofont-linkedin"></i></a></li>
+                                    <li><a href="<?php echo config_item('instragram'); ?>"><i class="icofont-linkedin"></i></a></li>
                                 <?php
                                 }
                                 ?>
@@ -45,16 +45,16 @@
                                 </li>
 
                                 <li>
-                                    <a href="admission-policy.php">Academics</a>
+                                    <a href="<?php echo base_url('academicstaff') ?>">Academics</a>
                                 </li>
                                 <li>
-                                    <a href="gallery.php">Gallery</a>
+                                    <a href="<?php echo base_url('gallery') ?>">Gallery</a>
                                 </li>
                                 <li>
-                                    <a href="labs.php">Facilities</a>
+                                    <a href="<?php echo base_url('career') ?>">career</a>
                                 </li>
                                 <li>
-                                    <a href="contact.php">Contact Us</a>
+                                    <a href="<?php echo base_url('contact') ?>">Contact Us</a>
                                 </li>
                             </ul>
                         </div>
@@ -164,51 +164,26 @@ foreach ($css as $link) {
     })
 </script>
 
+
 <script>
     $(document).ready(function() {
-
-        $(".filter-button").click(function() {
-            var value = $(this).attr('data-filter');
-
-            if (value == "all") {
-                $('.filter').show('1000');
-            } else {
-
-                $(".filter").not('.' + value).hide('3000');
-                $('.filter').filter('.' + value).show('3000');
-
+        $('.schoolgallery').owlCarousel({
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 2
+                },
+                1000: {
+                    items: 3
+                }
             }
-        });
-
-        if ($(".filter-button").removeClass("active")) {
-            $(this).removeClass("active");
-        }
-        $(this).addClass("active");
-
-    });
-</script>
-
-<script>
-    let scrollContainer = document.querySelector(".gallery");
-    let nextBtn = document.getElementById("nextBtn");
-    let backBtn = document.getElementById("backBtn");
-    let img = document.getElementById("1stImg");
-
-    scrollContainer.addEventListener("wheel", (evt) => {
-        evt.preventDefault();
-        scrollContainer.scrollLeft += evt.deltaY;
-        scrollContainer.style.scrollBehavior = "auto";
-    });
-
-    nextBtn.addEventListener("click", () => {
-        scrollContainer.style.scrollBehavior = "smooth";
-        scrollContainer.scrollLeft += 900;
-    });
-
-    backBtn.addEventListener("click", () => {
-        scrollContainer.style.scrollBehavior = "smooth";
-        scrollContainer.scrollLeft -= 900;
-    });
+        })
+    })
 </script>
 </body>
 

@@ -3,7 +3,7 @@
         'name' => '__root__',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '1c6c4679c42a56dcd8b4c096303f403411f1b732',
+        'reference' => 'b9d0509776c4d2d2fdcfc5e2afc74d77bbe25691',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         '__root__' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '1c6c4679c42a56dcd8b4c096303f403411f1b732',
+            'reference' => 'b9d0509776c4d2d2fdcfc5e2afc74d77bbe25691',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

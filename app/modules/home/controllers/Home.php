@@ -93,11 +93,6 @@ class Home extends Base_Controller
                 $data['aAdmissionList'] = $this->oMainModel->admission_list();
                 break;
 
-            case "download":
-                $data['aDownload'] = $this->oMainModel->download_list();
-                break;
-
-
             case "news":
                 $data['aNews'] = $this->oMainModel->news_list();
                 break;
@@ -118,92 +113,67 @@ class Home extends Base_Controller
                 }
                 break;
 
-            case "events-notification":
-                $data['aEvents'] = $this->oMainModel->events_list();
-                break;
+
             case "teaching-staff":
                 $data['aFaculty'] = get_rows('contact', ['category' => Contact_model::CATEGORY_TEACHING_STAFF]);
                 break;
-            case "non-teaching-staff":
-                $data['aFaculty'] = get_rows('contact', ['category' => Contact_model::CATEGORY_NON_TEACHING_STAFF]);
-                break;
-            case "iqac":
-                $data['aMeeting'] = $this->Iqac_meetings_model->list();
-                break;
-            case "merit":
-                $data['aPDF'] = $this->Uploads_model->list(['category' => Uploads_model::CATEGORY_MERIT_LIST]);
-                break;
+
             case "academic-calender":
                 $data['aPDF'] = $this->Uploads_model->list(['category' => Uploads_model::CATEGORY_ACADEMIC_CALENDAR]);
                 break;
-            case "admission-cell":
-                $data['aCategory'] = Contact_model::CATEGORY_LIST;
+
+            case "tc":
+                $view_name = 'tc';
+                $data['aTc'] = $this->oMainModel->module(MODULE_TC)->all();
                 break;
-            case "department":
-                $department_name = slug($_GET['name']);
-                $aDepartment = get_row('department', ['name' => $department_name]);
-                $data['cms']->page_title = Department_model::DEPARTMENT_LIST[$aDepartment->name];
-                $data['aDepartment'] = $aDepartment;
+
+            case "download":
+                $view_name = 'download';
+                $data['aDownload'] = $this->oMainModel->module(MODULE_DOWNLOAD)->all();
                 break;
-            case "college-activity":
-                $view_name = 'gallery';
-                $data['aGallery'] = $this->oMainModel->galleryList(['short_content' => 'college_activity']);
+            case "achievements":
+                $view_name = 'achievements';
+                $data['aAchievements'] = $this->oMainModel->module(MODULE_ACHIEVEMENTS)->all();
                 break;
-            case "department-activity":
-                $view_name = 'gallery';
-                $data['aGallery'] = $this->oMainModel->galleryList(['short_content' => 'department_activity']);
+            case "online-admission":
                 break;
-            case "academic-and-infrastructure":
-                $view_name = 'gallery';
-                $data['aGallery'] = $this->oMainModel->galleryList(['short_content' => 'academic_and_infrastructure']);
+            case "":
                 break;
-            case "nss":
-                $view_name = 'nss';
-                $data['aGallery'] = $this->oMainModel->galleryList(['short_content' => 'nss']);
+            case "director":
+                break;
+            case "academic-staff":
+                break;
+            case "campus":
+                break;
+            case "smart-class":
+
+            case "admission-policy":
+                break;
+
+            case "fees":
+                break;
+            case "mess-fees":
+                break;
+
+            case "location":
+                break;
+            case "career":
+                break;
+            case "gallery":
+                break;
+            case "smart-classroom":
+                break;
+            case "labs":
+                break;
+            case "labs":
+                break;
+            case "labs":
                 break;
             case "sports":
-                $view_name = 'sports';
-                $data['aGallery'] = $this->oMainModel->galleryList(['short_content' => 'sports']);
+                break;
+            case "transport":
                 break;
             case "library":
-                $view_name = 'library';
-                $data['aGallery'] = $this->oMainModel->galleryList(['short_content' => 'library']);
-                break;
-            case "yoga":
-                $view_name = 'yoga';
-                $data['aGallery'] = $this->oMainModel->galleryList(['short_content' => 'yoga']);
-                break;
-            case "naac":
-                break;
-            case "syllabus":
-                break;
-            case "about-college":
-                break;
-            case "chairman":
-                break;
-            case "princpal":
-                break;
-            case "affiliations-recognitions":
-                break;
-            case "student-achievement":
-                break;
-            case "college":
-                break;
-            case "webinar":
-                break;
-            case "fees-payment":
-                break;
-            case "admission-form":
-                break;
-            case "fee-structure":
-                break;
-            case "admission-guideline":
-                break;
-            case "code-of-conduct":
-                break;
-            case "merit-list":
-                break;
-            case "ecell":
                 break;
             default:
                 $view_name = 'cms';

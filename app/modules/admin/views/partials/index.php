@@ -6,10 +6,10 @@
     <?php require_once('topbar.php'); ?>
     <div style="overflow-x:hidden;">
         <div class="row">
-            <div class="col-md-2">
+            <div class="col-md-2 " style="background: #101010">
                 <?php require_once('sidebar.php'); ?>
             </div>
-            <div class="col-md-10">
+            <div class="col-md-10 p-2">
                 <?php get_breadcrumb($breadcrumb) ?>
                 <?php require_once(modulePath('admin') . $view_name); ?>
             </div>

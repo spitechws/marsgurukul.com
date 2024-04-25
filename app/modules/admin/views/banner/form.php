@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : Manage</div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : Manage</div>
+            <div class="card-body">
                 <?php
                 $edit_id = 0;
                 if (isset($aContentInfo->id)) {
@@ -12,22 +12,24 @@
                 show_message();
                 ?>
 
-
-                <div class="form-group">
-                    <?php
-                    $field = 'image';
-                    echo form_label('Banner Image', $field, ['class' => CONTROL_LABEL], true);
-                    ?>
-                    <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-3">
+                        <?php
+                        $field = 'image';
+                        echo form_label('Banner Image', $field, ['class' => 'form-label'], true);
+                        ?>
+                    </div>
+                    <div class="col-md-9 mt-3">
                         <?php formImage($field, $aContentInfo, 'content'); ?>
                     </div>
                 </div>
-
-                <div class="form-group">
-                    <?php
-                    $field = 'title';
-                    echo form_label('Banner Title', $field, ['class' => CONTROL_LABEL], true);
-                    ?>
+                <div class="row mt-3">
+                    <div class="col-md-3">
+                        <?php
+                        $field = 'title';
+                        echo form_label('Banner Title', $field, ['class' => 'form-label'], true);
+                        ?>
+                    </div>
                     <div class="col-md-8">
                         <?php
                         $extra = ["validate" => "Required", "class" => "form-control"];
@@ -38,8 +40,8 @@
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <div class="col-md-6 col-md-offset-3">
+                <div class="mb-3 mt-3">
+                    <div class="col-md-6 offset-md-3">
                         <?php formButton(BUTTON_SAVE) ?>
                         &nbsp;&nbsp;&nbsp;
                         <?php formButton(BUTTON_CANCEL) ?>

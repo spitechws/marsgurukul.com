@@ -1,24 +1,23 @@
 <?php require_once('header.php') ?>
 <?php require_once('menu.php') ?>
-
-<div class="breadcrumbarea" style="background:url('img/counter.jpg');">
-    <div class="container">
-        <div class="row">
-            <div class="col-xl-12">
-                <div class="breadcrumb__content__wraper aos-init aos-animate" data-aos="fade-up">
-                    <div class="breadcrumb__title">
-                        <h2 class="heading">Library</h2>
-                    </div>
-                    <div class="breadcrumb__inner">
-                        <ul>
-                            <li><a href="index.html">Home</a></li>
-                            <li>Library</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+<div class="breadcrumbarea" style="background:url(<?php echo siteAsset('img/counter.jpg') ?>);">
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-12">
+        <div class="breadcrumb__content__wraper aos-init aos-animate" data-aos="fade-up">
+          <div class="breadcrumb__title">
+            <h2 class="heading">Library</h2>
+          </div>
+          <div class="breadcrumb__inner">
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li>Library</li>
+            </ul>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
 
 <div class="container mt-5 mb-3">
@@ -34,10 +33,10 @@
 <div class="container smart-class">
   <div class="row">
     <div class="col-md-6">
-      <img src="img/lib2.jpg')?>" data-aos="fade-right">
+      <img src="<?php echo siteAsset('img/lib2.jpg') ?>" data-aos="fade-right">
     </div>
     <div class="col-md-6">
-      <img src="img/lib1.jpg')?>" data-aos="fade-left">
+      <img src="<?php echo siteAsset('img/lib1.jpg') ?>" data-aos="fade-left">
     </div>
     <div class="col-md-12 mt-3" data-aos="zoom-out">
       <p>“A place without books is a body without a soul”
