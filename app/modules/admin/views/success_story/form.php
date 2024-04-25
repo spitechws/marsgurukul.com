@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title ?> : Manage</div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title ?> : Manage</div>
+            <div class="card-body">
                 <?php
                 $edit_id = 0;
                 $activeClass = '';
@@ -10,15 +10,19 @@
                     $edit_id = $aContentInfo->id;
                     $activeClass = 'hide';
                 }
-                $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
+                $attribute = array("id" => "form1", "method" => "post", "class" => "row g-3");
                 echo form_open_multipart(currentURL(), $attribute);
                 echo form_hidden('id', $edit_id);
                 show_message();
                 ?>
                 <fieldset>
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">Title<span class="required">*</span></label>
-                        <div class="col-md-8">
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="col-3 form-label">Title<span class="required">*</span></label>
+                        </div>
+
+                        <div class="col-8">
                             <?php
                             $title = formValue('title', $aContentInfo);
                             ?>
@@ -26,40 +30,41 @@
                             <?php formError('title') ?>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label class="col-md-3 control-label">Image</label>
-                                <div class="col-md-8 image-upload" name="'Click on image to browse image'">
-                                    <?php
-                                    $image = formValue('image', $aContentInfo);
-                                    $validate_image = '';
-                                    ?>
-                                    <label for="image">
-                                        <?php
-                                        $attribute = array('id' => 'image_preview', 'width' => '150', 'height' => '150');
-                                        showImage($image, $attribute);
-                                        ?>
-                                    </label>
-                                    <input name="old_image" value="<?php echo $image ?>" />
-                                    <input id="image" name="image" onchange="previewImg(this,'image_preview')" <?php echo $validate_image ?> type="file" accept="image/*">
-                                    <div class="text-hint">Click on image to browse image</div>
-                                    <?php formError('image') ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="form-group">
-                        <div class="col-md-6 col-md-offset-3">
-                            <?php formButton(BUTTON_SAVE) ?>
-                            &nbsp;&nbsp;&nbsp;
-                            <?php formButton(BUTTON_CANCEL) ?>
+
+                    <div class="row mt-3">
+                        <div class="col-md-3">
+                            <label class="col-3 form-label">Image</label>
+                        </div>
+                        <div class="col-md-9">
+                            <?php
+                            $image = formValue('image', $aContentInfo);
+                            $validate_image = '';
+                            ?>
+                            <label for="image">
+                                <?php
+                                $attribute = array('id' => 'image_preview', 'width' => '150', 'height' => '150');
+                                showImage($image, $attribute);
+                                ?>
+                            </label>
+                            <input name="old_image" value="<?php echo $image ?>" />
+                            <input id="image" name="image" onchange="previewImg(this,'image_preview')" <?php echo $validate_image ?> type="file" accept="image/*">
+                            <div class="form-text">Click on image to browse image</div>
+                            <?php formError('image') ?>
                         </div>
                     </div>
-                </fieldset>
-                <?php echo form_close(); ?>
+            </div>
+
+
+            <div class="col-6 offset-3">
+                <?php formButton(BUTTON_SAVE) ?>
+                &nbsp;&nbsp;&nbsp;
+                <?php formButton(BUTTON_CANCEL) ?>
             </div>
         </div>
+        </fieldset>
+        <?php echo form_close(); ?>
     </div>
+</div>
+</div>
 </div><!--/.row-->
