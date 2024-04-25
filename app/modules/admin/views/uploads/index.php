@@ -10,8 +10,6 @@
                     <li role="presentation" class="<?php get_active('academic_calendar', $action) ?>">
 
                         <a class="nav-link  <?php echo ($action === 'academic_calendar') ? 'active' : ''; ?>" href="<?php echo $url ?>=academic_calendar">Academic Calendar</a>
-
-                        <a class="nav-link <?php echo ($action === 'academic_calendar') ? 'active' : ''; ?>" href="<?php echo $url ?>=academic_calendar">Academic Calendar</a>
                     </li>
                     <li role="presentation" class="<?php get_active('merit_list', $action) ?>">
                         <a class="nav-link <?php echo ($action === 'merit_list') ? 'active' : ''; ?>" href="<?php echo $url ?>=merit_list">Merit List</a>

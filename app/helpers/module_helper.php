@@ -3,6 +3,12 @@
 defined('BASEPATH') ||  exit('No direct script access allowed');
 
 
+function superAdminAccess(){
+    if(isSuperadmin()){
+        echo "hide";
+    }
+}
+
 function messageTemplate($template_id)
 {
     return get_row('message_templates', array('template_id' => $template_id));

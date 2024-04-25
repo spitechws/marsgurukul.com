@@ -13,9 +13,9 @@ const USER_ROLES = [
     USER_ROLE_OPERATOR => 'Operator',
 ];
 
-const STATUS_ARRAY=[
-    0=>'Inactive',
-    1=>'Active'
+const STATUS_ARRAY = [
+    0 => 'Inactive',
+    1 => 'Active'
 ];
 
 const FILE_FORMAT = 'jpg|jpeg|png|gif|bmp|pdf|docx|doc';
@@ -42,7 +42,7 @@ const STATUS = 'status';
 const IS_ERROR = 'is_error';
 const MEDIA_IQAC = 'media/iqac/';
 
-const APP_SETTINGS=[
+const APP_SETTINGS = [
     'certified_teachers' => 'Certified Teachers',
     'acres_campus' => 'Acres Campus',
     'satisfied_parents' => 'Satisfied Parents',
@@ -55,4 +55,10 @@ const APP_SETTINGS=[
     'results_link' => 'Results Link',
     'facebook' => 'Facebook',
     'youtube' => 'Youtube',
+];
+
+const UPLOAD_SINGLE_PDFs=[
+    'fees_structure' => 'Fees Structure (.pdf)',
+    'prospectus' => 'Prospectus (.pdf)',
+    'ssr' => 'SSR (.pdf)',
 ];

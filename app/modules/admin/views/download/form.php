@@ -17,7 +17,7 @@
                     echo form_label('PDF', $field, ['class' => CONTROL_LABEL], true);
                     ?>
                     <div class="col-md-8">
-                        <input type="file" name="image">
+                        <input type="file" name="image" accept="application/pdf">
                     </div>
                 </div>
                 <div class="form-group">
