@@ -1,7 +1,7 @@
 <?php require 'header.php' ?>
 <?php require 'menu.php' ?>
 
-<div class="breadcrumbarea" style="background:url('img/counter.jpg');">
+<div class="breadcrumbarea" style="background:url(<?php echo siteAsset('img/counter.jpg') ?>);">
     <div class="container">
         <div class="row">
             <div class="col-xl-12">
@@ -44,7 +44,7 @@
                     <div class="contact__text">
                         <h5>Mail address</h5>
                         <div class="contact__email">
-                            <p>info@marsgurukul.com</p>
+                            <p><a href="mailto:<?php echo config_item('site_email'); ?>"><?php echo config_item('site_email'); ?></a></p>
                             <!-- <span>998757478492</span> -->
 
                         </div>
@@ -85,7 +85,7 @@
                     <div class="contact__text">
                         <h5>Phone Number</h5>
                         <div class="contact__email">
-                            <p>8184071000</p>
+                            <p><a href="tel:<?php echo config_item('site_contact'); ?>"><?php echo config_item('site_contact'); ?></a></p>
                             <!-- <span>+880 123 456 789 </span> -->
 
                         </div>

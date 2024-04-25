@@ -1,7 +1,7 @@
 <?php require 'header.php' ?>
 <?php require 'menu.php' ?>
 
-<div class="breadcrumbarea" style="background:url('img/counter.jpg');">
+<div class="breadcrumbarea" style="background:url(<?php echo siteAsset('img/counter.jpg') ?>);">
     <div class="container">
         <div class="row">
             <div class="col-xl-12">
@@ -22,13 +22,13 @@
 </div>
 
 <div class="container campus-over">
-  <div class="row">
-    <div class="col-md-12">
-      <h1>Campus Overview</h1>
-      <div class="col-md-12">
-      <iframe width="860" height="415" src="https://www.youtube.com/embed/91lhBa79snw?si=acgkvXZUvKENGB4a" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
+    <div class="row">
+        <div class="col-md-12">
+            <h1>Campus Overview</h1>
+            <div class="col-md-12">
+                <iframe width="860" height="415" src="https://www.youtube.com/embed/91lhBa79snw?si=acgkvXZUvKENGB4a" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
     </div>
-  </div>
 </div>
 <?php require 'footer.php' ?>

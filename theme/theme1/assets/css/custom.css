@@ -667,13 +667,16 @@ section.why-choose .choose-list .list-cnt h3 span {
   }
   section.why-choose .choose-list .icon {
     margin-bottom: 30px;
-    margin-left: 65px;
+    /* margin-left: 65px; */
   }
   section.why-choose .choose-list {
-    margin: 6px 8px 0px 90px;
+    /* margin: 6px 8px 0px 90px; */
+    text-align: center !important;
   }
   section.why-choose .choose-list:last-child {
-    margin: 6px 8px 90px 90px;
+    /* margin: 6px 8px 90px 90px; */
+    text-align: center !important;
+    margin-bottom: 99px !important;
   }
   section.why-choose .choose-list .list-cnt h3 {
     font-size: 22px;
@@ -682,6 +685,7 @@ section.why-choose .choose-list .list-cnt h3 span {
   }
   section.why-choose .choose-list .list-cnt p {
     text-align: center;
+    /* margin-bottom: 100px !important; */
   }
   section.why-choose .choose-list .list-cnt h3 span {
     font-size: 15px;
@@ -693,9 +697,10 @@ section.why-choose .choose-list .list-cnt h3 span {
   }
 
   .card-1 {
+    text-align: center;
     display: block;
     width: 240px;
-    margin-left: 70px;
+    /* margin-left: 70px; */
   }
   .gallery-wrap {
     display: flex;
@@ -721,7 +726,7 @@ section.why-choose .choose-list .list-cnt h3 span {
   }
 
   .choose-cnt h2 {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 500;
   }
   .choose-cnt h2 span {
