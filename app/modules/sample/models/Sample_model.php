@@ -18,6 +18,7 @@ class Sample_model extends Content_model
 
             $aInput = array(
                 "title " => $title,
+                "slug " => slug($title),
                 "image" => $image,
                 "long_content " => $long_content,
                 "short_content " => $short_content,

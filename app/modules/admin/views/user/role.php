@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : Listing</div>
-            <div class="panel-body">             
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : Listing</div>
+            <div class="card-body">             
                 <table class="table table-bordered table-responsive">
                     <thead>
                         <tr>                           

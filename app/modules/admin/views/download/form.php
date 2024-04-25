@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : Manage</div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : Manage</div>
+            <div class="card-body">
                 <?php
                 $edit_id = 0;
                 if (isset($aContentInfo->id)) {
@@ -17,7 +17,7 @@
                     echo form_label('PDF', $field, ['class' => CONTROL_LABEL], true);
                     ?>
                     <div class="col-md-8">
-                        <input type="file" name="image">
+                        <input type="file" name="image" accept="application/pdf">
                     </div>
                 </div>
                 <div class="form-group">

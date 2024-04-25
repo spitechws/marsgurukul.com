@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : Permission Settings</div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : Permission Settings</div>
+            <div class="card-body">
                 <?php show_message(); ?>
                 <div align="center">
                     <?php

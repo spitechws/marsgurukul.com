@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading p-2"><?php echo $title; ?> : Manage</div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header p-2"><?php echo $title; ?> : Manage</div>
+            <div class="card-body">
                 <?php
                 $attribute = array(
                     "id" => "form1", "method" => "post",
@@ -16,8 +16,8 @@
                 </div>
                 <div class="col-md-12">
                     <div class="panel panel-primary mt-2">
-                        <div class="panel-heading p-2">System Settings</div>
-                        <div class="panel-body">
+                        <div class="card-header p-2">System Settings</div>
+                        <div class="card-body">
 
                             <div class="form-group mt-2">
                                 <div class="row">

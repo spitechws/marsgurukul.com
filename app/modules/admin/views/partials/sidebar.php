@@ -55,23 +55,28 @@
 					</a>
 				</li>
 				<li>
+					<a class="" href="<?php echo base_url() ?>superadmin/category">
+						<span class="bi bi-th"></span>&nbsp;Category Master
+					</a>
+				</li>
+				<li>
 					<a class="" href="<?php echo base_url() ?>superadmin/factory_reset">
 						<span class="bi bi-th"></span>&nbsp;Factory Reset
 					</a>
 				</li>
 
 				<li>
-					<a class="" href="<?php echo base_url() ?>admin_user/" title="<?php echo lang('Manage Admin Users') ?>">
+					<a class="" href="<?php echo base_url() ?>admin_user/" title="Manage Admin Users">
 						<span class="bi bi-th"></span>&nbsp;Users
 					</a>
 				</li>
 				<li>
-					<a class="" href="<?php echo base_url() ?>superadmin/modules/" title="><?php echo lang('Manage modules') ?>">
+					<a class="" href="<?php echo base_url() ?>superadmin/modules/" title="Manage modules">
 						<span class="bi bi-th"></span>&nbsp;Modules
 					</a>
 				</li>
 				<li>
-					<a class="" href="<?php echo base_url() ?>superadmin/message_template/" title="<?php echo lang('Manage message Template') ?>">
+					<a class="" href="<?php echo base_url() ?>superadmin/message_template/" title="Manage message Template">
 						<span class="bi bi-th"></span>&nbsp;Message Templates
 					</a>
 				</li>

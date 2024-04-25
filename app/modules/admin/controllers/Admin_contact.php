@@ -8,12 +8,10 @@ class Admin_contact extends Admin_Controller
         checkAdminLogin();
         parent::setModuleUrl('admin_contact');
         $this->load->model('Contact_model', 'oMainModel');
-        $this->load->model('Department_model');
     }
 
     public function index()
     {
-        $data['aCategory'] = Contact_model::CATEGORY_LIST;
         $data['aGrid'] = $this->oMainModel->list();
         $data['moduleUrl'] = $this->getModuleUrl();
         $data['title'] = "Contact List";
@@ -26,16 +24,12 @@ class Admin_contact extends Admin_Controller
     function add($editId = 0)
     {
 
-        if (isset($_POST['submitform']))
-        {
+        if (isset($_POST['submitform'])) {
             $response = $this->oMainModel->add();
-            if ($response['is_error'] == 0)
-            {
+            if ($response['is_error'] == 0) {
                 set_message('contact saved successfully');
                 redirect($this->getModuleUrl());
-            }
-            else
-            {
+            } else {
                 set_message($response['msg'], 'e');
             }
         }

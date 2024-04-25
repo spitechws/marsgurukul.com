@@ -35,18 +35,6 @@ class Superadmin_model extends MY_Model
     }
 
 
-
-    /* -----------Language---------------- */
-
-    public function get_language_list()
-    {
-        $this->db->select('t1.*');
-        $this->db->from(tbl_prefix() . 'language as t1');
-        $this->db->where('status', '1');
-        $res = $this->db->get()->result();
-        return $res;
-    }
-
     /* ----------------Message Template------------ */
 
     public function get_message_template_details($str_select = '', $aWhere = [])
@@ -135,5 +123,28 @@ class Superadmin_model extends MY_Model
             $this->db->update(tbl_prefix() . 'config', ["value" => $value], ["name" => $key]);
         }
         return $response;
+    }
+
+    public function categoryAdd()
+    {
+        $editId = $this->input->post('id');
+        $this->form_validation->set_rules('category', 'Category', 'required');
+        $this->form_validation->set_rules('category_master', 'Category Master', 'required');
+        if ($this->form_validation->run()) {
+            $category = $this->input->post('category', true);
+            $category_master = $this->input->post('category_master', true);
+            $aInput = [
+                "category" => filterValue($category),
+                "category_master" => filterValue($category_master),
+            ];
+            $_POST['rowId'] = $editId;
+            $lastId = parent::save('category', $aInput);
+            $this->response['is_error'] = 0;
+            $this->response['msg'] = $lastId;
+        } else {
+
+            $this->response['msg'] = validation_errors();
+        }
+        return $this->response;
     }
 }

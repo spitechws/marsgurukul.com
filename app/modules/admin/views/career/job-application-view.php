@@ -1,9 +1,9 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
+        <div class="card">
 
-            <div class="panel-heading"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
-            <div class="panel-body">
+            <div class="card-header"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
+            <div class="card-body">
                 <div class="col-md-8 col-md-offset-2">
                     <?php
                     //debug($aContentInfo);

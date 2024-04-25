@@ -142,4 +142,34 @@ class Superadmin extends Admin_Controller
         loadAdminView('superadmin/message-template-form', $data);
         hide_message();
     }
+
+    public function category()
+    {
+        $data['moduleUrl'] = base_url('superadmin/category');
+        $data['title'] = 'Category';
+        $data['menu'] = 'config';
+        $data['breadcrumb'] = array('' => 'Category');
+        loadAdminView('superadmin/category-index', $data);
+        hide_message();
+    }
+
+    public function category_add($edit_id = 0)
+    {
+        if (isset($_POST['submitform'])) {
+            $response = $this->oMainModel->categoryAdd();
+            if ($response['is_error'] == 0) {
+                set_message('Category saved successfully');
+                redirect($this->getModuleUrl() . 'category/');
+            } else {
+                set_message($response['msg'], 'e');
+            }
+        }
+        $data['aContentInfo'] = get_row('category',['id' => $edit_id]);
+        $data['moduleUrl'] = $this->getModuleUrl();
+        $data['title'] = 'Category';
+        $data['menu'] = 'config';
+        $data['breadcrumb'] = array('superadmin/category/' => 'Category', '' => 'Manage');
+        loadAdminView('superadmin/category-form', $data);
+        hide_message();
+    }
 }

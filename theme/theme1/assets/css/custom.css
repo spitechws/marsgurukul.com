@@ -769,3 +769,7 @@ section.why-choose .choose-list .list-cnt h3 span {
     text-align: center;
   }
 }
+
+.gallery-name.active {
+  border: 1px solid red !important;
+}

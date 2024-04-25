@@ -45,7 +45,7 @@
                                 </li>
 
                                 <li>
-                                    <a href="<?php echo base_url('academicstaff') ?>">Academics</a>
+                                    <a href="<?php echo base_url('academic-staff') ?>">Academics</a>
                                 </li>
                                 <li>
                                     <a href="<?php echo base_url('gallery') ?>">Gallery</a>

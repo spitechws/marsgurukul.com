@@ -15,12 +15,13 @@ const MODULE_LINKS= 'admin_links';
 const MODULE_ANNOUNCEMENT= 'admin_announcement';
 const MODULE_IQAC= 'admin_iqac';
 const MODULE_DEPARTMENT= 'admin_department';
-const MODULE_DEPARTMENTAL_CONTACTS= 'admin_contact';
+const MODULE_CONTACT= 'admin_contact';
 const MODULE_TOP_FACULTY= 'admin_top_faculty';
 const MODULE_BANNER= 'admin_banner';
 const MODULE_TC= 'admin_tc';
 const MODULE_DOWNLOAD= 'admin_download';
 const MODULE_ACHIEVEMENTS= 'admin_achievements';
+const MODULE_FACILITIES= 'admin_facilities';
 
 /************
 Routes
@@ -38,10 +39,11 @@ const MODULES = [
     MODULE_ANNOUNCEMENT =>37,
     MODULE_IQAC =>39,
     MODULE_DEPARTMENT =>40,
-    MODULE_DEPARTMENTAL_CONTACTS =>41,
+    MODULE_CONTACT =>41,
     MODULE_TOP_FACULTY =>42,
     MODULE_BANNER =>43,
     MODULE_TC =>44,
     MODULE_DOWNLOAD =>45,
     MODULE_ACHIEVEMENTS =>46,
+    MODULE_FACILITIES =>47,
 ];

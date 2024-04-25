@@ -8,7 +8,7 @@
                 <li><a href="<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
                 <li><a href="#" class="whats"><i class="fa-solid fa-location-dot"></i> <?php echo config_item('site_address'); ?></a></li>
                 <li><a href="<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
-                <li><a href="<?php echo siteAsset('img/dummy.pdf') ?> " target="_blank" class="primary">Prospectus Download</a></li>
+                <li><a href="<?php echo mediaDownloadURL(config_item('prospectus'), 'site_settings') ?> " target="_blank" class="primary">Prospectus Download</a></li>
                 <li><a href="<?php echo base_url('online-admission') ?>" class="apply text-white">Apply Online</a></li>
                 <li>
                     <a href="<?php echo config_item('instragram'); ?>"> <i class="fa-brands fa-instagram"></i></a></a>
@@ -48,19 +48,22 @@
                                     <ul class="headerarea__submenu">
                                         <li><a href="<?php echo base_url('director') ?>">Meet Our Directors</a></li>
                                         <li><a href="<?php echo base_url('achievements') ?>">Achievements</a></li>
-                                        <li><a href="<?php echo base_url('academicstaff') ?>">Academic Staff</a></li>
+                                        <li><a href="<?php echo base_url('academic-staff') ?>">Academic Staff</a></li>
                                     </ul>
                                 </li>
                                 <li class="headerarea__has__dropdown">
-                                    <a class="headerarea__has__dropdown" href="index.php">Facilities
+                                    <a class="headerarea__has__dropdown" href="#">Facilities
                                         <i class="icofont-rounded-down"></i></a>
                                     <ul class="headerarea__submenu">
-                                        <li><a href="<?php echo base_url('campus') ?>">Campus Overview</a></li>
-                                        <li><a href="<?php echo base_url('smart-classroom') ?>">Smart Classrooms</a></li>
-                                        <li><a href="<?php echo base_url('labs') ?>">Labs</a></li>
-                                        <li><a href="<?php echo base_url('library') ?>">Library</a></li>
-                                        <li><a href="<?php echo base_url('transport') ?>">Transport</a></li>
-                                        <li><a href="<?php echo base_url('sports') ?>">Sports</a></li>
+                                        <?php                                    
+                                        if (!empty($aFacilities)) {
+                                            foreach ($aFacilities as $row) {
+                                        ?>
+                                                <li><a href="<?php echo base_url('facilities?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
+                                        <?php
+                                            }
+                                        }
+                                        ?>
                                     </ul>
                                 </li>
                                 <li><a class="headerarea__has__dropdown" href="">Academics

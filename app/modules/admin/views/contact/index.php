@@ -1,7 +1,5 @@
-<div class="row">
-    <div>
-        <div class="panel panel-default">
-            <div class="panel-body">
+<div class="card">
+            <div class="card-body">
                 <?php show_message(); ?>
 
                 <div class="col-xs-12 no-padding table-search">
@@ -9,27 +7,33 @@
                         <table class="table">
                             <tr>
                                 <td>Department</td>
-                                <td>Category</td>
+                                <td>Designation</td>
                                 <td>Name,Mobile</td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
                                     <?php
-                                    $aCategory = Contact_model::CATEGORY_LIST;
-                                    $category = formValue('category');
-                                    $attribute = ['id' => "category", 'class' => "form-control"];
+                                    $aOption = ['' => '--All-'];
+                                    foreach (categories(CATEGORY_DESIGNATION) as $row) {
+                                        $aOption[$row->id] = $row->category;
+                                    }
+                                    $value = formValue('department');
+                                    $attribute = ['id' => "department", 'class' => "form-select"];
                                     $default = ['' => '--All--'];
-                                    formSelect('category', $aCategory, $category, $attribute, $default);
+                                    formSelect('department', $aOption, $value, $attribute, $default);
                                     ?>
                                 </td>
                                 <td>
                                     <?php
-                                    $department = formValue('department');
-                                    $aDepartment = array_merge(['selected' => $department], Department_model::DEPARTMENT_LIST);
-                                    $attribute = ['id' => "department", 'class' => "form-control"];
+                                    $aOption = ['' => '--All-'];
+                                    foreach (categories(CATEGORY_DESIGNATION) as $row) {
+                                        $aOption[$row->id] = $row->category;
+                                    }
+                                    $value = formValue('designation');
+                                    $attribute = ['id' => "designation", 'class' => "form-select"];
                                     $default = ['' => '--All--'];
-                                    formSelect('department', $aDepartment, $department, $attribute, $default);
+                                    formSelect('designation', $aOption, $value, $attribute, $default);
                                     ?>
                                 </td>
                                 <td>
@@ -59,16 +63,16 @@
                                 <tr>
                                     <th width="5%">#</th>
                                     <th width="5%">Photo</th>
-                                    <th width="20%">Category</th>
                                     <th width="*">Name</th>
-                                    <th width="25%">Department</th>
                                     <th width="15%">Mobile</th>
+                                    <th width="25%">Department</th>
+                                    <th width="25%">Designation</th>
                                     <th width="15%">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php
-                                $columns = 6;
+                                $columns = 7;
                                 if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)) {
                                     $i = getGridSN();
                                     foreach ($aGrid->rows as $row) {
@@ -82,10 +86,10 @@
                                                 showImage($row->photo, $attribute, 'contact');
                                                 ?>
                                             </td>
-                                            <td><?php echo $aCategory[$row->category] ?></td>
-                                            <td><?php echo $row->name ?></td>
-                                            <td><?php echo $row->department ?></td>
+                                            <td><?php echo $row->title ?> <?php echo $row->name ?></td>
                                             <td><?php echo $row->mobile ?></td>
+                                            <td><?php echo category($row->department) ?></td>
+                                            <td><?php echo  category($row->designation) ?></td>
                                             <td class="text-center">
                                                 <a href="<?php echo $moduleUrl; ?>add/<?php echo $row->id; ?>" class="btn btn-md btn-primary">Edit</a>
                                                 <a onclick="return confirm('Are you sure want to delete #<?php echo $i; ?>')" href="<?php echo $delete_url; ?>" class="btn btn-md btn-danger">Delete</a>
@@ -114,8 +118,3 @@
 
             </div>
         </div>
-
-
-    </div>
-</div>
-</div><!--/.row-->

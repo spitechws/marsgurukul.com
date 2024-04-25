@@ -47,13 +47,15 @@ class Home extends Base_Controller
         $view_name = in_array($page_name, $aCMS) ? 'cms' : $page_name;
         switch ($page_name) {
             case "index":
+                $data['aUpcomingEvents'] = [];
                 $data['aRecentActivity'] = $this->oMainModel->module(MODULE_POST)->all();
                 $data['aTestimonial'] = $this->oMainModel->module(MODULE_TESTIMONIALS)->all();
-                $data['aFaculty'] = $this->oMainModel->module(MODULE_TOP_FACULTY)->all();
+                $data['aAchivements'] = $this->oMainModel->module(MODULE_ACHIEVEMENTS)->all();
                 $data['aAward'] = $this->oMainModel->module(MODULE_AWARDS)->all();
                 $data['aSuccessStory'] = $this->oMainModel->module(MODULE_SUCCESS_STORY)->all();
                 $data['aAnnouncement'] = $this->oMainModel->module(MODULE_ANNOUNCEMENT)->all();
                 $data['aBanner'] = $this->oMainModel->module(MODULE_BANNER)->all();
+                $data['aGalleryImages'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id >' => 0]);
                 break;
 
             case "category":
@@ -142,11 +144,8 @@ class Home extends Base_Controller
             case "director":
                 break;
             case "academic-staff":
+                $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
                 break;
-            case "campus":
-                break;
-            case "smart-class":
-
             case "admission-policy":
                 break;
 
@@ -159,7 +158,22 @@ class Home extends Base_Controller
                 break;
             case "career":
                 break;
+
+            case "facilities":
+                if (!empty($_GET['category'])) {
+                    $id = slugToId(MODULE_FACILITIES, $_GET['category']);
+                    $data['aFacility'] = $this->oMainModel->module(MODULE_FACILITIES)->details(['id' => $id]);
+                }
+                break;
             case "gallery":
+                $selectedGallery = '';
+                $data['aGallery'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => 0]);
+                if (!empty($_GET['category'])) {
+                    $selectedGallery = $_GET['category'];
+                    $parent_id = slugToId(MODULE_GALLERY, $category);
+                    $data['aGalleryImages'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => $parent_id]);
+                }
+                $data['selectedGallery'] = $selectedGallery;
                 break;
             case "smart-classroom":
                 break;

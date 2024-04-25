@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
+            <div class="card-body">
                 <?php
                 $edit_id = 0;
                 if (isset($aContentInfo->id))
@@ -88,6 +88,34 @@
                         <?php
                         $value = formValue($field, $aContentInfo);
                         formSelect($field, STATUS_ARRAY, $value, ['class' => 'form-control']);
+                        formError($field);
+                        ?>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <?php
+                    $field = 'menu_visible';
+                    echo form_label('Show in Menu?', $field, ['class' => CONTROL_LABEL], true);
+                    ?>
+                    <div class="col-md-8">
+                        <?php
+                        $value = formValue($field, $aContentInfo);
+                        formSelect($field, YESNO_ARRAY, $value, ['class' => 'form-control']);
+                        formError($field);
+                        ?>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <?php
+                    $field = 'dashboard_visible';
+                    echo form_label('Show in Dashboard?', $field, ['class' => CONTROL_LABEL], true);
+                    ?>
+                    <div class="col-md-8">
+                        <?php
+                        $value = formValue($field, $aContentInfo);
+                        formSelect($field, YESNO_ARRAY, $value, ['class' => 'form-control']);
                         formError($field);
                         ?>
                     </div>

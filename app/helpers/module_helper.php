@@ -3,6 +3,13 @@
 defined('BASEPATH') ||  exit('No direct script access allowed');
 
 
+function superAdminAccess()
+{
+    if (isSuperadmin()) {
+        echo "hide";
+    }
+}
+
 function messageTemplate($template_id)
 {
     return get_row('message_templates', array('template_id' => $template_id));
@@ -151,7 +158,6 @@ function underconstruction()
 
 function getMenu()
 {
-   
     $ci = &get_instance();
     $ci->db->select('*');
     $ci->db->from(tbl_prefix() . 'module_group');
@@ -165,6 +171,7 @@ function getMenu()
             $ci->db->where('t2.user_id', $_SESSION['aUser']->user_id);
             $ci->db->where('t2.view_permission', 1);
         }
+        $ci->db->where('t1.menu_visible', 1);
         $ci->db->where('t1.group_id', $value->id);
         $ci->db->where('t1.status', '1');
         $ci->db->order_by('t1.title', 'asc');

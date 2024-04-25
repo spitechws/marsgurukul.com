@@ -12,12 +12,16 @@
     show_message();
     ?>
     <table class="table table-bordered">
+        <thead>
+            <tr>
+                <td>PDF Name</td>
+                <td>Browse</td>
+                <td>Download</td>
+                <td class="<?php superAdminAccess() ?>">config</td>
+            </tr>
+        </thead>
         <?php
-        $aSinglePDF = [
-            'fees_structure' => 'Fees Structure (.pdf)',
-            'prospectus' => 'Prospectus (.pdf)',
-            'ssr' => 'SSR (.pdf)',
-        ];
+        $aSinglePDF = UPLOAD_SINGLE_PDF;
         foreach ($aSinglePDF as $key => $pdfTitle) {
         ?>
             <tr>
@@ -41,6 +45,7 @@
                     }
                     ?>
                 </td>
+                <td class="<?php superAdminAccess() ?>"><?php echo $key; ?></td>
             </tr>
         <?php
         }

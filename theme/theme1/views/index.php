@@ -29,7 +29,7 @@
                          <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Admission 2023-24</font> <span><a href=" online-admission.php" target=" _blank" style="color:#1e5639;">Click here</a></span>
+                                 <font>Admission 2023-24</font> <span><a href=" online-admission.php" target=" _blank" style="color:#1e5639;">Click here</a></span>
                              </h3>
                              <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
                          </div>
@@ -39,7 +39,7 @@
                          <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Prospectus</font> <span><a href=" dummy.pdf" target=" _blank">Click here</a></span>
+                                 <font>Prospectus</font> <span><a href=" dummy.pdf" target=" _blank">Click here</a></span>
                              </h3>
                              <p>Click on the link above to find out more about Gurukul International School</p>
                          </div>
@@ -50,7 +50,7 @@
 
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Career & Guidance Cell</font> <span><a href=" career.php">Click here</a></span>
+                                 <font>Career & Guidance Cell</font> <span><a href=" career.php">Click here</a></span>
                              </h3>
                              <p>The Career guidance and counselling programme at Gurukul International School aims to help students make more informed and better educational and career choices. </p>
                          </div>
@@ -179,65 +179,27 @@
                          <img loading="lazy" src="<?php echo siteAsset('img/service/service__shape__bg__1.png') ?>" alt="">
                      </div>
                      <div class="row">
-                         <div class=" col-md-3 col-sm-12" data-aos="fade-up">
-                             <div class="single__service">
-                                 <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f2.png') ?>" class="img-fluid" alt="">
+                         <?php
+                            if (!empty($aFacilities)) {
+                                foreach ($aFacilities as $row) {
+                            ?>
+                                 <div class="col-md-3 col-sm-12" data-aos="fade-up">
+                                     <div class="single__service">
+                                         <div class="service__img">
+                                             <img src="<?php echo mediaUrl($row->image) ?>" class="img-fluid" alt="">
+                                         </div>
+                                         <div class="service__content service__content__2">
+                                             <h3<?php echo $row->title; ?>< /h3>
+                                                 <p><?php echo get_substring($row->short_content, 200) ?></p>
+                                         </div>
+                                         <div class="service__button">
+                                         </div>
+                                     </div>
                                  </div>
-                                 <div class="service__content service__content__2">
-                                     <h3>Smart Class Room</h3>
-                                     <p>
-                                         Tata Class Edge offers innovative instructional solutions empowering teachers with curriculum-aligned activities and interactive multimedia for enhanced learning.</p>
-                                 </div>
-                                 <div class="service__button">
-                                 </div>
-                             </div>
-                         </div>
-                         <div class=" col-md-3 col-sm-12" data-aos="fade-up">
-                             <div class="single__service">
-                                 <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f1.png') ?>" class="img-fluid" alt="">
-                                 </div>
-                                 <div class="service__content service__content__2">
-                                     <h3>Sports</h3>
-                                     <p style="line-height: 29px;">
-                                         We offer exclusive sports facilities including football, cricket, volleyball, basketball, kho-kho, skating, athletics, indoor games, splash pool, and propose a swimming pool.</p>
-                                 </div>
-                                 <div class="service__button">
-                                 </div>
-                             </div>
-                         </div>
-
-                         <div class=" col-md-3 col-sm-12" data-aos="fade-up">
-                             <div class="single__service">
-                                 <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f4.png') ?>" class="img-fluid" alt="">
-                                 </div>
-                                 <div class="service__content service__content__2">
-                                     <h3>Play School</h3>
-                                     <p style="line-height: 29px;">
-
-                                         Our pre-primary school fosters curiosity, self-esteem, socialization, and age-appropriate development through play-based learning in a magical environment. </p>
-                                 </div>
-                                 <div class="service__button">
-                                 </div>
-                             </div>
-                         </div>
-                         <div class=" col-md-3 col-sm-12" data-aos="fade-up">
-                             <div class="single__service">
-                                 <div class="service__img">
-                                     <img src="<?php echo siteAsset('img/f3.png') ?>" class="img-fluid" alt="">
-                                 </div>
-                                 <div class="service__content service__content__2">
-                                     <h3>Mess Facility</h3>
-                                     <p>
-                                         Our dining hall offers spacious, clean settings serving nutritious vegetarian meals, including breakfast, lunch, and afternoon snacks, complemented with purified drinking water. </p>
-                                 </div>
-                                 <div class="service__button">
-                                 </div>
-                             </div>
-                         </div>
-
+                         <?php
+                                }
+                            }
+                            ?>
                      </div>
                  </div>
              </div>
@@ -262,7 +224,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter">42</span>+
+                                 <span class="counter"><?php echo config_item('certified_teachers');?></span>+
 
                              </div>
                              <p>Certified Teachers</p>
@@ -277,7 +239,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter">7</span>+
+                                 <span class="counter"><?php echo config_item('acres_campus');?></span>+
 
                              </div>
                              <p>Acres Campus</p>
@@ -292,7 +254,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter">100</span>+
+                                 <span class="counter"><?php echo config_item('satisfied_parents');?></span>+
 
                              </div>
                              <p>Satisfied Parents</p>
@@ -325,31 +287,31 @@
                          <h4 class="text-center"><i class="fa-solid fa-scroll"></i> Announcements</h4>
                      </div>
                      <marquee behavior="" direction="down">
-
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
+                         <?php
+                            if (!empty($aAnnouncement)) {
+                                foreach ($aAnnouncement as $row) {
+                            ?>
+                                 <div class="info-1">
+                                     <div class="date text-start">
+                                         <h6>
+                                             <?php echo date('d-m-Y', strtotime($row->edited_date)) ?>
+                                             <?php
+                                                if (date('m-Y') == date('m-Y', strtotime($row->edited_date))) {
+                                                ?>
+                                                 <span class="text-danger" style="font-style: italic">New</span>
+                                             <?php
+                                                }
+                                                ?>
+                                         </h6>
+                                     </div>
+                                     <div class="title text-start">
+                                         <h6><?php echo $row->title; ?></h6>
+                                     </div>
+                                 </div>
+                         <?php
+                                }
+                            }
+                            ?>
                      </marquee>
                  </div>
                  <div class="col-md-4 col-sm-12  card-3">
@@ -357,31 +319,31 @@
                          <h4 class="text-center"><i class="fa-solid fa-calendar-days"></i> Upcoming Events</h4>
                      </div>
                      <marquee behavior="" direction="up">
-
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
+                         <?php
+                            if (!empty($aUpcomingEvents)) {
+                                foreach ($aUpcomingEvents as $row) {
+                            ?>
+                                 <div class="info-1">
+                                     <div class="date text-start">
+                                         <h6>
+                                             <?php echo date('d-m-Y', strtotime($row->edited_date)) ?>
+                                             <?php
+                                                if (date('m-Y') == date('m-Y', strtotime($row->edited_date))) {
+                                                ?>
+                                                 <span class="text-danger" style="font-style: italic">New</span>
+                                             <?php
+                                                }
+                                                ?>
+                                         </h6>
+                                     </div>
+                                     <div class="title text-start">
+                                         <h6><?php echo $row->title; ?></h6>
+                                     </div>
+                                 </div>
+                         <?php
+                                }
+                            }
+                            ?>
                      </marquee>
                  </div>
                  <div class="col-md-4 col-sm-12  card-3">
@@ -389,31 +351,31 @@
                          <h4 class="text-center"><i class="fa-solid fa-award"></i> Achievements</h4>
                      </div>
                      <marquee behavior="" direction="down">
-
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
-                         <div class="info-1">
-                             <div class="date text-start">
-                                 <h6>23-08-2024 <span class="text-danger" style="font-style: italic">New</span></h6>
-                             </div>
-                             <div class="title text-start">
-                                 <h6>Veer Gatha CBSE Circular</h6>
-                             </div>
-                         </div>
+                         <?php
+                            if (!empty($aAchivements)) {
+                                foreach ($aAchivements as $row) {
+                            ?>
+                                 <div class="info-1">
+                                     <div class="date text-start">
+                                         <h6>
+                                             <?php echo date('d-m-Y', strtotime($row->edited_date)) ?>
+                                             <?php
+                                                if (date('m-Y') == date('m-Y', strtotime($row->edited_date))) {
+                                                ?>
+                                                 <span class="text-danger" style="font-style: italic">New</span>
+                                             <?php
+                                                }
+                                                ?>
+                                         </h6>
+                                     </div>
+                                     <div class="title text-start">
+                                         <h6><?php echo $row->title; ?></h6>
+                                     </div>
+                                 </div>
+                         <?php
+                                }
+                            }
+                            ?>
                      </marquee>
                  </div>
              </div>
@@ -435,14 +397,23 @@
          <section id="carousel">
              <div class="container mt-5">
                  <div class="schoolgallery owl-carousel owl-theme">
-                     <div class="item">
-                         <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                             <div class="gallery_product  filter sprinkle">
-                                 <a href="img/gallery/1.JPG" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/gallery/1.JPG') ?>" class="img-responsive"></a>
+                     <?php
+                        if (!empty($aGalleryImages)) {
+                            foreach ($aGalleryImages as $row) {
+                        ?>
+                             <div class="item">
+                                 <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
+                                     <div class="gallery_product  filter sprinkle">
+                                         <a href="<?php echo mediaUrl($row->image) ?>" data-lightbox="mygallery">
+                                             <img src="<?php echo mediaUrl($row->image) ?>" class="img-responsive">
+                                         </a>
+                                     </div>
+                                 </div>
                              </div>
-                         </div>
-                     </div>
-
+                     <?php
+                            }
+                        }
+                        ?>
                  </div>
              </div>
          </section>
@@ -458,13 +429,22 @@
                  <h2>Students</h2>
              </div>
              <div class="owl-carousel owl-theme">
-                 <div class="item">
-                     <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                         <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
-                         <img src="<?php echo siteAsset('img/testimonial1.png') ?>" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
-                         <h4 class="mb-5">Student Name</h4>
-                     </div>
-                 </div>
+                 <?php
+                    if (!empty($aTestimonial)) {
+                        foreach ($aTestimonial as $row) {
+                    ?>
+                         <div class="item">
+                             <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
+                                 <p class="mx-3 pt-5"><?php echo get_substring($row->short_content, 200) ?></p>
+                                 <img src="<?php echo mediaUrl($row->image) ?>" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
+                                 <h4 class="mb-5"><?php echo $row->title; ?></h4>
+                             </div>
+                         </div>
+                 <?php
+                        }
+                    }
+                    ?>
+
              </div>
          </div>
      </section>
