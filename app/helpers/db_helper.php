@@ -3,6 +3,8 @@
 if (!defined('BASEPATH'))
     exit('No direct script access allowed');
 
+
+
 function tbl_prefix()
 {
     return get_instance()->config->item('tbl_prefix');
@@ -61,9 +63,14 @@ function categories($categoryMaster)
     return get_rows('category', ['category_master' => $categoryMaster]);
 }
 
+function category($id)
+{
+    $row = get_row('category', ['id' => $id]);
+    return isset($row->category) ? $row->category : '';
+}
+
 function get_row($tbl_name = 'content', $aWhere = [], $select = '*')
 {
-
     $ci = &get_instance();
     $ci->db->select($select);
     $ci->db->from(tbl_prefix() . $tbl_name);
@@ -83,7 +90,6 @@ function slugToId($module_url, $slug)
 
 function get_rows($tbl_name, $aWhere = [], $str_select = '*')
 {
-
     $ci = &get_instance();
     $ci->db->select($str_select);
     $ci->db->from(tbl_prefix() . $tbl_name);

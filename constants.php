@@ -93,10 +93,15 @@ const CONSTACT_TITLE = [
 ];
 
 
+//used for superadmin > category master
+const CATEGORY_DESIGNATION = 'designation';
+const CATEGORY_DEPARTMENT = 'department';
+const CATEGORY_POST = 'post';
+const CATEGORY_SUBJECT = 'subject';
+
 const CATEGORY_MASTER = [
-    'post' => 'Post',
-    'subject' => 'Subject',
-    'designation' => 'Designation',
-    'department' => 'Department',
-    'hindi' => 'Contact Title',
+    CATEGORY_POST => 'Post',
+    CATEGORY_SUBJECT => 'Subject',
+    CATEGORY_DESIGNATION => 'Designation',
+    CATEGORY_DEPARTMENT => 'Department',
 ];

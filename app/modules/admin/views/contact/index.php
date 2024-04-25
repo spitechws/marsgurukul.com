@@ -1,6 +1,4 @@
-<div class="row">
-    <div>
-        <div class="card">
+<div class="card">
             <div class="card-body">
                 <?php show_message(); ?>
 
@@ -16,18 +14,26 @@
                             <tr>
                                 <td>
                                     <?php
+                                    $aOption = ['' => '--All-'];
+                                    foreach (categories(CATEGORY_DESIGNATION) as $row) {
+                                        $aOption[$row->id] = $row->category;
+                                    }
                                     $value = formValue('department');
                                     $attribute = ['id' => "department", 'class' => "form-select"];
                                     $default = ['' => '--All--'];
-                                    formSelect('department', DEPARTMENT_LIST, $value, $attribute, $default);
+                                    formSelect('department', $aOption, $value, $attribute, $default);
                                     ?>
                                 </td>
                                 <td>
                                     <?php
+                                    $aOption = ['' => '--All-'];
+                                    foreach (categories(CATEGORY_DESIGNATION) as $row) {
+                                        $aOption[$row->id] = $row->category;
+                                    }
                                     $value = formValue('designation');
                                     $attribute = ['id' => "designation", 'class' => "form-select"];
                                     $default = ['' => '--All--'];
-                                    formSelect('designation', CONSTACT_DESIGNATION, $value, $attribute, $default);
+                                    formSelect('designation', $aOption, $value, $attribute, $default);
                                     ?>
                                 </td>
                                 <td>
@@ -82,8 +88,8 @@
                                             </td>
                                             <td><?php echo $row->title ?> <?php echo $row->name ?></td>
                                             <td><?php echo $row->mobile ?></td>
-                                            <td><?php echo DEPARTMENT_LIST[$row->department] ?></td>
-                                            <td><?php echo CONSTACT_DESIGNATION[$row->designation] ?></td>
+                                            <td><?php echo category($row->department) ?></td>
+                                            <td><?php echo  category($row->designation) ?></td>
                                             <td class="text-center">
                                                 <a href="<?php echo $moduleUrl; ?>add/<?php echo $row->id; ?>" class="btn btn-md btn-primary">Edit</a>
                                                 <a onclick="return confirm('Are you sure want to delete #<?php echo $i; ?>')" href="<?php echo $delete_url; ?>" class="btn btn-md btn-danger">Delete</a>
@@ -112,8 +118,3 @@
 
             </div>
         </div>
-
-
-    </div>
-</div>
-</div><!--/.row-->
