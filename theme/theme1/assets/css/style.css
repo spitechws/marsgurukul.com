@@ -114,7 +114,7 @@ body {
 }
 
 p {
-  font-size: 18px;
+  font-size: 16px;
   margin-bottom: 15px;
   color: #000000;
 }
@@ -12941,8 +12941,8 @@ Footer Area
 }
 @media (max-width: 767px) {
   .footerarea__wrapper .footerarea__inner {
-    margin-top: 20px;
-    margin-left: 50px;
+    /* margin-top: 20px;
+    margin-left: 50px; */
   }
 }
 .footerarea__wrapper .footerarea__inner .footerarea__heading {
@@ -13836,11 +13836,11 @@ Dark Mode
 
 .submenu {
   width: 60%;
-  background-color: #eee;
+  background-color: #dc3545;
 }
 
 .submenu a {
-  color: #5b5b5b;
+  color: #ffffff;
   display: block;
   margin: 0;
   border-bottom: 1px dotted #cccccc;
@@ -13864,7 +13864,8 @@ table tbody td {
   border-bottom: 1px solid rgba(0, 0, 0, 0.15);
   font-size: 14px;
   line-height: 24px;
-  color: #595959;
+  color: #000000;
+  font-weight: 600;
 }
 
 .achievement p {
@@ -14042,4 +14043,69 @@ table tbody td {
     margin-left: 20px;
     height: 200px;
   }
+}
+h2 {
+  font-weight: 700;
+  font-family: var(--headingFont);
+  color: #000000;
+  font-size: 20px;
+  text-transform: capitalize;
+}
+
+h1 {
+  font-size: 25px;
+  color: black;
+}
+h3 {
+  font-size: 25px;
+  color: black;
+}
+.schoolgallery img {
+  width: 100%;
+  height: 250px;
+}
+@media only screen and (max-width: 575px) {
+  .footerarea__inner {
+    text-align: center !important;
+  }
+  .footerarea__content p {
+    text-align: center !important;
+  }
+  .footerarea__icon {
+    text-align: center !important;
+    margin-bottom: 10px !important;
+  }
+  .footerarea__right__wraper .footerarea__right__list ul li a {
+    display: contents;
+  }
+  #popup-content {
+    width: 100% !important;
+  }
+  #popup-content img {
+    width: 100% !important;
+  }
+}
+#popup-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#popup-content {
+  background-color: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+#close-btn {
+  margin-top: 10px;
+}
+#prospectus-sheet td {
 }

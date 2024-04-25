@@ -12,9 +12,15 @@
                         <?php echo show_message(); ?>
                     </div>
                     <div class="col-md-12">
+<<<<<<< Updated upstream
                         <div class="panel panel-primary">
                             <div class="panel-heading"><?php echo lang('Logo Settings') ?></div>
                             <div class="panel-body">
+=======
+                        <div class="panel panel-danger">
+                            <div class="panel-heading bg-secondary p-2 text-white"><?php echo lang('Logo Settings') ?></div>
+                            <div class="card-body border border-danger bg-white">
+>>>>>>> Stashed changes
                                 <div class="form-group">
                                     <div class="col-md-8 image-upload" title="<?php echo lang('Click on image to browse image') ?>">
                                         <div><label><?php echo lang('Site Logo') ?>
@@ -93,9 +99,18 @@
 
                             </div>
                         </div>
+<<<<<<< Updated upstream
                         <div class="panel panel-primary">
                             <div class="panel-heading">General Settings</div>
                             <div class="panel-body">
+=======
+                        <div class="panel panel-danger ">
+                            <div class="panel-heading bg-secondary p-2 text-white" style="color: white !importent;">General Settings</div>
+                            <div class="row">
+
+                            </div>
+                            <div class="panel-body border border-danger bg-white p-2">
+>>>>>>> Stashed changes
                                 <?php
                                 $aSettings = [
                                     'facebook_posts_iframe' => 'Facebook Posts iframe',
@@ -126,9 +141,15 @@
                         </div>
 
                         <!--Social Network Setting Box-->
+<<<<<<< Updated upstream
                         <div class="panel panel-primary">
                             <div class="panel-heading">Social Network Setting(URL)</div>
                             <div class="panel-body">
+=======
+                        <div class="panel panel-danger border border-danger bg-white">
+                            <div class="panel-heading bg-secondary p-2 text-white">Social Network Setting(URL)</div>
+                            <div class="panel-body p-2">
+>>>>>>> Stashed changes
                                 <div class="form-group">
                                     <label class="col-md-4 ">Facebook Page</label>
                                     <div class="col-md-8">

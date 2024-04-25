@@ -1,7 +1,7 @@
 <?php require_once('header.php') ?>
 <?php require_once('menu.php') ?>
 
-<div class="breadcrumbarea" style="background:url('img/counter.jpg');">
+<div class="breadcrumbarea" style="background:url(<?php echo siteAsset('img/counter.jpg') ?>);">
   <div class="container">
     <div class="row">
       <div class="col-xl-12">
