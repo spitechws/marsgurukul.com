@@ -56,7 +56,6 @@ a.edit {
 .form-control {
   border-radius: 0px;
   font-size: 12px;
-  height: 30px;
 }
 .btn {
   border-radius: 0px;
@@ -250,24 +249,28 @@ td.table-date {
   -webkit-hyphens: auto;
   hyphens: auto;
 }
-.admin-sidebar{
-    border-right: 1px solid gray;
-    min-height: 100vh !important;
-    background-color: #101010;
+.admin-sidebar {
+  border-right: 1px solid gray;
+  min-height: 100vh !important;
+  background-color: #101010;
 }
 .admin-sidebar li a {
   line-height: 30px !important;
   color: white;
 }
 
-.admin-sidebar li.parent>a:hover {
-    line-height: 30px !important;
-    color: #101010;
-    background-color: #30a5ff;
-  }
-  
-  .admin-sidebar li.parent .active {
-    line-height: 30px !important;
-    color: #101010;
-    background-color: #30a5ff;
-  }
+.admin-sidebar li.parent > a:hover {
+  line-height: 30px !important;
+  color: #101010;
+  background-color: #30a5ff;
+}
+
+.admin-sidebar li.parent .active {
+  line-height: 30px !important;
+  color: #101010;
+  background-color: #30a5ff;
+}
+.content-right {
+  padding: 20px !important;
+  padding-right: 50px !important;
+}

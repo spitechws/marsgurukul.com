@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading p-2"><?php echo $title ?> : Manage</div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header p-2"><?php echo $title ?> : Manage</div>
+            <div class="card-body">
                 <?php
                 $edit_id = 0;
                 $activeClass = '';

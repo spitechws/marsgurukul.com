@@ -12,6 +12,7 @@ class Gallery_model extends Content_model
 
             $aInput = array(
                 "title " => $title,
+                "slug " => slug($title),
                 "short_content " => $category,
                 'long_content' => $description
             );

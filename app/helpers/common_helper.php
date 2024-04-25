@@ -152,6 +152,32 @@ function getUser($user_id)
     return $res;
 }
 
+function simpleLog($file, $message)
+{
+    $logFilePath = config_item('log_path') . DIRECTORY_SEPARATOR . $file . '.log';
+
+    // Create or append to the log file
+    if (!file_exists($logFilePath)) {
+        // Create the file if it doesn't exist
+        file_put_contents($logFilePath, '');
+    }
+
+    // Get the current date and time
+    $dateTime = date('Y-m-d H:i:s');
+
+    // Check if the message is an array
+    if (is_array($message)) {
+        // Convert the array to a string representation
+        $message = json_encode($message, JSON_PRETTY_PRINT);
+    }
+
+    // Format the log message
+    $logMessage = "[$dateTime] $message" . PHP_EOL;
+
+    // Write the message to the log file
+    file_put_contents($logFilePath, $logMessage, FILE_APPEND);
+}
+
 function debug($arg, $is_die = true)
 {
     echo "<pre>";
@@ -391,7 +417,7 @@ function assets()
 }
 
 
-function mediaUrl($file_name = "", $folder_name = "")
+function mediaUrl($file_name = "", $folder_name = "content")
 {
     $url = config_item('media_url');
     if ($folder_name != "") {
@@ -516,7 +542,7 @@ function get_go_to_top()
 
 function get_breadcrumb($breadcrumb = [])
 {
-    $html = '<div class="row">
+    $html = '<div class="col-md-23">
 	<ol class="breadcrumb">
 	<li><a href="' . base_url() . 'admin_dashboard/">
 	<span class="glyphicon glyphicon-home"></span>

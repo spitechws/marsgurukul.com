@@ -1,7 +1,7 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-body">
                 <?php show_message(); ?>
                 <?php get_search_form('', $moduleUrl, 'Search By Name'); ?>
 

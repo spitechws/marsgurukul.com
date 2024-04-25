@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
+            <div class="card-body">
                 <?php
                 $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal", 'enctype' => 'multipart/form-data');
                 echo form_open('', $attribute);
@@ -14,16 +14,16 @@
                     <div class="col-md-12">
 
                         <div class="panel panel-primary">
-                            <div class="panel-heading"><?php echo lang('Logo Settings') ?></div>
-                            <div class="panel-body">
+                            <div class="card-header"><?php echo lang('Logo Settings') ?></div>
+                            <div class="card-body">
 
                         <div class="panel panel-danger">
-                            <div class="panel-heading bg-secondary p-2 text-white"><?php echo lang('Logo Settings') ?></div>
+                            <div class="card-header bg-secondary p-2 text-white"><?php echo lang('Logo Settings') ?></div>
                             <div class="card-body border border-danger bg-white">
 
 
                         <div class="panel panel-danger">
-                            <div class="panel-heading bg-danger p-2 text-white"><?php echo lang('Logo Settings') ?></div>
+                            <div class="card-header bg-danger p-2 text-white"><?php echo lang('Logo Settings') ?></div>
                             <div class="card-body border border-danger bg-white">
 
                                 <div class="form-group">
@@ -112,19 +112,19 @@
                         </div>
 
                         <div class="panel panel-primary">
-                            <div class="panel-heading">General Settings</div>
-                            <div class="panel-body">
+                            <div class="card-header">General Settings</div>
+                            <div class="card-body">
 
                         <div class="panel panel-danger ">
-                            <div class="panel-heading bg-secondary p-2 text-white" style="color: white !importent;">General Settings</div>
+                            <div class="card-header bg-secondary p-2 text-white" style="color: white !importent;">General Settings</div>
 
                         <div class="panel panel-danger ">
-                            <div class="panel-heading bg-danger p-2 text-white" style="color: white !importent;">General Settings</div>
+                            <div class="card-header bg-danger p-2 text-white" style="color: white !importent;">General Settings</div>
 
                             <div class="row">
 
                             </div>
-                            <div class="panel-body border border-danger bg-white p-2">
+                            <div class="card-body border border-danger bg-white p-2">
 
                                 <?php
 
@@ -161,16 +161,16 @@
                         <!--Social Network Setting Box-->
 
                         <div class="panel panel-primary">
-                            <div class="panel-heading">Social Network Setting(URL)</div>
-                            <div class="panel-body">
+                            <div class="card-header">Social Network Setting(URL)</div>
+                            <div class="card-body">
 
                         <div class="panel panel-danger border border-danger bg-white">
-                            <div class="panel-heading bg-secondary p-2 text-white">Social Network Setting(URL)</div>
-                            <div class="panel-body p-2">
+                            <div class="card-header bg-secondary p-2 text-white">Social Network Setting(URL)</div>
+                            <div class="card-body p-2">
 
                         <div class="panel panel-danger border border-danger bg-white">
-                            <div class="panel-heading bg-danger p-2 text-white">Social Network Setting(URL)</div>
-                            <div class="panel-body p-2">
+                            <div class="card-header bg-danger p-2 text-white">Social Network Setting(URL)</div>
+                            <div class="card-body p-2">
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-md-4 ">Facebook Page</label>

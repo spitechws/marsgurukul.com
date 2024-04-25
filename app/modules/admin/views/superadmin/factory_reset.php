@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
+            <div class="card-body">
                 <?php
                 //debug($this->config);
                 $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal", 'enctype' => 'multipart/form-data');

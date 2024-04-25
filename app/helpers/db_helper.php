@@ -66,6 +66,16 @@ function get_row($tbl_name = 'content', $aWhere = [], $select = '*')
     return $ci->db->get()->row();
 }
 
+
+function slugToId($module_url, $slug)
+{
+    if (isset(MODULES[$module_url])) {
+        $module_id = MODULES[$module_url];
+        $row = get_row('content', ['module_id' => $module_id, 'slug' => $slug]);
+        return isset($row->id) ? $row->id : 0;
+    }
+}
+
 function get_rows($tbl_name, $aWhere = [], $str_select = '*')
 {
 

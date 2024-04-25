@@ -20,68 +20,42 @@
         </div>
     </div>
 </div>
+<?php
+if (!empty($aGallery)) {
+?>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="text-center">
+                <?php
+                foreach ($aGallery as $row) {
+                    $url = base_url('gallery?category=' . $row->slug)
+                ?>
+                    <a href="<?php echo $url; ?>" class="gallery-name btn btn-default filter-button <?php echo get_active($selectedGallery, $row->slug) ?>" data-filter="hdpe"><?php echo $row->title; ?></a>
+                <?php } ?>
+            </div>
 
-<div class="container mt-5">
-    <div class="row">
-        <div align="center">
-            <button class="btn btn-default filter-button" data-filter="all">All</button>
-            <button class="btn btn-default filter-button" data-filter="hdpe">School Fest</button>
-            <button class="btn btn-default filter-button" data-filter="sprinkle">Rangoli Celebration</button>
-            <button class="btn btn-default filter-button" data-filter="spray">Diwali Fest</button>
-            <button class="btn btn-default filter-button" data-filter="irrigation">Cultural Events</button>
+
+            <div class="gallery-images">
+                <?php
+                if (!empty($aGalleryImages)) {
+                    foreach ($aGalleryImages as $row) {
+                ?>
+                        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter sprinkle">
+                            <a href="<?php echo mediaUrl($row->image) ?>" data-lightbox="mygallery">
+                                <img src="<?php echo mediaUrl($row->image) ?>" class="img-responsive">
+                            </a>
+                        </div>
+                <?php
+                    }
+                }
+                ?>
+            </div>
+
+
         </div>
-        <br />
-
-
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter sprinkle">
-            <a href="img/Achievement1.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/Achievement1.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter sprinkle">
-            <a href="img/dir.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/dir.jpg') ?>" class="img-responsive"></a>
-        </div>
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter spray">
-            <a href="img/transport5.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/transport5.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter spray">
-            <a href="img/lab1.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/lab1.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter irrigation">
-            <a href="img/lab2.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/lab2.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter hdpe">
-            <a href="img/lab5.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/lab5.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter hdpe">
-            <a href="img/lib1.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/lib1.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter irrigation">
-            <a href="img/lib2.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/lib2.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter spray">
-            <a href="img/mess.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/mess.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter hdpe">
-            <a href="img/lab1-1.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/lab1-1.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter hdpe">
-            <a href="img/lab4-1.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/lab4-1.jpg') ?>" class="img-responsive"></a>
-        </div>
-
-        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter hdpe">
-            <a href="img/sport4.jpg" data-lightbox="mygallery"><img src="<?php echo siteAsset('img/sport4.jpg') ?>" class="img-responsive"></a>
-        </div>
+    <?php
+}
+    ?>
     </div>
-</div>
-</section>
-
-<?php require_once('footer.php') ?>
+    </section>
+    <?php require_once('footer.php') ?>

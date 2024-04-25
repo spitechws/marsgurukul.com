@@ -22,13 +22,7 @@ const FILE_FORMAT = 'jpg|jpeg|png|gif|bmp|pdf|docx|doc';
 const DEFAULT_MEDIA_DIR = 'content';
 
 const GALLERY_CATEGORY = [
-    "academic_and_infrastructure" => 'Academic and Infrastructure',
-    "college_activity" => 'College Activity',
-    "department_activity" => "Department Activity",
-    "nss" => 'NSS',
-    "sports" => 'Sports',
-    "yoga" => 'Yoga',
-    'library' => 'Library'
+    "gallary" => 'Gallery',
 ];
 
 const RESETABLE_TABLES = [

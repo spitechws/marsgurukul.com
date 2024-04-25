@@ -1,8 +1,8 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-heading"><?php echo $title; ?> : <?php echo lang('Listing') ?></div>
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-header"><?php echo $title; ?> : <?php echo lang('Listing') ?></div>
+            <div class="card-body">
                 <?php show_message(); ?>
                 <?php get_search_form([], $moduleUrl, 'Search Module Name,Url,Group Name', 1, 'modules_add'); ?>
                 <!--GRID START-->

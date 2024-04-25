@@ -160,6 +160,14 @@ class Home extends Base_Controller
             case "career":
                 break;
             case "gallery":
+                $selectedGallery = '';
+                $data['aGallery'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => 0]);
+                if (!empty($_GET['category'])) {
+                    $selectedGallery = $_GET['category'];
+                    $parent_id = slugToId(MODULE_GALLERY, $selectedGallery);
+                    $data['aGalleryImages'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => $parent_id]);
+                }
+                $data['selectedGallery'] = $selectedGallery;
                 break;
             case "smart-classroom":
                 break;

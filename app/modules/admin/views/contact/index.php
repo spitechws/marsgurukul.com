@@ -1,7 +1,7 @@
 <div class="row">
     <div>
-        <div class="panel panel-default">
-            <div class="panel-body">
+        <div class="card">
+            <div class="card-body">
                 <?php show_message(); ?>
 
                 <div class="col-xs-12 no-padding table-search">
