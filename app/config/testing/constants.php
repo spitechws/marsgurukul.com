@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-define('BASE_URL', 'https://dlscollege.pronerotest.in/');
+define('BASE_URL', 'https://marsgurukul.pronerotest.in/');
 //---database settings-------
 define('APP_DB_HOST', 'localhost');
 define('APP_DB_NAME', 'u440197273_dls_test');
