@@ -29,7 +29,7 @@
                          <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Admission 2023-24</font> <span><a href=" online-admission.php" target=" _blank" style="color:#1e5639;">Click here</a></span>
+                                 <font>Admission 2023-24</font> <span><a href=" online-admission.php" target=" _blank" style="color:#1e5639;">Click here</a></span>
                              </h3>
                              <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
                          </div>
@@ -39,7 +39,7 @@
                          <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Prospectus</font> <span><a href=" dummy.pdf" target=" _blank">Click here</a></span>
+                                 <font>Prospectus</font> <span><a href=" dummy.pdf" target=" _blank">Click here</a></span>
                              </h3>
                              <p>Click on the link above to find out more about Gurukul International School</p>
                          </div>
@@ -50,7 +50,7 @@
 
                          <div class="list-cnt">
                              <h3>
-                                 <font ">Career & Guidance Cell</font> <span><a href=" career.php">Click here</a></span>
+                                 <font>Career & Guidance Cell</font> <span><a href=" career.php">Click here</a></span>
                              </h3>
                              <p>The Career guidance and counselling programme at Gurukul International School aims to help students make more informed and better educational and career choices. </p>
                          </div>
@@ -458,13 +458,22 @@
                  <h2>Students</h2>
              </div>
              <div class="owl-carousel owl-theme">
-                 <div class="item">
-                     <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                         <p class="mx-3 pt-5">Lorem ipsum dolor sit amet consectetur adipiscing elit cursus hac, litora lobortis at volutpat hendrerit habitant faucibus orci, vivamus ad sem neque torquent aliquet tempus porttitor.</p>
-                         <img src="<?php echo siteAsset('img/testimonial1.png') ?>" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
-                         <h4 class="mb-5">Student Name</h4>
-                     </div>
-                 </div>
+                 <?php
+                    if (!empty($aTestimonial)) {
+                        foreach ($aTestimonial as $row) {
+                    ?>
+                         <div class="item">
+                             <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
+                                 <p class="mx-3 pt-5"><?php echo get_substring($row->short_content, 200) ?></p>
+                                 <img src="<?php echo mediaUrl($row->image) ?>" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
+                                 <h4 class="mb-5"><?php echo $row->title;?></h4>
+                             </div>
+                         </div>
+                 <?php
+                        }
+                    }
+                    ?>
+
              </div>
          </div>
      </section>
