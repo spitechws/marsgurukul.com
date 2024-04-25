@@ -144,6 +144,7 @@ class Home extends Base_Controller
             case "director":
                 break;
             case "academic-staff":
+                $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
                 break;
             case "admission-policy":
                 break;
@@ -160,7 +161,7 @@ class Home extends Base_Controller
 
             case "facilities":
                 if (!empty($_GET['category'])) {
-                    $id = slugToId(MODULE_FACILITIES,$_GET['category']);
+                    $id = slugToId(MODULE_FACILITIES, $_GET['category']);
                     $data['aFacility'] = $this->oMainModel->module(MODULE_FACILITIES)->details(['id' => $id]);
                 }
                 break;
