@@ -71,20 +71,12 @@ class Dashboard_model extends MY_Model
             "site_favicon" => $site_favicon['file'],
             "logo_width" => $_POST['logo_width'],
             "logo_height" => $_POST['logo_height'],
-            "site_name" => $_POST['site_name'],
-            "site_email" => $_POST['site_email'],
-            "site_address" => $_POST['site_address'],
-            "site_contact" => $_POST['site_contact'],
-            "syllabus_link" => $_POST['syllabus_link'],
-            "results_link" => $_POST['results_link'],
-            "student_registration_link" => $_POST['student_registration_link'],
-            "facebook" => $_POST['facebook'],
-            "twitter" => $_POST['twitter'],
-            "instagram" => $_POST['instagram'],
-            "linkedin" => $_POST['linkedin'],
-            "youtube" => $_POST['youtube'],
-            'facebook_posts_iframe' => $_POST['facebook_posts_iframe']
         );
+        $appSetting = [];
+        foreach (APP_SETTINGS as $key => $value) {
+            $appSetting[$key] = isset($_POST[$key]) ? $_POST[$key] : '';
+        }
+        $aInput = array_merge($appSetting, $aInput);
         foreach ($aInput as $key => $value) {
             $aWhere = ["name" => $key];
             $row = get_row('config', $aWhere);

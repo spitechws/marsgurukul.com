@@ -224,7 +224,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter">42</span>+
+                                 <span class="counter"><?php echo config_item('certified_teachers');?></span>+
 
                              </div>
                              <p>Certified Teachers</p>
@@ -239,7 +239,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter">7</span>+
+                                 <span class="counter"><?php echo config_item('acres_campus');?></span>+
 
                              </div>
                              <p>Acres Campus</p>
@@ -254,7 +254,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter">100</span>+
+                                 <span class="counter"><?php echo config_item('satisfied_parents');?></span>+
 
                              </div>
                              <p>Satisfied Parents</p>

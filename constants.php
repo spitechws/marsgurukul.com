@@ -41,3 +41,18 @@ const SERVICE_UNAVAILABLE = 'HTTP/1.1 503 Service Unavailable.';
 const STATUS = 'status';
 const IS_ERROR = 'is_error';
 const MEDIA_IQAC = 'media/iqac/';
+
+const APP_SETTINGS=[
+    'certified_teachers' => 'Certified Teachers',
+    'acres_campus' => 'Acres Campus',
+    'satisfied_parents' => 'Satisfied Parents',
+    'facebook_posts_iframe' => 'Facebook Posts iframe',
+    'site_name' => 'Site Name',
+    'site_contact' => 'Contact Number',
+    'site_email' => 'Email Id',
+    'site_address' => 'Address',
+    'syllabus_link' => 'Syllabus Link',
+    'results_link' => 'Results Link',
+    'facebook' => 'Facebook',
+    'youtube' => 'Youtube',
+];
