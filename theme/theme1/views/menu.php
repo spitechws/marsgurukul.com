@@ -48,7 +48,7 @@
                                     <ul class="headerarea__submenu">
                                         <li><a href="<?php echo base_url('director') ?>">Meet Our Directors</a></li>
                                         <li><a href="<?php echo base_url('achievements') ?>">Achievements</a></li>
-                                        <li><a href="<?php echo base_url('academicstaff') ?>">Academic Staff</a></li>
+                                        <li><a href="<?php echo base_url('academic-staff') ?>">Academic Staff</a></li>
                                     </ul>
                                 </li>
                                 <li class="headerarea__has__dropdown">

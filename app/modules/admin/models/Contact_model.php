@@ -3,19 +3,6 @@
 class Contact_model extends MY_Model
 {
 
-
-    const CATEGORY_TEACHING_STAFF = 'teaching_staff';
-    const CATEGORY_NON_TEACHING_STAFF = 'non_teaching_staff';
-
-    const CATEGORY_LIST = [
-        'admission_in_charge' => 'Admission In-charge',
-        'hod' => 'FACULTY LIST (H.O.D.)',
-        'official_staff' => 'Official Staff',
-        self::CATEGORY_TEACHING_STAFF => 'Teaching Staff',
-        self::CATEGORY_NON_TEACHING_STAFF => 'Non Teaching Staff',
-    ];
-
-
     public function __construct()
     {
         parent::__construct();
@@ -33,8 +20,8 @@ class Contact_model extends MY_Model
                 $this->db->like('name', $_GET['search_key']);
                 $this->db->or_like('mobile', $_GET['search_key']);
             }
-            if (!empty($_GET['category'])) {
-                $this->db->where('category', $_GET['category']);
+            if (!empty($_GET['designation'])) {
+                $this->db->where('designation', $_GET['designation']);
             }
             if (!empty($_GET['department'])) {
                 $this->db->where('department', $_GET['department']);
@@ -54,19 +41,17 @@ class Contact_model extends MY_Model
 
     public function add()
     {
-        $response = $this->response;
         $editId = $this->input->post('id');
         $this->form_validation->set_rules('name', 'Name', "required");
-        $this->form_validation->set_rules('category', 'Category', "required");
-        $this->form_validation->set_rules('department', 'Department', "required");
-        $this->form_validation->set_rules('mobile', 'Mobile', "required");
+        $this->form_validation->set_rules('designation', 'Designation', "required");
         if ($this->form_validation->run()) {
             $name = $this->input->post('name');
-            $category = $this->input->post('category');
-            $department = $this->input->post('department');
             $designation = $this->input->post('designation');
+            $department = $this->input->post('department');
+            $title = $this->input->post('title');
             $qualification = $this->input->post('qualification');
             $mobile = $this->input->post('mobile');
+            $message = $this->input->post('message');
 
             $photo = fileUpload('photo', 'contact');
             $photo = $photo['status'] ? $photo['file'] : '';
@@ -75,19 +60,20 @@ class Contact_model extends MY_Model
                 "photo " => $photo,
                 "name" => $name,
                 "department" => $department,
-                "designation" => $designation,
+                "title" => $title,
+                "message" => $message,
                 "qualification" => $qualification,
                 "mobile" => $mobile,
-                "category" => filterValue($category)
+                "designation" => filterValue($designation)
             );
             $_POST['rowId'] = $editId;
             $lastId = $this->save($this->getTable(), $aInput, 'id');
-            $response['msg'] = $lastId;
+            $thisresponse['msg'] = $lastId;
+            $this->response['is_error'] = 0;
         } else {
-            $response['is_error'] = 1;
-            $response['msg'] = validation_errors();
+            $this->response['msg'] = validation_errors();
         }
-        return $response;
+        return $this->response;
     }
 
     public function remove(array $aWhere)

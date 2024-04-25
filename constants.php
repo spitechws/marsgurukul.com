@@ -57,8 +57,30 @@ const APP_SETTINGS = [
     'youtube' => 'Youtube',
 ];
 
-const UPLOAD_SINGLE_PDFs=[
+const UPLOAD_SINGLE_PDF=[
     'fees_structure' => 'Fees Structure (.pdf)',
     'prospectus' => 'Prospectus (.pdf)',
     'ssr' => 'SSR (.pdf)',
+];
+
+
+const DEPARTMENT_LIST = [
+    'Management',
+    'Teaching',
+    'Non Teaching'
+];
+
+const CONSTACT_TITLE = [
+    'Mr' => 'Mr',
+    'Mrs' => 'Mrs',
+];
+
+const CONSTACT_DESIGNATION = [
+    'president' => 'President',
+    'vice_president' => 'Vice President',
+    'secretary' => 'Secretary',
+    'tresurer' => 'Tresurer',
+    'director' => 'Director',
+    'hod' => 'HOD',
+    'teacher' => 'Teacher',
 ];

@@ -21,7 +21,7 @@
             </tr>
         </thead>
         <?php
-        $aSinglePDF = UPLOAD_SINGLE_PDFs;
+        $aSinglePDF = UPLOAD_SINGLE_PDF;
         foreach ($aSinglePDF as $key => $pdfTitle) {
         ?>
             <tr>

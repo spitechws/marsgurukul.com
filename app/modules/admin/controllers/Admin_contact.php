@@ -13,7 +13,7 @@ class Admin_contact extends Admin_Controller
 
     public function index()
     {
-        $data['aCategory'] = Contact_model::CATEGORY_LIST;
+        
         $data['aGrid'] = $this->oMainModel->list();
         $data['moduleUrl'] = $this->getModuleUrl();
         $data['title'] = "Contact List";
