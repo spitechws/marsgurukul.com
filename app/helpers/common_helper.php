@@ -819,3 +819,8 @@ function object2Array($object)
 {
     return json_decode(json_encode($object), true);
 }
+
+function isDevelopment()
+{
+    return ENVIRONMENT == "development";
+}

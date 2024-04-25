@@ -21,11 +21,9 @@
                         <tbody>
                             <?php
                             $columns = 7;
-                            if (isset($aGrid) && is_array($aGrid) && !empty($aGrid))
-                            {
+                            if (isset($aGrid) && is_array($aGrid) && !empty($aGrid)) {
                                 $i = 1;
-                                foreach ($aGrid as $row)
-                                {
+                                foreach ($aGrid as $row) {
                                     $status = STATUS_ARRAY[$row->status];
                                     $url = base_url() . $row->url;
                             ?>
@@ -40,16 +38,21 @@
                                             <a href="<?php echo $url; ?>" target="_blank"><?php echo $row->url ?></a>
                                         </td>
                                         <td class="text-center">
-                                            <a onclick="return confirm('Are you sure want to generate module files for this module <?php echo $row->title ?>')" class="btn btn-sm btn-warning" href="<?php echo $moduleUrl; ?>modules_file_generate/<?php echo $row->id ?>">Generate Files</a>
+                                            <?php
+                                            if (isDevelopment()) { ?>
+                                                <a onclick="return confirm('Are you sure want to generate module files for this module <?php echo $row->title ?>')" class="btn btn-sm btn-warning" href="<?php echo $moduleUrl; ?>modules_file_generate/<?php echo $row->id ?>">Generate Files</a>
+                                            <?php
+
+                                            }
+                                            ?>
+
                                             <a class="btn btn-sm btn-primary" href="<?php echo $moduleUrl; ?>modules_add/<?php echo $row->id ?>">Edit</a>
                                             <a onclick="return confirm('Are you sure want to delete module <?php echo $row->title ?>')" class="btn btn-sm btn-danger" href="<?php echo $moduleUrl; ?>module_delete/<?php echo $row->id ?>">Delete</a>
                                         </td>
                                     </tr>
                                 <?php
                                 }
-                            }
-                            else
-                            {
+                            } else {
                                 ?>
                                 <tr>
                                     <td colspan="<?php echo $columns ?>" class="text-center">No Records Found</td>

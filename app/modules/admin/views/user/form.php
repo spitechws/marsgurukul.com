@@ -124,9 +124,9 @@
                     <div class="form-group">
                         <div class="col-md-6 col-md-offset-3">
                             <input type="hidden" name="submitform" id="submitform" value="submit">
-                            <button type="button" onclick="formValidate('form1')" class="btn btn-primary btn-md"><?php echo lang('Save') ?></button>
+                            <button type="button" onclick="formValidate('form1')" class="btn btn-primary btn-md">Save</button>
                             &nbsp;&nbsp;&nbsp;
-                            <button type="button" class="btn btn-danger btn-md" onclick="history.go(-1)"><?php echo lang('Cancel') ?></button>
+                            <button type="button" class="btn btn-danger btn-md" onclick="history.go(-1)">Cancel</button>
                         </div>
                     </div>
                 </fieldset>

@@ -57,7 +57,7 @@ const APP_SETTINGS = [
     'youtube' => 'Youtube',
 ];
 
-const UPLOAD_SINGLE_PDF=[
+const UPLOAD_SINGLE_PDF = [
     'fees_structure' => 'Fees Structure (.pdf)',
     'prospectus' => 'Prospectus (.pdf)',
     'ssr' => 'SSR (.pdf)',
@@ -65,6 +65,7 @@ const UPLOAD_SINGLE_PDF=[
 
 
 const DEPARTMENT_LIST = [
+    '-Select-',
     'Management',
     'Teaching',
     'Non Teaching'
@@ -76,6 +77,7 @@ const CONSTACT_TITLE = [
 ];
 
 const CONSTACT_DESIGNATION = [
+    '' => '-Select-',
     'president' => 'President',
     'vice_president' => 'Vice President',
     'secretary' => 'Secretary',
@@ -83,4 +85,13 @@ const CONSTACT_DESIGNATION = [
     'director' => 'Director',
     'hod' => 'HOD',
     'teacher' => 'Teacher',
+];
+
+
+const CATEGORY_MASTER = [
+    'post' => 'Post',
+    'subject' => 'Subject',
+    'designation' => 'Designation',
+    'department' => 'Department',
+    'hindi' => 'Contact Title',
 ];

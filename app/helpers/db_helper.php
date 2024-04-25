@@ -56,6 +56,11 @@ function get_contents($aWhere = [])
 }
 
 
+function categories($categoryMaster)
+{
+    return get_rows('category', ['category_master' => $categoryMaster]);
+}
+
 function get_row($tbl_name = 'content', $aWhere = [], $select = '*')
 {
 
