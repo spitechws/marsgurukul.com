@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Apr 19, 2024 at 04:51 AM
--- Server version: 10.11.7-MariaDB-cll-lve
--- PHP Version: 7.2.34
+-- Generation Time: Apr 25, 2024 at 11:46 PM
+-- Server version: 8.0.31
+-- PHP Version: 7.4.33
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `u440197273_marsgurukul`
+-- Database: `marsgurukul`
 --
 
 -- --------------------------------------------------------
@@ -27,22 +27,24 @@ SET time_zone = "+00:00";
 -- Table structure for table `career`
 --
 
-CREATE TABLE `career` (
-  `career_id` int(11) NOT NULL,
-  `job_title` varchar(300) DEFAULT NULL,
-  `job_description` mediumtext DEFAULT NULL,
-  `posts` int(11) DEFAULT NULL,
-  `status` int(11) NOT NULL DEFAULT 1 COMMENT '0=Inactive,1=Active',
-  `salary` int(11) NOT NULL DEFAULT 0,
-  `location` varchar(100) NOT NULL DEFAULT '',
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+DROP TABLE IF EXISTS `career`;
+CREATE TABLE IF NOT EXISTS `career` (
+  `career_id` int NOT NULL AUTO_INCREMENT,
+  `job_title` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `job_description` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `posts` int DEFAULT NULL,
+  `status` int NOT NULL DEFAULT '1' COMMENT '0=Inactive,1=Active',
+  `salary` int NOT NULL DEFAULT '0',
+  `location` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '',
+  `sequence_no` int NOT NULL DEFAULT '1',
   `created_date` datetime NOT NULL,
-  `created_by` int(11) DEFAULT NULL,
+  `created_by` int DEFAULT NULL,
   `edited_date` datetime NOT NULL,
-  `edited_by` int(11) DEFAULT NULL,
-  `job_type` int(11) DEFAULT 0,
-  `work_mode` int(11) DEFAULT 0,
-  `hr_contact` varchar(100) DEFAULT ''
+  `edited_by` int DEFAULT NULL,
+  `job_type` int DEFAULT '0',
+  `work_mode` int DEFAULT '0',
+  `hr_contact` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT '',
+  PRIMARY KEY (`career_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -51,23 +53,26 @@ CREATE TABLE `career` (
 -- Table structure for table `category`
 --
 
-CREATE TABLE `category` (
-  `id` int(11) NOT NULL,
-  `module_id` int(11) DEFAULT NULL,
-  `category` varchar(150) DEFAULT NULL,
-  `slug` varchar(150) DEFAULT NULL,
+DROP TABLE IF EXISTS `category`;
+CREATE TABLE IF NOT EXISTS `category` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `category_master` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
+  `module_id` int DEFAULT NULL,
+  `category` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `slug` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int(11) NOT NULL DEFAULT 1,
+  `created_by` int NOT NULL DEFAULT '1',
   `edited_date` datetime NOT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `edited_by` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `category`
 --
 
-INSERT INTO `category` (`id`, `module_id`, `category`, `slug`, `created_date`, `created_by`, `edited_date`, `edited_by`) VALUES
-(1, 25, 'Recent Activity', 'recent-activity', '2024-02-08 08:31:47', 1, '2024-02-08 08:31:47', NULL);
+INSERT INTO `category` (`id`, `category_master`, `module_id`, `category`, `slug`, `created_date`, `created_by`, `edited_date`, `edited_by`) VALUES
+(1, 'subject', 25, 'Hindi', 'recent-activity', '2024-02-08 08:31:47', 1, '2024-04-25 22:52:52', 7);
 
 -- --------------------------------------------------------
 
@@ -75,23 +80,25 @@ INSERT INTO `category` (`id`, `module_id`, `category`, `slug`, `created_date`, `
 -- Table structure for table `cms`
 --
 
-CREATE TABLE `cms` (
-  `cms_id` int(11) NOT NULL,
-  `page_name` varchar(100) DEFAULT NULL,
-  `page_title` mediumtext DEFAULT NULL,
-  `image` varchar(255) DEFAULT NULL,
-  `page_content` mediumtext DEFAULT NULL,
-  `short_content` text DEFAULT NULL,
+DROP TABLE IF EXISTS `cms`;
+CREATE TABLE IF NOT EXISTS `cms` (
+  `cms_id` int NOT NULL AUTO_INCREMENT,
+  `page_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `page_title` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `page_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `short_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
   `created_date` datetime NOT NULL,
   `edited_date` datetime NOT NULL,
-  `created_by` int(11) NOT NULL,
+  `created_by` int NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `meta_keywords` mediumtext DEFAULT NULL,
-  `meta_description` mediumtext DEFAULT NULL,
-  `meta_robots` varchar(100) NOT NULL DEFAULT 'index,follow',
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
-  `menu` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `meta_keywords` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `meta_description` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `meta_robots` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'index,follow',
+  `sequence_no` int NOT NULL DEFAULT '1',
+  `menu` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  PRIMARY KEY (`cms_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=195 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `cms`
@@ -99,11 +106,9 @@ CREATE TABLE `cms` (
 
 INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`, `short_content`, `created_date`, `edited_date`, `created_by`, `edited_by`, `meta_keywords`, `meta_description`, `meta_robots`, `sequence_no`, `menu`) VALUES
 (2, 'index', 'WELCOME TO SONKAR COLLEGE', NULL, '<p class=\"card-text\">Sonkar College is one of the prestigious institute for education located at Mungeli, Chhattisgarh. It was established in 2015. Sonkar College is managed by Revti Devi Sonkar Education and Charitable Society.</p>\r\n\r\n<p class=\"card-text\">According to Santulal Sonkar head of the college, sports and extracurricular activities are as important as education. We are offering many facilities for students overall growth like sports, hostel facility, industrial visit, T.V room etc.</p>', NULL, '2017-12-01 19:16:43', '2022-06-02 12:10:07', 1, '0000-00-00 00:00:00', 'SONKAR COLLEGE', 'SONKAR COLLEGE', 'index,follow', 3, 'home'),
-(25, 'gallery', 'Gallery', NULL, '', NULL, '2018-04-24 14:17:37', '2021-11-24 11:31:34', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'index,follow', 26, 'gallery'),
 (26, 'contact', 'Contact Us', NULL, '', NULL, '2018-04-24 14:19:50', '2021-08-10 16:14:42', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'index,follow', 27, 'contact'),
 (27, 'about', 'About Sonkar College', NULL, '<div class=\"row\">\r\n<div class=\"col-md-5 col-sm-12\">\r\n<div class=\"about-img\"><img alt=\"college images\" class=\"img-fluid mb-2\" src=\"https://theme.swspl.net/sonkarcollege.com-new/assets/images/college-img.jpg\"></div>\r\n</div>\r\n\r\n<div class=\"col-md-7 col-sm-12\">\r\n<p class=\"card-text\">Sonkar College is one of the prestigious institute for education located at Mungeli, Chhattisgarh. It was established in 2015. Sonkar College is managed by Revti Devi Sonkar Education and Charitable Society.</p>\r\n\r\n<p class=\"card-text\">According to Santulal Sonkar head of the college, sports and extracurricular activities are as important as education. We are offering many facilities for students overall growth like sports, hostel facility, industrial visit, T.V room etc.</p>\r\n</div>\r\n</div>', NULL, '2019-12-05 11:42:10', '2022-06-02 12:10:19', 1, '0000-00-00 00:00:00', 'SONKAR COLLEGE', 'SONKAR COLLEGE', 'index,follow', 28, 'home'),
 (28, 'vision', 'Vision &  Mission', NULL, '<div class=\"section-title\">\r\n<h5>Our Mission</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<ul class=\"mt-3\">\r\n <li>\r\n <h6>To provide holistic education that enhance cognitive ,emotional,physical,social and spiritual learning.</h6>\r\n </li>\r\n <li>\r\n <h6>To make students academically competence ,innovative creative ,socially aware and independent.</h6>\r\n </li>\r\n <li>\r\n <h6>To help students to broaden their vision and deepen their roots by equipping them with our unique methodology which incubate appreciation towards our culture and values.</h6>\r\n </li>\r\n <li>\r\n <h6>To provide students with modern tools as well as moral and spiritual strength needed to face challenges posed by the modern world ,thereby enabling them to evolve into socially conscious global citizens.</h6>\r\n </li>\r\n</ul>\r\n</div>\r\n\r\n<div class=\"section-title\">\r\n<h5>Our Vision</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<ul class=\"mt-3\">\r\n <li>\r\n <h6>To establish SansKar Group of school across the country ,which will be centers of excellence in knowledge and research across the various fields.</h6>\r\n </li>\r\n <li>\r\n <h6>At these institution ,students will be trained to achieve highest levels of professional and personal ability to serve humanity.</h6>\r\n </li>\r\n</ul>\r\n</div>', NULL, '2019-12-05 11:45:06', '2022-06-02 12:11:14', 1, '0000-00-00 00:00:00', 'Sanskar', 'Sanskar', 'index,follow', 29, 'home'),
-(29, 'director-desk', 'Director\'s Desk', NULL, '<div class=\"col-md-8 col-12\">\r\n<div class=\"teacher_details_info\">\r\n<div class=\"about_teacher\">\r\n<p><strong>WELCOME TO Trimurty Public School</strong></p>\r\n\r\n<p><strong>My Dear Parents & Students,</strong></p>\r\n\r\n<p><strong>Trimurty Public School</strong> is established with an objective to provide quality education to the children of underprivileged section of the society ensuring integrated developement.<br>\r\n<br>\r\nWe are pledge to enable them to discover their latent talents by providing a wide range of academic, social cultural and recreational activities.<br>\r\n<br>\r\nWe would help them to develop intellectual toughness and strong character thereby moulding them to be leaders of tomorrow. Our Aim is to provide a high standard platform to educate themselves in the best available educational environment and facilities.</p>\r\n</div>\r\n\r\n<div class=\"name_designation pull-right\">\r\n<h4>Shri. RAJESH TRIVEDI</h4>\r\n\r\n<h6 class=\"text-right\">(Director)</h6>\r\n</div>\r\n</div>\r\n</div>', NULL, '2019-12-05 11:51:56', '2021-11-24 12:00:52', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'index,follow', 30, 'about'),
 (30, 'nri-corner', 'NRI Corner', NULL, '<img alt=\"\" class=\"img-responsive nri-img pull-left\" src=\"images/nri.jpg\">\r\n<p>In the present economic scenario, as an NRI there couldn’t be a better time to invest in a home or office space in India. But before making the final decision, there are some big questions to be addressed; who is the developer, what are his credentials, what about the property, location, amenities, payment terms, legalities and so on. Trimurty Public School offers rewarding investment options in Bilaspur.</p>\r\n\r\n<p>Our award-winning projects are thoughtfully and creatively designed at prime locations to suit your stature. We whole-heartedly invite you to invest in the finest homes and the smartest corporate avenues. We will be too happy to discuss your plans and help you arrive at the right investment decisions.</p>\r\n\r\n<p>Each project bears a stamp of thoughtful solutions and highest quality. The company has partnered with specialists from India and abroad working on various aspects including design, landscaping, engineering and structural strength of each of the developments. It further employs most advanced construction equipments and technologies that guarantees on time delivery like advanced jump start technology, advanced logistics and vertical transportation systems, wind tunnel engineering as also international quality construction grade steel and the highest strength M70 and M80 concrete.</p>', NULL, '2019-12-05 12:04:58', '2021-08-10 16:06:49', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 31, 'nri'),
 (31, 'press-release', 'Press Release', NULL, '', NULL, '2019-12-05 12:07:57', '2021-08-10 16:06:15', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 32, 'press-release'),
 (32, 'feedback', 'Feedback', NULL, '', NULL, '2019-12-05 12:08:32', '2021-08-10 16:06:04', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 33, 'feedback'),
@@ -113,7 +118,6 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 (36, 'terms-conditions', 'Terms & Conditions', NULL, '<p>By accessing this website, you are agreeing to be bound by these website Terms and Conditions of Use, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using or accessing this site. The materials contained in this website are protected by applicable copyright and trade mark law.</p>\r\n\r\n<p>Permission is granted to temporarily download one copy of the materials (information or software) on Trimurty Public School&#39; website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>\r\n\r\n<p>Modify or copy the materials.</p>\r\n\r\n<p>Use the materials for any commercial purpose, or for any public display (commercial or non-commercial).</p>\r\n\r\n<p>Attempt to decompile or reverse engineer any software contained on Trimurty Public School&#39; website.</p>\r\n\r\n<p>Remove any copyright or other proprietary notations from the materials; or</p>\r\n\r\n<p>Transfer the materials to another person or \"mirror\" the materials on any other server.</p>\r\n\r\n<p>This license shall automatically terminate if you violate any of these restrictions and may be terminated by Trimurty Public School at any time. Upon terminating your viewing of these materials or upon the termination of this license, you must destroy any downloaded materials in your possession whether in electronic or printed format.</p>\r\n\r\n<p>Trimurty Public School may revise these terms of use for its website at any time without notice. By using this website you are agreeing to be bound by the then current version of these Terms and Conditions of Use.</p>', NULL, '2019-12-05 12:22:55', '2021-08-10 16:03:27', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 37, 'terms-conditions'),
 (37, 'career', 'Career', NULL, '', NULL, '2021-07-17 05:58:18', '2021-08-10 16:02:57', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 38, 'career'),
 (38, 'reviews', 'Reviews', NULL, '', NULL, '2021-07-17 06:08:17', '2021-08-05 11:44:26', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 39, 'reviews'),
-(39, 'managing-director-desk', 'Managing Director\'s Desk', NULL, '<div class=\"col-md-8 col-12\">\r\n<div class=\"teacher_details_info\">\r\n<div class=\"about_teacher\">\r\n<p><strong>WELCOME TO Trimurty Public School</strong></p>\r\n\r\n<p><strong>My Dear Parents & Students,</strong></p>\r\n\r\n<p><strong>Trimurty Public School</strong> is established with an objective to provide quality education to the children of underprivileged section of the society ensuring integrated developement.<br>\r\n<br>\r\nWe are pledge to enable them to discover their latent talents by providing a wide range of academic, social cultural and recreational activities.<br>\r\n<br>\r\nWe would help them to develop intellectual toughness and strong character thereby moulding them to be leaders of tomorrow. Our Aim is to provide a high standard platform to educate themselves in the best available educational environment and facilities.</p>\r\n</div>\r\n\r\n<div class=\"name_designation pull-right\">\r\n<h4>Shri. RAJESH TRIVEDI</h4>\r\n\r\n<h6 class=\"text-right\">(Director)</h6>\r\n</div>\r\n</div>\r\n</div>', NULL, '2021-08-10 15:55:56', '2021-08-10 16:02:42', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 1, 'about'),
 (40, 'founder-desk', 'Founder Desk', NULL, '<div class=\"col-md-8 col-12\">\r\n<div class=\"teacher_details_info\">\r\n<div class=\"about_teacher\">\r\n<p><strong>WELCOME TO Trimurty Public School</strong></p>\r\n\r\n<p><strong>My Dear Parents & Students,</strong></p>\r\n\r\n<p><strong>Trimurty Public School</strong> is established with an objective to provide quality education to the children of underprivileged section of the society ensuring integrated developement.<br>\r\n<br>\r\nWe are pledge to enable them to discover their latent talents by providing a wide range of academic, social cultural and recreational activities.<br>\r\n<br>\r\nWe would help them to develop intellectual toughness and strong character thereby moulding them to be leaders of tomorrow. Our Aim is to provide a high standard platform to educate themselves in the best available educational environment and facilities.</p>\r\n</div>\r\n\r\n<div class=\"name_designation pull-right\">\r\n<h4>Shri. RAJESH TRIVEDI</h4>\r\n\r\n<h6 class=\"text-right\">(Director)</h6>\r\n</div>\r\n</div>\r\n</div>', NULL, '2021-08-10 15:59:57', '2021-08-10 16:17:47', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 1, 'about'),
 (41, 'principal-desk', 'Principal Desk', NULL, '<div class=\"col-md-8 col-12\">\r\n<div class=\"teacher_details_info\">\r\n<div class=\"about_teacher\">\r\n<p><strong>WELCOME TO Trimurty Public School</strong></p>\r\n\r\n<p><strong>My Dear Parents & Students,</strong></p>\r\n\r\n<p><strong>Trimurty Public School</strong> is established with an objective to provide quality education to the children of underprivileged section of the society ensuring integrated developement.<br>\r\n<br>\r\nWe are pledge to enable them to discover their latent talents by providing a wide range of academic, social cultural and recreational activities.<br>\r\n<br>\r\nWe would help them to develop intellectual toughness and strong character thereby moulding them to be leaders of tomorrow. Our Aim is to provide a high standard platform to educate themselves in the best available educational environment and facilities.</p>\r\n</div>\r\n\r\n<div class=\"name_designation pull-right\">\r\n<h4>Shri. RAJESH TRIVEDI</h4>\r\n\r\n<h6 class=\"text-right\">(Director)</h6>\r\n</div>\r\n</div>\r\n</div>', NULL, '2021-08-10 16:00:28', '2021-08-10 16:17:25', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'index,follow', 1, 'about'),
 (42, 'curriculum', 'Curriculum', NULL, '<h3>MATHS GROUP (XI & XII)</h3>\r\n\r\n<h6>1.   ENGLISH</h6>\r\n\r\n<h6>2.   PHYSICS</h6>\r\n\r\n<h6>3.   CHEMISTRY</h6>\r\n\r\n<h6>4.   MATHEMATICS</h6>\r\n\r\n<h6>5.   HINDI / COMPUTER SCIENCE(I.P)</h6>\r\n<br>\r\n<h3>BIOLOGY GROUP (XI & XII)</h3>\r\n\r\n<h6>1.   ENGLISH</h6>\r\n\r\n<h6>2.   PHYSICS</h6>\r\n\r\n<h6>3.   CHEMISTRY</h6>\r\n\r\n<h6>4.   MATHEMATICS</h6>\r\n\r\n<h6>5.   HINDI / COMPUTER SCIENCE(I.P)</h6>\r\n<br>\r\n<h3>COMMERCE GROUP (XI & XII)</h3>\r\n\r\n<h6>1.   ENGLISH</h6>\r\n\r\n<h6>2.   ECONOMICS</h6>\r\n\r\n<h6>3.   BUSINESS STUDIES</h6>\r\n\r\n<h6>4.   ACCOUNTS</h6>\r\n\r\n<h6>5.   HINDI / COMPUTER SCIENCE(I.P)</h6>', NULL, '2021-08-10 16:01:37', '2021-08-10 16:18:57', 1, '0000-00-00 00:00:00', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 'Trimurty Public School,CBSE School, Best CBSE School In Bilaspur,Best CBSE School In Chhattishgarh', 1, 'academics'),
@@ -129,7 +133,6 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 (54, 'admission-form', 'Admission-Form', NULL, '', NULL, '2021-11-24 12:42:11', '2021-11-24 12:42:11', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, 'admission'),
 (55, 'blog-details', 'Sonkar College', NULL, '', NULL, '2021-11-24 16:44:51', '2021-11-24 16:44:51', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, 'more'),
 (56, 'blog', 'Sonkar College', NULL, '', NULL, '2021-11-24 16:54:24', '2021-11-24 16:54:24', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, 'more'),
-(57, 'career-apply', 'Sonkar College', NULL, '', NULL, '2021-11-24 17:11:07', '2021-11-24 17:11:07', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, 'more'),
 (58, 'downloads', 'Sonkar College', NULL, '', NULL, '2021-11-24 17:12:52', '2021-11-24 17:12:52', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, 'more'),
 (59, 'chairmans-message', 'Chairman\'s Message', NULL, '<div class=\"row\">\r\n<div class=\"col-md-5 col-sm-12\">\r\n<div class=\"about-img\"><img alt=\"college images\" class=\"img-fluid mb-2\" src=\"https://theme.swspl.net/sonkarcollege.com-new/assets/images/college-img.jpg\"></div>\r\n</div>\r\n\r\n<div class=\"col-md-7 col-sm-12\">\r\n<p class=\"card-text\">Sonkar College is one of the prestigious institute for education located at Mungeli, Chhattisgarh. It was established in 2015. Sonkar College is managed by Revti Devi Sonkar Education and Charitable Society.</p>\r\n\r\n<p class=\"card-text\">According to Santulal Sonkar head of the college, sports and extracurricular activities are as important as education. We are offering many facilities for students overall growth like sports, hostel facility, industrial visit, T.V room etc.</p>\r\n</div>\r\n</div>', NULL, '2021-12-14 03:53:48', '2021-12-14 03:55:29', 1, '0000-00-00 00:00:00', 'Sonkar College', 'Sonkar College', 'index,follow', 1, 'about'),
 (60, 'principals-desk', 'Principal\'s Desk', NULL, '<div class=\"row\">\r\n<div class=\"col-md-5 col-sm-12\">\r\n<div class=\"about-img\"><img alt=\"college images\" class=\"img-fluid mb-2\" src=\"https://theme.swspl.net/sonkarcollege.com-new/assets/images/college-img.jpg\"></div>\r\n</div>\r\n\r\n<div class=\"col-md-7 col-sm-12\">\r\n<p class=\"card-text\">Sonkar College is one of the prestigious institute for education located at Mungeli, Chhattisgarh. It was established in 2015. Sonkar College is managed by Revti Devi Sonkar Education and Charitable Society.</p>\r\n\r\n<p class=\"card-text\">According to Santulal Sonkar head of the college, sports and extracurricular activities are as important as education. We are offering many facilities for students overall growth like sports, hostel facility, industrial visit, T.V room etc.</p>\r\n</div>\r\n</div>', NULL, '2021-12-14 03:55:17', '2021-12-14 03:55:36', 1, '0000-00-00 00:00:00', 'Sonkar College', 'Sonkar College', 'index,follow', 1, 'about'),
@@ -144,7 +147,6 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 (69, 'admission', 'Admission', NULL, '', NULL, '2021-12-15 12:24:16', '2021-12-15 12:24:16', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, ''),
 (70, 'meritlist', 'Merit List', NULL, '', NULL, '2021-12-16 01:54:50', '2021-12-16 01:54:50', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, ''),
 (71, 'college-ssr', 'College SSR', NULL, '', NULL, '2021-12-16 02:21:05', '2021-12-16 02:21:05', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, ''),
-(72, 'admission-lists', 'Admission Lists', NULL, '', NULL, '2021-12-16 02:44:11', '2024-01-11 09:17:24', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, ''),
 (73, 'download', 'Downloads', NULL, '', NULL, '2021-12-16 03:12:53', '2024-01-11 09:17:35', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, ''),
 (74, 'news', 'News', NULL, '', NULL, '2021-12-16 03:17:21', '2021-12-16 03:17:21', 1, NULL, 'Sonkar College', 'Sonkar College', 'index,follow', 1, ''),
 (75, 'rti', 'RTI', NULL, '<div class=\"row\">\r\n<div class=\"col-md-12 col-sm-12\">\r\n<h5 class=\"card-title\">Introduction :</h5>\r\n\r\n<p class=\"card-text\">The Right to Information Act, 2005 has been enacted by the Parliament and has come into force from 15 June, 2005. It extends to the whole of India except the State of Jammu and Kashmir. An Act to provide for setting out the practical regime of right to information for citizens to secure access to information under the control of public authorities, in order to promote transparency and accountability in the working of every public authority. All Universities and Colleges established by law made by Parliament or by State Legislature or by notification by the appropriate Government or owned, controlled or substantially financed directly or indirectly by funds provided by the Government shall come within the meaning of a Public Authority under this Act. As per Government of Chhattisgarh and UGC guidelines Sonkar College implements the Right to Information Act, 2005.</p>\r\n \r\n\r\n<h5 class=\"card-title\">Application Procedure:</h5>\r\n\r\n<ol class=\"mb-5\">\r\n <li>The application may be typed or neatly hand-written, wherein mention atop “application under RTI act 2005″.</li>\r\n <li>The application may preferably be in writing though an e-mail is accepted as a mode as per law.</li>\r\n <li>There is no such prescribed proforma for application.</li>\r\n <li>Applications will not be discarded on the ground that they were not in the prescribed proforma.</li>\r\n <li>The application should be in Hindi or English.</li>\r\n <li>Application is simply address to the “Public Information Officer“ (Don’t mention the name).</li>\r\n <li>Application should be in a simple and easy language.</li>\r\n <li>Mention your question point wise, avoid asking vague questions, ask direct questions.</li>\r\n <li>Avoid using too technical terms or legal terminology.</li>\r\n <li>Attach Government RTI Fee in the form of IPO/DD/MO etc., as applicable with the RTI Application.</li>\r\n <li>Undersign the application and do not forget to take a photocopy for your future references.</li>\r\n <li>At the end of the application make a declaration that you are an Indian citizen.</li>\r\n</ol>\r\n</div>\r\n</div>', NULL, '2021-12-16 07:49:16', '2021-12-16 07:51:15', 1, '0000-00-00 00:00:00', 'Sonkar College', 'Sonkar College', 'index,follow', 1, ''),
@@ -160,14 +162,13 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 (85, 'quality-policy', 'Quality-Policy', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Quality Policy</h5>\r\n</div>\r\n\r\n<div class=\"about-cont\">\r\n<p class=\"mb-3\">Sanskar The Gurukul international school especially takes care of the quality policy in education, health, accommodation, fooding and sports etc.Teachers have been employed from across the India like Assam, west Bengal,odisha. Special hostel facilities for boys and girls are available with special provision in providing free of cost tuttion,counseling,medical service etc. Special care is given to maintain hygienic in school and hostel, indoor and outdoor along with students involved activities are conducted to build the potential of students to promote their skills and ability for their betterment. Qualified students in Olympiad sports are promoted to participate in national sports competition.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:24:04', '2022-06-02 12:24:04', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'home'),
 (86, 'school-management', 'School-Management', NULL, 'Coming Soon', NULL, '2022-06-02 12:25:09', '2022-06-02 12:25:09', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'home'),
 (87, 'mandatory-public', 'Mandatory-Public-Info', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Mandatory Public</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<h6 class=\"mt-3\">Coming Soon</h6>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:26:28', '2022-06-02 12:26:28', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'home'),
-(88, 'discloser', 'Discloser', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Discloser</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<h6 class=\"mt-3\">Coming Soon</h6>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:27:24', '2022-06-02 12:27:24', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'home');
-INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`, `short_content`, `created_date`, `edited_date`, `created_by`, `edited_by`, `meta_keywords`, `meta_description`, `meta_robots`, `sequence_no`, `menu`) VALUES
+(88, 'discloser', 'Discloser', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Discloser</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<h6 class=\"mt-3\">Coming Soon</h6>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:27:24', '2022-06-02 12:27:24', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'home'),
 (89, 'chairman-message', 'Chairman`s Message', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Chairman Message</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<p>Sanskar the Gurukul uniquely aims at providing its students top quality educational standard and impeccable guidance throughout their academic life and beyond .the institute envision to gift its students a goal oriented and transparent system to learn and grow .the inculcation of ancient Indian culture into our ecosystem, which is then clubbed with modern technology is what gives our institute the balance.</p>\r\n\r\n<p>Our belief lies in seva,sadhana,and satang.Here learning is an individual process for each students along with enhancing values such as love ,compassion, friendship, sharing and caring. Regular curriculums presented to the students in a stress free and joyful manner ,making learning a fun process.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:29:05', '2022-06-02 12:29:05', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'message'),
 (90, 'vice-chairman', 'Vice Chairman`s Message', NULL, '<div class=\"col-lg-12\">\r\n                <div class=\"section-title\">\r\n                    <h5>Vice Chairman</h5>\r\n                </div> \r\n                <div class=\"about-cont vision-mission\">\r\n                    <h6 class=\"mt-3\">Coming Soon</h6>\r\n                </div>\r\n            </div>', NULL, '2022-06-02 12:36:00', '2022-06-02 12:36:00', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'message'),
-(91, 'managing-director', 'Managing-Director', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Message from the director desk</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<p>Our mission of sanskar group is to provide holistic education based on the three pillar of SEVA,SADHANA,SATSANG.our school are on epitome of knowledge centers, where each child is nurtured towards academic excellence and developing moral values in their everyday life. It is through the teachings of my gurus and forefathers that I learnt that the five core aspects of education emergences out of the five elements of nature. Our teaching system is accordance with this principal. The concept we follow is as robuts as mother Earth .we strive to maintain an attitude which mirror of the flow of water. Our readiness to accept information like an air around us .what drive us forward is the fire within us to learn more.the freedom we inculcate in the mind of our students is like the space that is pervading. Through instilling ancient Indian spirit values.our students learn to become socially responsible and global citizen.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:38:47', '2022-06-02 12:38:47', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'message'),
 (92, 'principal-message', 'Principal\'s-Message', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Principal Message</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<h6 class=\"mt-3\">Coming Soon</h6>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:43:40', '2022-06-02 12:43:40', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'message'),
 (93, 'teachers', 'Teachers', NULL, '', NULL, '2022-06-02 12:46:11', '2022-06-02 12:46:11', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'messa'),
-(94, 'procedure', 'Procedure', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Procedure</h5>\r\n</div>\r\n\r\n<div class=\"about-cont\">\r\n<p class=\"mb-3\">Interested students can go the internet to our website and apply for the admission online or visit to school for admission offline or reserve their admission seats through mail or phone call to the principal or to our ofiice.STGIS also provide the scholarship provision to the students qualified in scholarship would take an admission with 100% discounts. Admission is open for all and will be based on entrance exam test and interview. The age of admission into nursery is 3years,children above 3 to 4 year are admitted to L.K.G usually students will not admitted in std.X and XII.those who are desire to enroll for the first time in nursery or K.G classes are requested to produced valid documents to verify the correct date of birth. Students seeking admission from class 1 onwards are required to produce T.C and progress card from the school he/she admitted last year. Fresh students should submit Xerox copy of birth certificate. Parents also will be interviewed for their understanding of the type of education offered in thr school and to see their ability to co-operate in it. Every child for admission must be introduced in person to the principal by the parents or guardians.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:57:11', '2022-06-02 12:57:11', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'admission'),
+(94, 'procedure', 'Procedure', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Procedure</h5>\r\n</div>\r\n\r\n<div class=\"about-cont\">\r\n<p class=\"mb-3\">Interested students can go the internet to our website and apply for the admission online or visit to school for admission offline or reserve their admission seats through mail or phone call to the principal or to our ofiice.STGIS also provide the scholarship provision to the students qualified in scholarship would take an admission with 100% discounts. Admission is open for all and will be based on entrance exam test and interview. The age of admission into nursery is 3years,children above 3 to 4 year are admitted to L.K.G usually students will not admitted in std.X and XII.those who are desire to enroll for the first time in nursery or K.G classes are requested to produced valid documents to verify the correct date of birth. Students seeking admission from class 1 onwards are required to produce T.C and progress card from the school he/she admitted last year. Fresh students should submit Xerox copy of birth certificate. Parents also will be interviewed for their understanding of the type of education offered in thr school and to see their ability to co-operate in it. Every child for admission must be introduced in person to the principal by the parents or guardians.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 12:57:11', '2022-06-02 12:57:11', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'admission');
+INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`, `short_content`, `created_date`, `edited_date`, `created_by`, `edited_by`, `meta_keywords`, `meta_description`, `meta_robots`, `sequence_no`, `menu`) VALUES
 (95, 'interview', 'Interview/Test', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Interview/Test</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<h6 class=\"mt-3\">Coming Soon</h6>\r\n</div>\r\n</div>', NULL, '2022-06-02 14:35:24', '2022-06-02 14:35:24', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'admission'),
 (96, 'exam-promotion', 'Examination Promotion', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Examination Promotion</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<ul class=\"ml-3 mt-3\">\r\n <li class=\"mb-2\">Any malpractice in answering the examination paper, even if discovered later, is punishable with the cancellation for the whole examination and may even mean expulsion from the school.</li>\r\n <li class=\"mb-2\">Students absents during the examination for any reason will not be reexamined or they should produce valid reason for their absence.</li>\r\n <li class=\"mb-2\">A minmum 85% attendance is required for promotion</li>\r\n <li class=\"mb-2\">In the regard of promotion or examination the decision of the principal is final</li>\r\n</ul>\r\n\r\n<p>Well performed students in annual exams shall be promoted to higher class with high appreciation.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 14:36:56', '2022-06-02 14:36:56', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'admission'),
 (97, 'policy', 'Policy', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Policy</h5>\r\n</div>\r\n\r\n<div class=\"about-cont\">\r\n<p class=\"mb-3\">STIGS has its discipline over the admission fee structure it keeps and furnishes all the details of the fee to the students and parents for the clear maintenance of students’ academicals fee records. Students qualified in scholarship test will be received free admission provision along with 20% discount in tuition fee.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 14:38:00', '2022-06-02 14:38:00', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'admission'),
@@ -198,12 +199,7 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 (122, 'competition', 'Competition', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Competition</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<p>every year annual competition is taken plea in school to promote the ability and skills of the students .music ,dance ,arts ,literature ,science exhibition all type of competition is conducted to uplift the students in overall perspective.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 16:05:57', '2022-06-02 16:05:57', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'activity'),
 (123, 'gym', 'Gym', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>Gym</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<p>School provides GYM facilities to hostel students for their good flexibly health management. students desire to do GYM are able utilize the opportunities facilities in free of cost.</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 16:07:43', '2022-06-04 13:52:27', 1, '0000-00-00 00:00:00', 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'activity'),
 (124, 'house-functioning', 'House function', NULL, '<div class=\"col-lg-12\">\r\n<div class=\"section-title\">\r\n<h5>House function</h5>\r\n</div>\r\n\r\n<div class=\"about-cont vision-mission\">\r\n<p>Helpers of the hostels are provided house requirement on time .cleaning ,washing, and all requirement related to house is provide by the hostel helpers and wardens .</p>\r\n</div>\r\n</div>', NULL, '2022-06-02 16:09:34', '2022-06-02 16:09:34', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'activity'),
-(125, 'kids-gallery', 'Kids Gallery', NULL, '', NULL, '2022-06-02 18:28:00', '2022-06-02 18:28:00', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'update'),
-(126, 'event-gallery', 'Event Gallery', NULL, '', NULL, '2022-06-03 13:12:17', '2022-06-03 13:12:17', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'update'),
-(127, 'video-gallery', 'Video Gallery', NULL, '', NULL, '2022-06-03 15:29:11', '2022-06-03 15:29:11', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'update'),
-(128, 'tc', 'Transfer-Certificate', NULL, '', NULL, '2022-06-03 16:33:27', '2022-06-03 16:33:27', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'update'),
-(129, 'oppening', 'Career Openings', NULL, '', NULL, '2022-06-04 12:26:58', '2022-06-04 14:10:16', 1, '0000-00-00 00:00:00', 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, 'update'),
-(131, 'chairman', 'Chairman', '', 'iiii', '<div class=\"team-icons\">\r\n<p class=\"team-title text-danger\">hii</p>\r\n</div>', '2023-07-31 11:09:47', '2024-01-27 10:06:37', 1, '0000-00-00 00:00:00', 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(131, 'chairman', 'Chairman', '', 'iiii', '<div class=\"team-icons\">\r\n<p class=\"team-title text-danger\">hii</p>\r\n</div>', '2023-07-31 11:09:47', '2024-01-27 10:06:37', 1, '0000-00-00 00:00:00', 'dlscollege', 'dlscollege', 'index,follow', 1, ''),
 (132, 'princpal', 'Sanskar The Gurukul', NULL, '', NULL, '2023-07-31 11:11:12', '2023-07-31 11:11:12', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, ''),
 (133, 'affiliations-recognitions', 'Sanskar The Gurukul', NULL, '', NULL, '2023-07-31 11:11:26', '2023-07-31 11:11:26', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, ''),
 (134, 'student-achievement', 'Sanskar The Gurukul', NULL, '', NULL, '2023-07-31 11:12:07', '2023-07-31 11:12:07', 1, NULL, 'Sanskar The Gurukul', 'Sanskar The Gurukul', 'index,follow', 1, ''),
@@ -242,15 +238,24 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 (167, 'admission-form', 'admission-form', NULL, '', NULL, '2024-01-11 08:28:33', '2024-01-11 09:16:09', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, ''),
 (168, 'fee-structure', 'fee-structure', NULL, '', NULL, '2024-01-11 08:31:06', '2024-01-11 09:15:55', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, ''),
 (169, 'merit', 'Merit List', NULL, '<ul>\r\n <li> </li>\r\n</ul>', NULL, '2024-01-11 08:38:22', '2024-01-11 09:15:47', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, ''),
-(170, 'fees-payment', 'fees-payment', NULL, '', NULL, '2024-01-11 08:40:54', '2024-01-11 09:15:36', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, ''),
 (171, 'naac', 'naac', NULL, '', NULL, '2024-01-11 08:43:38', '2024-01-11 09:15:28', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, ''),
-(172, 'dls-pg-college', 'DLS PG College', 'Graphinet1.png', '', NULL, '2024-01-13 11:32:17', '2024-01-19 02:51:19', 1, '0000-00-00 00:00:00', 'DLS PG College', 'DLS PG College', 'index,follow', 1, 'department'),
 (173, 'about-college', 'About College', 'dls-logo.png', 'Lorem Ipsum', NULL, '2024-01-19 03:01:59', '2024-01-19 03:02:51', 1, '0000-00-00 00:00:00', 'lorem ipsum', 'lorem ipsum', 'index,follow', 1, ''),
-(174, 'college-activity', 'College Activity', '', '', '', '2024-01-23 09:45:46', '2024-01-23 09:45:46', 1, NULL, 'College Activity', 'College Activity', 'index,follow', 1, ''),
-(175, 'department-activity', 'Department Activity', '', '', '', '2024-01-23 19:22:09', '2024-01-23 19:22:09', 1, NULL, 'sasasa', 'sasasa', 'index,follow', 1, ''),
-(176, 'programme-and-courses', 'Programme And Courses', '', '<h2><img alt=\"\" height=\"1547\" src=\"http://localhost/spitech/daynamic/marsgurukul.in/ckeditor/data/streem-2048x1547.jpg\" width=\"2048\">PROGRAMS</h2>\r\n\r\n<p><strong>Undergraduate (U.G.) Degree</strong></p>\r\n\r\n<ul>\r\n <li>B.A.</li>\r\n <li>B.Sc. (Bio, Maths, Mirco, Biotech, Com. Sci.)</li>\r\n <li> B.Com. (Plain )</li>\r\n <li>B.C.A.</li>\r\n</ul>\r\n\r\n<p><strong>Postgraduate (P.G.) Degree</strong></p>\r\n\r\n<ul>\r\n <li>M.A.</li>\r\n <li>M.Sc.</li>\r\n <li>M.Com.</li>\r\n <li>M.S.W.</li>\r\n</ul>\r\n\r\n<p><strong>Undergraduate (U.G.) Diploma</strong></p>\r\n\r\n<ul>\r\n <li>D.C.A.</li>\r\n</ul>\r\n\r\n<p><strong>Education</strong></p>\r\n\r\n<ul>\r\n <li>B.Ed.</li>\r\n</ul>\r\n\r\n<p><strong>Postgraduate (P.G.) Diploma</strong></p>\r\n\r\n<ul>\r\n <li>P.G.D.C.A.</li>\r\n <li>P.G.D.Y.S. (Yoga Science)</li>\r\n <li>P.G.D.B.M. (Business Management)</li>\r\n</ul>\r\n\r\n<h2>STREAMS</h2>\r\n\r\n<p><strong>ARTS</strong></p>\r\n\r\n<ul>\r\n <li>UG – B.A.</li>\r\n <li>PG – M.A.</li>\r\n</ul>\r\n\r\n<p><strong>SCIENCE</strong></p>\r\n\r\n<ul>\r\n <li>UG – B.Sc.</li>\r\n <li>PG – M.Sc.</li>\r\n</ul>\r\n\r\n<p><strong>COMMERCE</strong></p>\r\n\r\n<ul>\r\n <li>UG-B.Com.</li>\r\n <li>PG-M.Com.</li>\r\n</ul>\r\n\r\n<p><strong>COMPUTER</strong></p>\r\n\r\n<ul>\r\n <li>UG – B.Sc., B.C.A.</li>\r\n <li>PG – M.Sc.</li>\r\n</ul>\r\n\r\n<p><strong>Diploma:</strong></p>\r\n\r\n<ul>\r\n <li>D.C.A.</li>\r\n <li>P.G.D.C.A.</li>\r\n</ul>\r\n\r\n<p><strong>SOCIAL WORK</strong></p>\r\n\r\n<ul>\r\n <li>PG – M.S.W.</li>\r\n</ul>\r\n\r\n<p><strong>EDUCATION</strong></p>\r\n\r\n<ul>\r\n <li>UG-B.Ed.</li>\r\n</ul>\r\n\r\n<p><strong>YOGA SCIENCE</strong></p>\r\n\r\n<ul>\r\n <li><strong>Diploma:</strong> P.G.D.Y.S.</li>\r\n</ul>\r\n\r\n<p><strong>Management:</strong></p>\r\n\r\n<ul>\r\n <li>P.G.D.B.M.</li>\r\n</ul>\r\n\r\n<h2>OUR DEPARTMENTS</h2>\r\n\r\n<table border=\"2\">\r\n <tbody>\r\n  <tr>\r\n   <td>Department of Biotechnology</td>\r\n   <td>Department of Botany</td>\r\n   <td>Department of Chemistry</td>\r\n   <td>Department of Computer Science</td>\r\n  </tr>\r\n  <tr>\r\n   <td>Department of Commerce</td>\r\n   <td>Department of Economics</td>\r\n   <td>Department of Education</td>\r\n   <td>Department of English</td>\r\n  </tr>\r\n  <tr>\r\n   <td>Department of Geography</td>\r\n   <td>Department of Hindi</td>\r\n   <td>Department of History</td>\r\n   <td>Department of Mathematics</td>\r\n  </tr>\r\n  <tr>\r\n   <td>Department of Microbiology</td>\r\n   <td>Department of Physics</td>\r\n   <td>Department of Political Science</td>\r\n   <td>Department of Social Work</td>\r\n  </tr>\r\n  <tr>\r\n   <td>Department of Sociology</td>\r\n   <td>Department of Zoology</td>\r\n   <td>Department of Yoga Science</td>\r\n   <td>Department of Bus. Management</td>\r\n  </tr>\r\n  <tr>\r\n   <td>Library</td>\r\n   <td>Research & Development Cell</td>\r\n   <td>Sports and Physical Education</td>\r\n   <td>N.S.S.</td>\r\n  </tr>\r\n </tbody>\r\n</table>', 'hiii', '2024-01-27 09:30:25', '2024-01-27 10:04:58', 1, '0000-00-00 00:00:00', 'sasasa', 'sasasa', 'index,follow', 1, ''),
-(177, 'post', 'Post', '', '', '', '2024-02-08 04:39:14', '2024-02-08 04:39:14', 1, NULL, 'sasasa', 'sasasa', 'index,follow', 1, ''),
-(178, 'department', 'Department', '', '', '', '2024-02-08 14:50:08', '2024-02-08 14:50:08', 1, NULL, 'sasasa', 'sasasa', 'index,follow', 1, '');
+(178, 'department', 'Department', '', '', '', '2024-02-08 14:50:08', '2024-02-08 14:50:08', 1, NULL, 'sasasa', 'sasasa', 'index,follow', 1, ''),
+(179, 'tc', 'TC', '', '', '', '2024-04-25 08:32:36', '2024-04-25 08:32:36', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(180, 'online-admission', 'Online-Admission', '', '', '', '2024-04-25 09:28:13', '2024-04-25 09:28:13', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(182, 'director', 'Director', '', '', '', '2024-04-25 09:59:44', '2024-04-25 09:59:44', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(183, 'achievements', 'Achievements', '', '', '', '2024-04-25 10:00:34', '2024-04-25 10:00:34', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(184, 'academic-staff', 'Academic-staff', '', '', '', '2024-04-25 10:01:45', '2024-04-25 12:56:23', 7, '0000-00-00 00:00:00', 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(185, 'campus', 'Campus', '', '', '', '2024-04-25 10:02:18', '2024-04-25 10:02:18', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(186, 'smart-class', 'Smart-Class', '', '', '', '2024-04-25 10:02:54', '2024-04-25 10:02:54', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(187, 'admission-policy', 'Admission-Policy', '', '', '', '2024-04-25 10:03:26', '2024-04-25 10:03:26', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(188, 'fees', 'Fees', '', '', '', '2024-04-25 10:03:57', '2024-04-25 10:03:57', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(189, 'mess-fees', 'Mess-Fees', '', '', '', '2024-04-25 10:04:29', '2024-04-25 10:04:29', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(190, 'gallery', 'Gallery', '', '', '', '2024-04-25 10:07:51', '2024-04-25 10:07:51', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(191, 'location', 'Location', '', '', '', '2024-04-25 10:09:48', '2024-04-25 10:09:48', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(192, 'smart-classroom', 'Smart-Classroom', '', '', '', '2024-04-25 12:51:15', '2024-04-25 12:51:15', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(193, 'labs', 'Labs', '', '', '', '2024-04-25 12:51:37', '2024-04-25 12:51:37', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, ''),
+(194, 'transport', 'Transport', '', '', '', '2024-04-25 12:52:40', '2024-04-25 12:52:40', 7, NULL, 'marsgurukul', 'marsgurukul', 'index,follow', 1, '');
 
 -- --------------------------------------------------------
 
@@ -258,16 +263,18 @@ INSERT INTO `cms` (`cms_id`, `page_name`, `page_title`, `image`, `page_content`,
 -- Table structure for table `comments`
 --
 
-CREATE TABLE `comments` (
-  `comment_id` int(11) NOT NULL,
-  `title` text NOT NULL,
-  `post_id` int(11) NOT NULL,
-  `content` text NOT NULL,
-  `web_user_id` int(11) NOT NULL COMMENT 'pk of web user table',
+DROP TABLE IF EXISTS `comments`;
+CREATE TABLE IF NOT EXISTS `comments` (
+  `comment_id` int NOT NULL AUTO_INCREMENT,
+  `title` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `post_id` int NOT NULL,
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `web_user_id` int NOT NULL COMMENT 'pk of web user table',
   `created_date` datetime NOT NULL,
   `edited_date` datetime NOT NULL,
-  `created_by` int(11) NOT NULL,
-  `edited_by` int(11) DEFAULT NULL
+  `created_by` int NOT NULL,
+  `edited_by` int DEFAULT NULL,
+  PRIMARY KEY (`comment_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -276,68 +283,47 @@ CREATE TABLE `comments` (
 -- Table structure for table `config`
 --
 
-CREATE TABLE `config` (
-  `id` int(11) NOT NULL,
-  `name` varchar(300) NOT NULL,
-  `value` mediumtext DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+DROP TABLE IF EXISTS `config`;
+CREATE TABLE IF NOT EXISTS `config` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `value` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=69 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `config`
 --
 
 INSERT INTO `config` (`id`, `name`, `value`) VALUES
-(1, 'site_name', 'marsgurukul'),
+(1, 'site_name', 'Site Name'),
 (2, 'site_url', 'https://marsgurukul.com/'),
-(3, 'site_email', 'info@marsgurukul.com'),
+(3, 'site_email', 'Email Id'),
 (7, 'date_format', NULL),
 (8, 'site_logo', 'dls-logo.png'),
 (9, 'site_favicon', 'sonkar_college1.png'),
 (10, 'google_analytics_code', ''),
 (11, 'prospectus', 'CifUnsigned_24_01_12_(1)1.pdf'),
-(12, 'fees_structure', 'CifUnsigned_24_01_12_(1).pdf'),
-(13, 'syllabus_link', ''),
-(14, 'results_link', ''),
-(15, 'student_registration_link', ''),
-(16, 'bulk_sms_param2', ''),
-(17, 'bulk_sms_param3', ''),
-(18, 'bulk_sms_param4', ''),
-(19, 'bulk_sms_param5', 'fdsfds'),
-(20, 'bulk_sms_param6', 'fdsfds'),
 (21, 'siteAsset', 'assets-site'),
-(27, 'version', '1.0.1'),
-(28, 'language', 'english'),
-(29, 'facebook', 'https://www.facebook.com/'),
-(30, 'twitter', 'http://twiiter.com'),
-(31, 'instagram', 'http://instagram.com'),
-(32, 'linkedin', 'http://linkedin.com'),
-(33, 'youtube', 'http://youtube.com'),
+(29, 'facebook', 'Facebook'),
+(30, 'twitter', NULL),
+(31, 'instagram', NULL),
+(32, 'linkedin', NULL),
+(33, 'youtube', 'Youtube'),
 (38, 'record_limit', NULL),
-(39, 'bulk_sms_param_value1', ''),
-(40, 'bulk_sms_param_value2', ''),
-(41, 'bulk_sms_param_value3', ''),
-(42, 'bulk_sms_param_value4', ''),
-(43, 'bulk_sms_param_value5', 'dsfds'),
-(44, 'bulk_sms_param_value6', 'dsfdsfds'),
-(45, 'site_contact', '7828796979'),
-(46, 'site_address', 'Bilaspur'),
-(47, 'is_multilingual', '0'),
-(48, 'is_suspended', '0'),
-(49, 'is_underconstruction', '0'),
+(45, 'site_contact', 'Contact Number'),
+(46, 'site_address', 'Address'),
 (50, 'site_theme', 'theme1'),
 (51, 'datetime_format', NULL),
 (52, 'logo_height', '80'),
 (53, 'logo_width', '150'),
 (54, 'copyright_text', '@copyright'),
-(55, 'developed_by_url', 'http://spitech.in'),
-(56, 'developed_by', 'SpiTech Web Services Pvt. Ltd.'),
 (57, 'google_map', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3701.9613965130698!2d81.96507711403304!3d21.897562262928624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a286ee195555555%3A0x257d458504bc612a!2sTrimurty%20Public%20School!5e0!3m2!1sen!2sin!4v1628143646091!5m2!1sen!2sin'),
-(58, 'affilation_no', 'C.B.S.E. Affiliation No. : 3330188'),
-(59, 'school_code', 'School Code : 15262'),
-(61, 'cbsc_mandate', 'sonkar_college1.png'),
-(63, 'committee', 'blank_(8).pdf'),
-(64, 'ssr', 'CifUnsigned_24_01_12_(1)_(2).pdf'),
-(65, 'facebook_posts_iframe', 'https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100064155396732%26ref%3Dembed_page&tabs=timeline&width=340&height=400px&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true&appId');
+(65, 'facebook_posts_iframe', 'Facebook Posts iframe'),
+(66, 'certified_teachers', '77'),
+(67, 'acres_campus', '123'),
+(68, 'satisfied_parents', '10');
 
 -- --------------------------------------------------------
 
@@ -345,29 +331,31 @@ INSERT INTO `config` (`id`, `name`, `value`) VALUES
 -- Table structure for table `contact`
 --
 
-CREATE TABLE `contact` (
-  `id` int(11) NOT NULL,
-  `department` varchar(50) DEFAULT NULL,
-  `designation` varchar(50) DEFAULT NULL,
-  `qualification` varchar(50) DEFAULT NULL,
-  `name` varchar(50) DEFAULT NULL,
-  `photo` text DEFAULT NULL,
-  `category` varchar(300) DEFAULT NULL,
-  `mobile` varchar(20) DEFAULT NULL,
+DROP TABLE IF EXISTS `contact`;
+CREATE TABLE IF NOT EXISTS `contact` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `department` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `designation` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `qualification` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `photo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `title` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `mobile` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int(11) DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `created_by` int DEFAULT NULL,
+  `edited_by` int DEFAULT NULL,
+  `message` text COLLATE utf8mb4_general_ci,
+  `subject` varchar(100) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `contact`
 --
 
-INSERT INTO `contact` (`id`, `department`, `designation`, `qualification`, `name`, `photo`, `category`, `mobile`, `edited_date`, `created_date`, `created_by`, `edited_by`) VALUES
-(2, '21212', NULL, NULL, 'dasasa', NULL, 'admission_in_charge', '11212121', '2024-01-13 09:24:28', '2024-01-13 09:24:28', 1, NULL),
-(3, 'sdsds', 'dasasasas', 'asasasas', 'tesdsds', 'download.jpg', 'teaching_staff', '12121', '2024-01-13 10:09:31', '2024-01-13 09:40:53', 1, 1),
-(4, 'english', 'asdasdasd', 'asdas', 'sdas', 'Graphinet.png', 'non_teaching_staff', 'dasdasd', '2024-01-19 02:39:33', '2024-01-13 10:15:40', 1, 1);
+INSERT INTO `contact` (`id`, `department`, `designation`, `qualification`, `name`, `photo`, `title`, `mobile`, `edited_date`, `created_date`, `created_by`, `edited_by`, `message`, `subject`) VALUES
+(4, '0', 'president', '', 'Rajesh Agrawal', 'rajesh.jpg', 'Mr', '', '2024-04-25 21:51:22', '2024-01-13 10:15:40', 1, 7, 'Dear Students, Parents, and Guardians, Welcome to Gurukul International School, where we are dedicated to nurturing young minds and fostering a passion for lifelong learning. At Gurukul, we believe that education goes beyond textbooks and examinations. It is about instilling values, fostering creativity, and empowering students to become compassionate global citizens. Our holistic approach to education emphasizes not only academic excellence but also the development of character, leadership skills, and a sense of responsibility towards society. As the Director of Gurukul International School, it is my privilege to witness the growth and achievements of our students. I am proud of the vibrant learning environment we have created, where each student is en couraged to explore their interests, express their ideas, and pursue their dreams.', NULL);
 
 -- --------------------------------------------------------
 
@@ -375,22 +363,24 @@ INSERT INTO `contact` (`id`, `department`, `designation`, `qualification`, `name
 -- Table structure for table `content`
 --
 
-CREATE TABLE `content` (
-  `id` int(11) NOT NULL,
-  `parent_id` int(11) NOT NULL DEFAULT 0,
-  `module_id` int(11) DEFAULT NULL,
-  `category_id` int(11) NOT NULL DEFAULT 0,
-  `title` varchar(150) DEFAULT NULL,
-  `image` text DEFAULT NULL,
-  `slug` varchar(150) DEFAULT NULL,
-  `short_content` mediumtext DEFAULT NULL,
-  `long_content` text DEFAULT NULL,
+DROP TABLE IF EXISTS `content`;
+CREATE TABLE IF NOT EXISTS `content` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `parent_id` int NOT NULL DEFAULT '0',
+  `module_id` int DEFAULT NULL,
+  `category_id` int NOT NULL DEFAULT '0',
+  `title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `image` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `slug` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `short_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `long_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
   `date` date DEFAULT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int(11) NOT NULL,
+  `created_by` int NOT NULL,
   `edited_date` datetime NOT NULL,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=47 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `content`
@@ -403,11 +393,10 @@ INSERT INTO `content` (`id`, `parent_id`, `module_id`, `category_id`, `title`, `
 (6, 0, 20, 0, 'sdsfdsfds', 'college2.png', NULL, NULL, NULL, NULL, '2024-01-14 12:18:35', 1, '2024-01-27 08:51:53', '0000-00-00 00:00:00'),
 (7, 0, 25, 1, 'Ramesh', 'college4.png', NULL, 'Lorem ipsum dolor sit amet consectetur adipiscing elit fusce', 'Lorem ipsum dolor sit amet consectetur adipiscing elit fusce', '2024-02-03', '2024-01-14 14:56:58', 1, '2024-02-08 14:58:29', '0000-00-00 00:00:00'),
 (8, 0, 7, 0, 'sdasdas', 'dls-logo.png', NULL, 'dasdasdas', NULL, NULL, '2024-01-19 00:31:41', 1, '2024-01-19 00:31:41', NULL),
-(9, 0, 36, 0, 'test', NULL, NULL, 'http://localhost:8001/marsgurukul.in/', NULL, NULL, '2024-01-21 07:50:19', 1, '2024-01-21 07:50:19', NULL),
+(9, 0, 36, 0, 'test', NULL, NULL, 'http://localhost:8001/dlscollege.in/', NULL, NULL, '2024-01-21 07:50:19', 1, '2024-01-21 07:50:19', NULL),
 (10, 0, 36, 0, 'dsadasdasda', NULL, NULL, 'https://www.google.com/', NULL, NULL, '2024-01-21 07:50:37', 1, '2024-01-21 07:53:58', '0000-00-00 00:00:00'),
 (11, 0, 37, 0, '2024-01-22', NULL, NULL, 'dfsdfsfsdfsd', NULL, NULL, '2024-01-21 09:44:34', 1, '2024-01-21 09:52:27', '0000-00-00 00:00:00'),
-(17, 0, 31, 0, 'test', NULL, NULL, 'department_activity', NULL, NULL, '2024-01-23 19:21:27', 1, '2024-01-23 19:21:27', NULL),
-(18, 17, 31, 0, 'sdfdfsdfsd', 'UPPSC.png', NULL, NULL, NULL, NULL, '2024-01-23 19:21:40', 1, '2024-01-23 19:21:40', NULL),
+(17, 0, 31, 0, 'Scool Fest', NULL, 'scool-fest', 'gallary', 'Scool Fest', NULL, '2024-01-23 19:21:27', 1, '2024-04-25 18:22:55', '0000-00-00 00:00:00'),
 (19, 0, 42, 0, 'New', 'college.png', NULL, NULL, NULL, NULL, '2024-01-24 04:50:34', 1, '2024-01-27 07:52:14', '0000-00-00 00:00:00'),
 (20, 0, 42, 0, '2', 'Copy_of_Green_and_White_Photographic_Blogger_Bio-Link_Website_(3).png', NULL, NULL, NULL, NULL, '2024-01-27 07:52:35', 1, '2024-01-27 07:52:35', NULL),
 (21, 0, 42, 0, '3', 'Untitled_design_(24).jpg', NULL, NULL, NULL, NULL, '2024-01-27 08:02:39', 1, '2024-01-27 08:02:39', NULL),
@@ -415,56 +404,22 @@ INSERT INTO `content` (`id`, `parent_id`, `module_id`, `category_id`, `title`, `
 (23, 0, 33, 0, 'new', 'college1.png', NULL, NULL, NULL, NULL, '2024-01-27 08:03:58', 1, '2024-01-27 08:03:58', NULL),
 (24, 0, 33, 0, '2', 'Copy_of_Green_and_White_Photographic_Blogger_Bio-Link_Website_(3)1.png', NULL, NULL, NULL, NULL, '2024-01-27 08:04:14', 1, '2024-01-27 08:04:14', NULL),
 (25, 0, 25, 0, 'Demo news', 'Untitled_design_(7)1.png', NULL, 'dddddddddddddddddddddddddddd', 'dddddddddddddddddddddddd', '2024-02-08', '2024-01-27 08:59:57', 1, '2024-02-08 04:24:40', '0000-00-00 00:00:00'),
-(26, 0, 2, 0, 'footer', NULL, NULL, 'about', 'test', NULL, '2024-02-08 06:24:17', 1, '2024-02-08 06:24:17', NULL);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `department`
---
-
-CREATE TABLE `department` (
-  `id` int(11) NOT NULL,
-  `name` varchar(100) DEFAULT NULL,
-  `vision` text DEFAULT NULL,
-  `facilities` text DEFAULT NULL,
-  `courses` text DEFAULT NULL,
-  `created_date` datetime NOT NULL,
-  `edited_date` datetime NOT NULL,
-  `created_by` int(11) NOT NULL,
-  `edited_by` datetime DEFAULT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
-
---
--- Dumping data for table `department`
---
-
-INSERT INTO `department` (`id`, `name`, `vision`, `facilities`, `courses`, `created_date`, `edited_date`, `created_by`, `edited_by`, `sequence_no`) VALUES
-(1, 'english', 'Lorem ipsum dolor sit amet consectetur adipiscing elit orci dapibus, laoreet neque placerat convallis euismod venenatis curabitur senectus, dui taciti eleifend arcu sociosqu semper praesent quam. Fermentum aptent sociosqu molestie habitasse himenaeos nunc neque pharetra consequat, platea non mus vitae malesuada ornare tristique arcu hac, mauris ac integer per nulla rhoncus velit metus. Malesuada varius habitant venenatis curabitur condimentum ullamcorper in nibh, sapien mi blandit proin lectus morbi quam nec et, faucibus dignissim primis accumsan eleifend metus fringilla.', 'Lorem ipsum dolor sit amet consectetur adipiscing elit orci dapibus, laoreet neque placerat convallis euismod venenatis curabitur senectus, dui taciti eleifend arcu sociosqu semper praesent quam. Fermentum aptent sociosqu molestie habitasse himenaeos nunc neque pharetra consequat, platea non mus vitae malesuada ornare tristique arcu hac, mauris ac integer per nulla rhoncus velit metus. Malesuada varius habitant venenatis curabitur condimentum ullamcorper in nibh, sapien mi blandit proin lectus morbi quam nec et, faucibus dignissim primis accumsan eleifend metus fringilla.', 'Lorem ipsum dolor sit amet consectetur adipiscing elit orci dapibus, laoreet neque placerat convallis euismod venenatis curabitur senectus, dui taciti eleifend arcu sociosqu semper praesent quam. Fermentum aptent sociosqu molestie habitasse himenaeos nunc neque pharetra consequat, platea non mus vitae malesuada ornare tristique arcu hac, mauris ac integer per nulla rhoncus velit metus. Malesuada varius habitant venenatis curabitur condimentum ullamcorper in nibh, sapien mi blandit proin lectus morbi quam nec et, faucibus dignissim primis accumsan eleifend metus fringilla.', '2024-01-13 11:05:58', '2024-01-13 11:37:09', 1, '0000-00-00 00:00:00', 1);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `iqac_meetings`
---
-
-CREATE TABLE `iqac_meetings` (
-  `id` int(11) NOT NULL,
-  `composition` varchar(50) DEFAULT NULL,
-  `no_of_meeting` int(11) DEFAULT NULL,
-  `edited_date` datetime NOT NULL,
-  `created_date` datetime NOT NULL,
-  `created_by` int(11) DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
-
---
--- Dumping data for table `iqac_meetings`
---
-
-INSERT INTO `iqac_meetings` (`id`, `composition`, `no_of_meeting`, `edited_date`, `created_date`, `created_by`, `edited_by`) VALUES
-(4, 'dasasas', 2121, '2024-01-13 05:12:19', '2024-01-13 05:12:19', 1, NULL);
+(26, 0, 2, 0, 'footer', NULL, NULL, 'about', 'test', NULL, '2024-02-08 06:24:17', 1, '2024-02-08 06:24:17', NULL),
+(29, 0, 44, 0, 'GIs TC', '', NULL, NULL, NULL, NULL, '2024-04-25 07:45:37', 7, '2024-04-25 07:46:05', '0000-00-00 00:00:00'),
+(32, 0, 43, 0, '1', '1.png', NULL, NULL, NULL, NULL, '2024-04-25 08:26:59', 7, '2024-04-25 08:28:19', '0000-00-00 00:00:00'),
+(33, 0, 43, 0, '2', '2.png', NULL, NULL, NULL, NULL, '2024-04-25 08:28:27', 7, '2024-04-25 08:28:27', NULL),
+(34, 0, 43, 0, 'Demo Banner', 'banner3.jpg', NULL, NULL, NULL, NULL, '2024-04-25 08:28:34', 7, '2024-04-25 19:20:04', '0000-00-00 00:00:00'),
+(35, 0, 44, 0, 'This is second pdf', 'Notice_20240420221659.pdf', NULL, NULL, NULL, NULL, '2024-04-25 09:36:42', 7, '2024-04-25 09:36:42', NULL),
+(37, 0, 45, 0, 'test', 'dummy.pdf', NULL, NULL, NULL, NULL, '2024-04-25 10:54:00', 7, '2024-04-25 10:54:00', NULL),
+(38, 0, 46, 0, 'Strength Of Gis Janjgir', 'Screenshot_2024-04-21_120458.png', NULL, NULL, 'Leadership has a well-founded understanding of the priorities for the school and have put in place clear plans to drive further improvement. Pupils feel safe, grow in confidence, and develop good learning behaviors. This is because everyone in the school nurtures and meets student&rsquo;s social and emotional needs. Equally staff and executive are aspirational for student&rsquo;s learning, setting high expectations for achievement. The early years&rsquo; provision is much improved and children&rsquo;s are provided with a wide range of opportunities to develop their reading, writing and learning skills. Their progress has accelerated over the last three years and since 201 6 the proportion of children achieving a good level of development.', NULL, '2024-04-25 13:12:41', 7, '2024-04-25 13:25:30', '0000-00-00 00:00:00'),
+(39, 0, 46, 0, 'Academic Achievement', '31.png', NULL, NULL, 'We have maintained excellent academic achievement over these past three years, achieving well above the national average in all subjects. Progress across the school for all children is good and we are also very proud of how well our GIS children progress. Our academic excellence is due to good teaching and broad and balanced curriculum. Recently and in early years students have won national and state level certificates in international Olympiad contest in various subjects. Some bring laurels for the school by achieving top position in state and overall rank.', NULL, '2024-04-25 13:25:02', 7, '2024-04-25 13:25:02', NULL),
+(40, 0, 31, 0, 'Rangoli', NULL, 'rangoli', 'gallary', 'Rangoli', NULL, '2024-04-25 18:15:59', 7, '2024-04-25 18:22:53', '0000-00-00 00:00:00'),
+(41, 0, 31, 0, 'Diwali', NULL, 'diwali', 'gallary', 'Diwali', NULL, '2024-04-25 18:16:09', 7, '2024-04-25 18:22:37', '0000-00-00 00:00:00'),
+(42, 41, 31, 0, 'Test', 'blogpost-img12.jpg', NULL, NULL, NULL, NULL, '2024-04-25 18:55:57', 7, '2024-04-25 18:55:57', NULL),
+(43, 40, 31, 0, 'Testqwq qwqwq', 'grid-1.jpg', NULL, NULL, NULL, NULL, '2024-04-25 18:59:32', 7, '2024-04-25 18:59:32', NULL),
+(44, 17, 31, 0, 'terere', 'logo.png', NULL, NULL, NULL, NULL, '2024-04-25 19:06:48', 7, '2024-04-25 19:06:48', NULL),
+(45, 0, 7, 0, 'Ramesh', 'download1.jpg', NULL, 'Test Message', NULL, NULL, '2024-04-25 19:22:36', 7, '2024-04-25 19:22:36', NULL),
+(46, 0, 47, 0, 'sasa', 'download2.jpg', 'sasa', 'sasasa', 'asasasa', NULL, '2024-04-25 20:19:15', 7, '2024-04-25 20:19:15', NULL);
 
 -- --------------------------------------------------------
 
@@ -472,14 +427,16 @@ INSERT INTO `iqac_meetings` (`id`, `composition`, `no_of_meeting`, `edited_date`
 -- Table structure for table `job_application`
 --
 
-CREATE TABLE `job_application` (
-  `application_id` int(11) NOT NULL,
-  `career_id` int(11) DEFAULT NULL,
-  `name` varchar(250) DEFAULT NULL,
-  `mobile` varchar(100) DEFAULT NULL,
-  `email` varchar(250) DEFAULT NULL,
-  `resume` mediumtext DEFAULT NULL,
-  `created_date` datetime DEFAULT NULL
+DROP TABLE IF EXISTS `job_application`;
+CREATE TABLE IF NOT EXISTS `job_application` (
+  `application_id` int NOT NULL AUTO_INCREMENT,
+  `career_id` int DEFAULT NULL,
+  `name` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `mobile` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `email` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `resume` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `created_date` datetime DEFAULT NULL,
+  PRIMARY KEY (`application_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -488,14 +445,16 @@ CREATE TABLE `job_application` (
 -- Table structure for table `media`
 --
 
-CREATE TABLE `media` (
-  `id` int(11) NOT NULL,
-  `file` mediumtext DEFAULT NULL,
-  `content_id` int(11) NOT NULL,
+DROP TABLE IF EXISTS `media`;
+CREATE TABLE IF NOT EXISTS `media` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `file` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `content_id` int NOT NULL,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int(11) DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
+  `created_by` int DEFAULT NULL,
+  `edited_by` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -504,22 +463,24 @@ CREATE TABLE `media` (
 -- Table structure for table `message_templates`
 --
 
-CREATE TABLE `message_templates` (
-  `template_id` int(11) NOT NULL,
-  `template` varchar(300) NOT NULL,
-  `subject` mediumtext NOT NULL,
-  `from_name` varchar(300) NOT NULL,
-  `from_email` varchar(100) NOT NULL,
-  `bcc` varchar(100) NOT NULL,
-  `cc` varchar(100) NOT NULL,
-  `message` mediumtext NOT NULL,
-  `type` enum('sms','email') NOT NULL DEFAULT 'sms',
-  `sequence_id` int(11) DEFAULT NULL,
-  `created_by` int(11) DEFAULT NULL,
+DROP TABLE IF EXISTS `message_templates`;
+CREATE TABLE IF NOT EXISTS `message_templates` (
+  `template_id` int NOT NULL AUTO_INCREMENT,
+  `template` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `subject` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `from_name` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `from_email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `bcc` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `cc` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `message` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `type` enum('sms','email') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'sms',
+  `sequence_id` int DEFAULT NULL,
+  `created_by` int DEFAULT NULL,
   `created_date` date DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `edited_by` int DEFAULT NULL,
+  PRIMARY KEY (`template_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `message_templates`
@@ -534,39 +495,48 @@ INSERT INTO `message_templates` (`template_id`, `template`, `subject`, `from_nam
 -- Table structure for table `modules`
 --
 
-CREATE TABLE `modules` (
-  `id` int(11) NOT NULL,
-  `group_id` int(11) NOT NULL,
-  `title` varchar(200) NOT NULL,
-  `display_name` varchar(50) NOT NULL,
-  `url` text NOT NULL,
-  `icon` varchar(200) NOT NULL DEFAULT 'glyphicon glyphicon-th',
-  `status` int(11) NOT NULL DEFAULT 1,
+DROP TABLE IF EXISTS `modules`;
+CREATE TABLE IF NOT EXISTS `modules` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `group_id` int NOT NULL,
+  `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `display_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `url` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `icon` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'glyphicon glyphicon-th',
+  `status` int NOT NULL DEFAULT '1',
+  `menu_visible` int NOT NULL DEFAULT '1',
+  `dashboard_visible` int NOT NULL DEFAULT '0',
   `edited_date` date DEFAULT NULL,
   `created_date` date DEFAULT NULL,
-  `created_by` int(11) DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `created_by` int DEFAULT NULL,
+  `edited_by` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `modules`
 --
 
-INSERT INTO `modules` (`id`, `group_id`, `title`, `display_name`, `url`, `icon`, `status`, `edited_date`, `created_date`, `created_by`, `edited_by`) VALUES
-(1, 8, 'CMS', 'CMS', 'admin_cms', 'glyphicon glyphicon-th', 1, '2024-01-21', NULL, 1, 1),
-(2, 8, 'Custom', 'Custom HTML', 'admin_custom', 'glyphicon glyphicon-th', 1, '2024-02-08', '2021-07-18', 1, 1),
-(7, 8, 'Testimonials', 'Testimonials', 'admin_testimonial', 'glyphicon glyphicon-th', 1, '2021-07-11', NULL, 1, 1),
-(16, 8, 'PDF Uploads', 'PDF Uploads', 'admin_uploads', 'glyphicon glyphicon-th', 1, '2024-01-21', '2021-11-24', 1, 1),
-(20, 8, 'Success Story', 'Success Story', 'admin_success_story', 'glyphicon glyphicon-th', 1, '2024-01-14', '2021-12-15', 1, 1),
-(25, 8, 'Post', 'Recent Activity', 'admin_post', 'glyphicon glyphicon-th', 1, '2024-02-08', '2021-12-16', 1, 1),
-(31, 8, 'Gallery', 'Activities', 'admin_gallery', 'glyphicon glyphicon-th', 1, '2024-01-24', '2022-06-03', 1, 1),
-(33, 8, 'Awards', 'Awards', 'admin_awards', 'glyphicon glyphicon-th', 1, '2023-08-02', '2022-06-03', 1, 1),
-(36, 8, 'Links', 'Links', 'admin_links', 'glyphicon glyphicon-th', 1, '2024-01-21', '2024-01-21', 1, NULL),
-(37, 8, 'Announcement', 'Announcement', 'admin_announcement', 'glyphicon glyphicon-th', 1, '2024-01-21', '2024-01-21', 1, NULL),
-(39, 8, 'IQAC', 'IQAC', 'admin_iqac', 'glyphicon glyphicon-th', 1, '2024-01-23', '2024-01-23', 1, NULL),
-(40, 8, 'Department', 'Department', 'admin_department', 'glyphicon glyphicon-th', 1, '2024-01-24', '2024-01-23', 1, 1),
-(41, 8, 'Departmental Contacts', 'Departmental Contacts', 'admin_contact', 'glyphicon glyphicon-th', 1, '2024-01-24', '2024-01-23', 1, 1),
-(42, 8, 'Top Faculty', 'Top Faculty', 'admin_top_faculty', 'glyphicon glyphicon-th', 1, '2024-01-24', '2024-01-24', 1, 1);
+INSERT INTO `modules` (`id`, `group_id`, `title`, `display_name`, `url`, `icon`, `status`, `menu_visible`, `dashboard_visible`, `edited_date`, `created_date`, `created_by`, `edited_by`) VALUES
+(1, 8, 'CMS', 'CMS', 'admin_cms', 'glyphicon glyphicon-th', 1, 0, 1, '2024-04-25', NULL, 1, 7),
+(2, 8, 'Custom', 'Custom HTML', 'admin_custom', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2021-07-18', 1, 7),
+(7, 8, 'Testimonials', 'Testimonials', 'admin_testimonial', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', NULL, 1, 7),
+(16, 8, 'PDF Uploads', 'PDF Uploads', 'admin_uploads', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2021-11-24', 1, 7),
+(20, 8, 'Success Story', 'Success Story', 'admin_success_story', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2021-12-15', 1, 7),
+(25, 8, 'Post', 'Recent Activity', 'admin_post', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2021-12-16', 1, 7),
+(31, 8, 'Gallery', 'Gallery', 'admin_gallery', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2022-06-03', 1, 7),
+(33, 8, 'Awards', 'Awards', 'admin_awards', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2022-06-03', 1, 7),
+(36, 8, 'Links', 'Links', 'admin_links', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2024-01-21', 1, 7),
+(37, 8, 'Announcement', 'Announcement', 'admin_announcement', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2024-01-21', 1, 7),
+(39, 8, 'IQAC', 'IQAC', 'admin_iqac', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2024-01-23', 1, 7),
+(40, 8, 'Department', 'Department', 'admin_department', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2024-01-23', 1, 7),
+(41, 8, 'Contact', 'Academic Staffs', 'admin_contact', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2024-01-23', 1, 7),
+(42, 8, 'Top Faculty', 'Top Faculty', 'admin_top_faculty', 'glyphicon glyphicon-th', 0, 1, 0, '2024-04-25', '2024-01-24', 1, 7),
+(43, 8, 'Banner', 'Banner', 'admin_banner', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-20', '2024-04-20', 7, NULL),
+(44, 8, 'TC', 'TC', 'admin_tc', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2024-04-25', 7, NULL),
+(45, 8, 'Download', 'Download', 'admin_download', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2024-04-25', 7, NULL),
+(46, 8, 'Achievements', 'Achievements', 'admin_achievements', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2024-04-25', 7, 7),
+(47, 8, 'Facilities', 'Facilities', 'admin_facilities', 'glyphicon glyphicon-th', 1, 1, 0, '2024-04-25', '2024-04-25', 7, NULL);
 
 -- --------------------------------------------------------
 
@@ -574,17 +544,19 @@ INSERT INTO `modules` (`id`, `group_id`, `title`, `display_name`, `url`, `icon`,
 -- Table structure for table `module_group`
 --
 
-CREATE TABLE `module_group` (
-  `id` int(11) NOT NULL,
-  `title` varchar(100) NOT NULL,
-  `selected_id` varchar(100) NOT NULL,
-  `icon` varchar(100) NOT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1,
+DROP TABLE IF EXISTS `module_group`;
+CREATE TABLE IF NOT EXISTS `module_group` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `selected_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `icon` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `sequence_no` int NOT NULL DEFAULT '1',
   `created_date` datetime DEFAULT NULL,
-  `created_by` int(11) DEFAULT NULL,
+  `created_by` int DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `edited_by` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `module_group`
@@ -599,11 +571,13 @@ INSERT INTO `module_group` (`id`, `title`, `selected_id`, `icon`, `sequence_no`,
 -- Table structure for table `subscriber`
 --
 
-CREATE TABLE `subscriber` (
-  `subscriber_id` int(11) NOT NULL,
-  `name` varchar(50) DEFAULT NULL,
-  `email` varchar(50) DEFAULT NULL,
-  `created_date` datetime NOT NULL
+DROP TABLE IF EXISTS `subscriber`;
+CREATE TABLE IF NOT EXISTS `subscriber` (
+  `subscriber_id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `created_date` datetime NOT NULL,
+  PRIMARY KEY (`subscriber_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 -- --------------------------------------------------------
@@ -612,17 +586,19 @@ CREATE TABLE `subscriber` (
 -- Table structure for table `uploads`
 --
 
-CREATE TABLE `uploads` (
-  `id` int(11) NOT NULL,
-  `module` varchar(50) DEFAULT 'iqac',
-  `file_name` mediumtext DEFAULT NULL,
-  `category` varchar(300) DEFAULT NULL,
-  `title` mediumtext DEFAULT NULL,
+DROP TABLE IF EXISTS `uploads`;
+CREATE TABLE IF NOT EXISTS `uploads` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `module` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT 'iqac',
+  `file_name` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `category` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `title` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
   `edited_date` datetime NOT NULL,
   `created_date` datetime NOT NULL,
-  `created_by` int(11) DEFAULT NULL,
-  `edited_by` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `created_by` int DEFAULT NULL,
+  `edited_by` int DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `uploads`
@@ -648,29 +624,32 @@ INSERT INTO `uploads` (`id`, `module`, `file_name`, `category`, `title`, `edited
 -- Table structure for table `user`
 --
 
-CREATE TABLE `user` (
-  `user_id` int(11) NOT NULL,
-  `role_id` int(11) NOT NULL COMMENT 'User role id',
-  `name` varchar(300) NOT NULL,
-  `mobile` varchar(20) NOT NULL,
-  `email` varchar(300) NOT NULL,
-  `password` varchar(192) NOT NULL,
-  `status` int(11) NOT NULL DEFAULT 1,
-  `photo` text NOT NULL,
-  `quote` varchar(200) NOT NULL,
+DROP TABLE IF EXISTS `user`;
+CREATE TABLE IF NOT EXISTS `user` (
+  `user_id` int NOT NULL AUTO_INCREMENT,
+  `role_id` int NOT NULL COMMENT 'User role id',
+  `name` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `mobile` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `email` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `password` varchar(192) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `status` int NOT NULL DEFAULT '1',
+  `photo` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `quote` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `created_date` date DEFAULT NULL,
   `edited_date` date DEFAULT NULL,
-  `created_by` int(11) NOT NULL,
+  `created_by` int NOT NULL,
   `edited_by` datetime DEFAULT NULL,
-  `sequence_no` int(11) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `sequence_no` int NOT NULL DEFAULT '1',
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `user`
 --
 
 INSERT INTO `user` (`user_id`, `role_id`, `name`, `mobile`, `email`, `password`, `status`, `photo`, `quote`, `created_date`, `edited_date`, `created_by`, `edited_by`, `sequence_no`) VALUES
-(1, 0, 'SuperAdmin', '7828796979', 'spitechtesting@gmail.com', '1ab7bc8a726cd0f7137d190e474cdde7', 1, '', '', '0000-00-00', '2021-07-04', 1, '0000-00-00 00:00:00', 1);
+(1, 0, 'SuperAdmin', '7828796979', 'spitechtesting@gmail.com', '1ab7bc8a726cd0f7137d190e474cdde7', 1, '', '', '0000-00-00', '2021-07-04', 1, '0000-00-00 00:00:00', 1),
+(7, 1, 'Admin', '', 'superadmin@pronero.in', '', 1, '', '', NULL, NULL, 0, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -678,17 +657,44 @@ INSERT INTO `user` (`user_id`, `role_id`, `name`, `mobile`, `email`, `password`,
 -- Table structure for table `user_permission`
 --
 
-CREATE TABLE `user_permission` (
-  `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `module_id` int(11) NOT NULL,
-  `add_permission` int(11) NOT NULL DEFAULT 0,
-  `edit_permission` int(11) NOT NULL DEFAULT 0,
-  `delete_permission` int(11) NOT NULL DEFAULT 0,
-  `company_id` int(11) NOT NULL DEFAULT 1,
-  `view_permission` int(11) NOT NULL DEFAULT 0,
-  `export_permission` int(11) NOT NULL DEFAULT 0
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+DROP TABLE IF EXISTS `user_permission`;
+CREATE TABLE IF NOT EXISTS `user_permission` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `module_id` int NOT NULL,
+  `add_permission` int NOT NULL DEFAULT '0',
+  `edit_permission` int NOT NULL DEFAULT '0',
+  `delete_permission` int NOT NULL DEFAULT '0',
+  `company_id` int NOT NULL DEFAULT '1',
+  `view_permission` int NOT NULL DEFAULT '0',
+  `export_permission` int NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+
+--
+-- Dumping data for table `user_permission`
+--
+
+INSERT INTO `user_permission` (`id`, `user_id`, `module_id`, `add_permission`, `edit_permission`, `delete_permission`, `company_id`, `view_permission`, `export_permission`) VALUES
+(1, 1, 1, 0, 0, 0, 1, 0, 0),
+(2, 1, 2, 0, 0, 0, 1, 0, 0),
+(3, 1, 7, 0, 0, 0, 1, 0, 0),
+(4, 1, 16, 0, 0, 0, 1, 0, 0),
+(5, 1, 20, 0, 0, 0, 1, 0, 0),
+(6, 1, 25, 0, 0, 0, 1, 0, 0),
+(7, 1, 31, 0, 0, 0, 1, 0, 0),
+(8, 1, 33, 0, 0, 0, 1, 0, 0),
+(9, 1, 36, 0, 0, 0, 1, 0, 0),
+(10, 1, 37, 0, 0, 0, 1, 0, 0),
+(11, 1, 39, 0, 0, 0, 1, 0, 0),
+(12, 1, 40, 0, 0, 0, 1, 0, 0),
+(13, 1, 41, 0, 0, 0, 1, 0, 0),
+(14, 1, 42, 0, 0, 0, 1, 0, 0),
+(15, 1, 43, 0, 0, 0, 1, 0, 0),
+(16, 1, 44, 0, 0, 0, 1, 0, 0),
+(17, 1, 45, 0, 0, 0, 1, 0, 0),
+(18, 1, 46, 0, 0, 0, 1, 0, 0),
+(19, 1, 47, 0, 0, 0, 1, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -696,14 +702,16 @@ CREATE TABLE `user_permission` (
 -- Table structure for table `user_role`
 --
 
-CREATE TABLE `user_role` (
-  `role_id` int(11) NOT NULL,
-  `role` varchar(100) NOT NULL,
+DROP TABLE IF EXISTS `user_role`;
+CREATE TABLE IF NOT EXISTS `user_role` (
+  `role_id` int NOT NULL AUTO_INCREMENT,
+  `role` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `created_date` datetime DEFAULT NULL,
   `edited_date` datetime DEFAULT NULL,
-  `created_by` int(11) NOT NULL DEFAULT 0,
-  `edited_by` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
+  `created_by` int NOT NULL DEFAULT '0',
+  `edited_by` datetime DEFAULT NULL,
+  PRIMARY KEY (`role_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='Framework Table';
 
 --
 -- Dumping data for table `user_role`
@@ -713,243 +721,6 @@ INSERT INTO `user_role` (`role_id`, `role`, `created_date`, `edited_date`, `crea
 (0, 'Super Admin', '2017-07-23 00:00:00', '2017-08-01 00:00:00', 1, NULL),
 (1, 'Admin', NULL, NULL, 0, NULL),
 (2, 'Operator', NULL, '2017-07-23 00:00:00', 1, NULL);
-
---
--- Indexes for dumped tables
---
-
---
--- Indexes for table `career`
---
-ALTER TABLE `career`
-  ADD PRIMARY KEY (`career_id`);
-
---
--- Indexes for table `category`
---
-ALTER TABLE `category`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `cms`
---
-ALTER TABLE `cms`
-  ADD PRIMARY KEY (`cms_id`);
-
---
--- Indexes for table `comments`
---
-ALTER TABLE `comments`
-  ADD PRIMARY KEY (`comment_id`);
-
---
--- Indexes for table `config`
---
-ALTER TABLE `config`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `name` (`name`);
-
---
--- Indexes for table `contact`
---
-ALTER TABLE `contact`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `content`
---
-ALTER TABLE `content`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `department`
---
-ALTER TABLE `department`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `iqac_meetings`
---
-ALTER TABLE `iqac_meetings`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `job_application`
---
-ALTER TABLE `job_application`
-  ADD PRIMARY KEY (`application_id`);
-
---
--- Indexes for table `media`
---
-ALTER TABLE `media`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `message_templates`
---
-ALTER TABLE `message_templates`
-  ADD PRIMARY KEY (`template_id`);
-
---
--- Indexes for table `modules`
---
-ALTER TABLE `modules`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `module_group`
---
-ALTER TABLE `module_group`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `subscriber`
---
-ALTER TABLE `subscriber`
-  ADD PRIMARY KEY (`subscriber_id`);
-
---
--- Indexes for table `uploads`
---
-ALTER TABLE `uploads`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `user`
---
-ALTER TABLE `user`
-  ADD PRIMARY KEY (`user_id`);
-
---
--- Indexes for table `user_permission`
---
-ALTER TABLE `user_permission`
-  ADD PRIMARY KEY (`id`);
-
---
--- Indexes for table `user_role`
---
-ALTER TABLE `user_role`
-  ADD PRIMARY KEY (`role_id`);
-
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `career`
---
-ALTER TABLE `career`
-  MODIFY `career_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `category`
---
-ALTER TABLE `category`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `cms`
---
-ALTER TABLE `cms`
-  MODIFY `cms_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=179;
-
---
--- AUTO_INCREMENT for table `comments`
---
-ALTER TABLE `comments`
-  MODIFY `comment_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `config`
---
-ALTER TABLE `config`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
-
---
--- AUTO_INCREMENT for table `contact`
---
-ALTER TABLE `contact`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `content`
---
-ALTER TABLE `content`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
-
---
--- AUTO_INCREMENT for table `department`
---
-ALTER TABLE `department`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `iqac_meetings`
---
-ALTER TABLE `iqac_meetings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `job_application`
---
-ALTER TABLE `job_application`
-  MODIFY `application_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `media`
---
-ALTER TABLE `media`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `message_templates`
---
-ALTER TABLE `message_templates`
-  MODIFY `template_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
-
---
--- AUTO_INCREMENT for table `modules`
---
-ALTER TABLE `modules`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
-
---
--- AUTO_INCREMENT for table `module_group`
---
-ALTER TABLE `module_group`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
-
---
--- AUTO_INCREMENT for table `subscriber`
---
-ALTER TABLE `subscriber`
-  MODIFY `subscriber_id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `uploads`
---
-ALTER TABLE `uploads`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
-
---
--- AUTO_INCREMENT for table `user`
---
-ALTER TABLE `user`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
-
---
--- AUTO_INCREMENT for table `user_permission`
---
-ALTER TABLE `user_permission`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT for table `user_role`
---
-ALTER TABLE `user_role`
-  MODIFY `role_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
