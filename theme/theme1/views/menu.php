@@ -52,15 +52,18 @@
                                     </ul>
                                 </li>
                                 <li class="headerarea__has__dropdown">
-                                    <a class="headerarea__has__dropdown" href="index.php">Facilities
+                                    <a class="headerarea__has__dropdown" href="#">Facilities
                                         <i class="icofont-rounded-down"></i></a>
                                     <ul class="headerarea__submenu">
-                                        <li><a href="<?php echo base_url('campus') ?>">Campus Overview</a></li>
-                                        <li><a href="<?php echo base_url('smart-classroom') ?>">Smart Classrooms</a></li>
-                                        <li><a href="<?php echo base_url('labs') ?>">Labs</a></li>
-                                        <li><a href="<?php echo base_url('library') ?>">Library</a></li>
-                                        <li><a href="<?php echo base_url('transport') ?>">Transport</a></li>
-                                        <li><a href="<?php echo base_url('sports') ?>">Sports</a></li>
+                                        <?php                                    
+                                        if (!empty($aFacilities)) {
+                                            foreach ($aFacilities as $row) {
+                                        ?>
+                                                <li><a href="<?php echo base_url('facilities?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
+                                        <?php
+                                            }
+                                        }
+                                        ?>
                                     </ul>
                                 </li>
                                 <li><a class="headerarea__has__dropdown" href="">Academics

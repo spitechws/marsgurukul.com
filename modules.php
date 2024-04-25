@@ -21,6 +21,7 @@ const MODULE_BANNER= 'admin_banner';
 const MODULE_TC= 'admin_tc';
 const MODULE_DOWNLOAD= 'admin_download';
 const MODULE_ACHIEVEMENTS= 'admin_achievements';
+const MODULE_FACILITIES= 'admin_facilities';
 
 /************
 Routes
@@ -44,4 +45,5 @@ const MODULES = [
     MODULE_TC =>44,
     MODULE_DOWNLOAD =>45,
     MODULE_ACHIEVEMENTS =>46,
+    MODULE_FACILITIES =>47,
 ];
