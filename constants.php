@@ -18,6 +18,11 @@ const STATUS_ARRAY = [
     1 => 'Active'
 ];
 
+const YESNO_ARRAY = [
+    1 => 'Yes',
+    0 => 'No'
+];
+
 const FILE_FORMAT = 'jpg|jpeg|png|gif|bmp|pdf|docx|doc';
 const DEFAULT_MEDIA_DIR = 'content';
 
@@ -26,7 +31,7 @@ const GALLERY_CATEGORY = [
 ];
 
 const RESETABLE_TABLES = [
-    "banner", "career", "download", "enquiry", "gallery", "facility",
+    "content", "career", "download", "enquiry", "gallery", "facility",
     "job_application", "subscriber", "post_category", "post",
     "page_component", "topper", "testimonial", "user_permission"
 ];
@@ -40,7 +45,6 @@ const CONTROL_LABEL = 'col-md-3 control-label';
 const SERVICE_UNAVAILABLE = 'HTTP/1.1 503 Service Unavailable.';
 const STATUS = 'status';
 const IS_ERROR = 'is_error';
-const MEDIA_IQAC = 'media/iqac/';
 
 const APP_SETTINGS = [
     'certified_teachers' => 'Certified Teachers',
@@ -64,27 +68,28 @@ const UPLOAD_SINGLE_PDF = [
 ];
 
 
-const DEPARTMENT_LIST = [
-    '-Select-',
-    'Management',
-    'Teaching',
-    'Non Teaching'
-];
+
+// const CONSTACT_DESIGNATION = [
+//     '' => '-Select-',
+//     'president' => 'President',
+//     'vice_president' => 'Vice President',
+//     'secretary' => 'Secretary',
+//     'tresurer' => 'Tresurer',
+//     'director' => 'Director',
+//     'hod' => 'HOD',
+//     'teacher' => 'Teacher',
+// ];
+
+// const DEPARTMENT_LIST = [
+//     '-Select-',
+//     'Management',
+//     'Teaching',
+//     'Non Teaching'
+// ];
 
 const CONSTACT_TITLE = [
     'Mr' => 'Mr',
     'Mrs' => 'Mrs',
-];
-
-const CONSTACT_DESIGNATION = [
-    '' => '-Select-',
-    'president' => 'President',
-    'vice_president' => 'Vice President',
-    'secretary' => 'Secretary',
-    'tresurer' => 'Tresurer',
-    'director' => 'Director',
-    'hod' => 'HOD',
-    'teacher' => 'Teacher',
 ];
 
 

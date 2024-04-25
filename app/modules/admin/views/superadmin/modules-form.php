@@ -94,6 +94,34 @@
                 </div>
 
                 <div class="form-group">
+                    <?php
+                    $field = 'menu_visible';
+                    echo form_label('Show in Menu?', $field, ['class' => CONTROL_LABEL], true);
+                    ?>
+                    <div class="col-md-8">
+                        <?php
+                        $value = formValue($field, $aContentInfo);
+                        formSelect($field, YESNO_ARRAY, $value, ['class' => 'form-control']);
+                        formError($field);
+                        ?>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <?php
+                    $field = 'dashboard_visible';
+                    echo form_label('Show in Dashboard?', $field, ['class' => CONTROL_LABEL], true);
+                    ?>
+                    <div class="col-md-8">
+                        <?php
+                        $value = formValue($field, $aContentInfo);
+                        formSelect($field, YESNO_ARRAY, $value, ['class' => 'form-control']);
+                        formError($field);
+                        ?>
+                    </div>
+                </div>
+
+                <div class="form-group">
                     <div class="col-md-6 col-md-offset-3">
                         <?php formButton(BUTTON_SAVE) ?>
                         &nbsp;&nbsp;&nbsp;

@@ -67,12 +67,16 @@ class Modules_model extends MY_Model
             $url = $this->input->post('url');
             $status = $this->input->post('status');
             $display_name = $this->input->post('display_name');
+            $dashboard_visible= $this->input->post('dashboard_visible');
+            $menu_visible= $this->input->post('menu_visible');
             $aInput = array(
                 "group_id" => filterValue($group_id),
                 "title" => filterValue($title),
                 "status" => $status,
                 "url" => filterValue($url),
-                "display_name" => $display_name
+                "display_name" => $display_name,
+                "dashboard_visible" => $dashboard_visible,
+                "menu_visible" => $menu_visible,
             );
             $_POST['rowId'] = $editId;
             parent::setTable('modules');

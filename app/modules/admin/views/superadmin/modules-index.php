@@ -13,14 +13,16 @@
                                 <th width="5%">SN</th>
                                 <th width="10%">Module Group</th>
                                 <th width="*">(Id)Display Name</th>
-                                <th width="15%">(Id)Module Name</th>
+                                <th width="15%">Module Name</th>
+                                <th width="5%">Menu</th>
+                                <th width="5%">Dashboard</th>
                                 <th width="15%">Url</th>
                                 <th width="25%">Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php
-                            $columns = 7;
+                            $columns = 8;
                             if (isset($aGrid) && is_array($aGrid) && !empty($aGrid)) {
                                 $i = 1;
                                 foreach ($aGrid as $row) {
@@ -34,6 +36,8 @@
                                             (<?php echo $row->id ?>)&nbsp;<?php echo $row->display_name ?>
                                         </td>
                                         <td><?php echo $row->title ?></td>
+                                        <td><?php echo YESNO_ARRAY[$row->menu_visible] ?></td>
+                                        <td><?php echo YESNO_ARRAY[$row->dashboard_visible] ?></td>
                                         <td>
                                             <a href="<?php echo $url; ?>" target="_blank"><?php echo $row->url ?></a>
                                         </td>
