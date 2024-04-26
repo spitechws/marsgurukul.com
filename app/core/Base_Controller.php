@@ -38,7 +38,7 @@ abstract class Base_Controller extends CI_Controller
         $data['menu'] = $cms->menu;
         $data['aLinks'] = $this->oMainModel->module(MODULE_LINKS)->all();
         $data['aFacilities'] = $this->oMainModel->module(MODULE_FACILITIES)->all();
-        $data['aGalleryMenu'] = $this->oMainModel->module(MODULE_CONTACT)->all();
+        $data['aGalleryMenu'] = $this->oMainModel->module(MODULE_GALLERY)->all();
         return $data;
     }
 }
