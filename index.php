@@ -6,6 +6,7 @@ require_once 'requirements.php';
 require_once 'constants.php';
 
 
+
 // testing/ development / production
 $server = $_SERVER['SERVER_NAME'];
 if ($server == "localhost") {
