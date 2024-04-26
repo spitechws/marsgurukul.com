@@ -458,7 +458,7 @@ function copyFolder($source, $destination)
     }
 }
 
-function mediaDownloadURL(string $file_name = null, string $dir = '')
+function mediaDownloadURL(string $file_name = null, string $dir = 'content')
 {
     if ($file_name) {
         $path = config_item('media_path') . DIRECTORY_SEPARATOR;

@@ -11,7 +11,7 @@
                     </div>
                     <div class="breadcrumb__inner">
                         <ul>
-                            <li><a href="<?php echo base_url()?>">Home</a></li>
+                            <li><a href="<?php echo base_url() ?>">Home</a></li>
                             <li>Gallery</li>
                         </ul>
                     </div>
@@ -36,26 +36,29 @@ if (!empty($aGallery)) {
 
 
             <div class="gallery-images">
-                <?php
-                if (!empty($aGalleryImages)) {
-                    foreach ($aGalleryImages as $row) {
-                ?>
-                        <div class="gallery_product col-lg-4 col-md-4 col-sm-4 col-xs-6 filter sprinkle">
-                            <a href="<?php echo mediaUrl($row->image) ?>" data-lightbox="mygallery">
-                                <img src="<?php echo mediaUrl($row->image) ?>" class="img-responsive">
-                            </a>
-                        </div>
-                <?php
+                <div class="row">
+
+
+                    <?php
+                    if (!empty($aGalleryImages)) {
+                        foreach ($aGalleryImages as $row) {
+                    ?>
+                            <div class="gallery_product col-md-4 col-sm-4  filter sprinkle">
+                                <a href="<?php echo mediaUrl($row->image) ?>" data-lightbox="mygallery">
+                                    <img src="<?php echo mediaUrl($row->image) ?>" class="img-responsive">
+                                </a>
+                            </div>
+                    <?php
+                        }
                     }
-                }
-                ?>
+                    ?>
+                </div>
             </div>
-
-
         </div>
-    <?php
-}
-    ?>
     </div>
-    </section>
-    <?php require_once('footer.php') ?>
+<?php
+}
+?>
+</div>
+</section>
+<?php require_once('footer.php') ?>

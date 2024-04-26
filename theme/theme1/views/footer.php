@@ -36,25 +36,25 @@
                 <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6" data-aos="fade-up">
                     <div class="footerarea__inner">
                         <div class="footerarea__heading">
-                            <h3>Quick Links</h3>
+                            <h3>Mars Gurukul</h3>
                         </div>
                         <div class="footerarea__list">
                             <ul>
                                 <li>
-                                    <a href="">Home</a>
+                                    <a class="text-white" href="">Home</a>
                                 </li>
 
                                 <li>
-                                    <a href="<?php echo base_url('academic-staff') ?>">Academics</a>
+                                    <a class="text-white" href="<?php echo base_url('academic-staff') ?>">Academics</a>
                                 </li>
                                 <li>
-                                    <a href="<?php echo base_url('gallery') ?>">Gallery</a>
+                                    <a class="text-white" href="<?php echo base_url('gallery') ?>">Gallery</a>
                                 </li>
                                 <li>
-                                    <a href="<?php echo base_url('career') ?>">career</a>
+                                    <a class="text-white" href="<?php echo base_url('career') ?>">career</a>
                                 </li>
                                 <li>
-                                    <a href="<?php echo base_url('contact') ?>">Contact Us</a>
+                                    <a class="text-white" href="<?php echo base_url('contact') ?>">Contact Us</a>
                                 </li>
                             </ul>
                         </div>
@@ -70,17 +70,17 @@
 
 
                                 <li>
-                                    <a href="<?php echo base_url('directors') ?>">Meet Our Directors</a>
+                                    <a class="text-white" href="<?php echo base_url('directors') ?> ">Meet Our Directors</a>
                                 </li>
                                 <li>
-                                    <a href="<?php echo base_url('achievements') ?>">Achievements</a>
+                                    <a class="text-white" href="<?php echo base_url('achievements') ?>">Achievements</a>
                                 </li>
 
                                 <li>
-                                    <a href="<?php echo base_url('fees') ?>">Fees</a>
+                                    <a class="text-white" href="<?php echo base_url('fees') ?>">Fees</a>
                                 </li>
-                                <li><a href="<?php echo base_url('privacy-policy') ?>">Privacy Policy</a></li>
-                                <li> <a href="<?php echo base_url('terms-condtion') ?>">Temes & Condition</a></li>
+                                <li><a class="text-white" href="<?php echo base_url('privacy-policy') ?>">Privacy Policy</a></li>
+                                <li> <a class="text-white" href="<?php echo base_url('terms-condtion') ?>">Temes & Condition</a></li>
                             </ul>
                         </div>
                     </div>
