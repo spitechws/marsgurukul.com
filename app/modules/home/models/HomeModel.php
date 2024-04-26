@@ -53,30 +53,38 @@ class HomeModel extends Content_model
 
 
 
-    public function saveEnquiry()
+    public function saveAdmission()
     {
-        $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
+
         $this->form_validation->set_rules('name', 'Name', 'required');
         $this->form_validation->set_rules('mobile', 'Mobile Number', 'required');
-        $this->form_validation->set_rules('email', 'Email', 'required');
+        $this->form_validation->set_rules('gender', 'Gender', 'required');
+        $this->form_validation->set_rules('student_name', 'Student Name', 'required');
         if ($this->form_validation->run()) {
             $name = $this->input->post('name', true);
             $mobile = $this->input->post('mobile', true);
             $email = $this->input->post('email', true);
             $message = $this->input->post('message', true);
+            $class = $this->input->post('class', true);
+            $gender = $this->input->post('gender', true);
+            $student_name = $this->input->post('student_name', true);
+            $address = $this->input->post('address', true);
             $aInput = array(
+                "class" => filterValue($class),
+                "gender" => filterValue($gender),
+                "student_name" => filterValue($student_name),
+                "address" => filterValue($address),
                 "name" => filterValue($name),
                 "mobile" => filterValue($mobile),
                 "email" => filterValue($email),
-                "message" => filterValue($message),
-                'created_date' => date('Y-m-d H:i:s')
+                "message" => filterValue($message)
             );
-            $this->db->insert(tbl_prefix() . 'enquiry', $aInput);
-            $response['msg'] = $this->db->insert_id();
+            $this->response['msg'] = parent::save('admission', $aInput);
+            $this->response['is_error'] = 0;
         } else {
-            $response['is_error'] = 1;
-            $response['msg'] = validation_errors();
+
+            $this->response['msg'] = validation_errors();
         }
-        return $response;
+        return $this->response;
     }
 }

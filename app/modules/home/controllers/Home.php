@@ -81,20 +81,7 @@ class Home extends Base_Controller
                 }
                 $data['aPostCategory'] = get_rows('category', ['module_id' => MODULES[MODULE_POST]]);
                 $data['aPost'] = $this->oMainModel->postList($aWhere);
-                break;         
-
-            case "feedback":
-                if (isset($_POST['submitform']) && $_POST['submitform'] != "") {
-                    $res = $this->oMainModel->feedback();
-                    if ($res['status'] == "1") {
-                        set_message($res['message']);
-                    } else {
-                        set_message($res['message'], 'e');
-                    }
-                    redirect(base_url() . "feedback/");
-                }
                 break;
-        
 
             case "tc":
                 $view_name = 'tc';
@@ -110,8 +97,7 @@ class Home extends Base_Controller
                 $data['aAchievements'] = $this->oMainModel->module(MODULE_ACHIEVEMENTS)->all();
                 break;
             case "online-admission":
-                break;
-            case "":
+                $this->saveAdmission('online-admission');
                 break;
             case "director":
                 break;
@@ -172,16 +158,16 @@ class Home extends Base_Controller
     }
 
 
-    public function saveEnquiry($url)
+    public function saveAdmission($url)
     {
         if (!empty($_POST['submit'])) {
-            $response = $this->oMainModel->saveEnquiry();
+            $response = $this->oMainModel->saveAdmission();           
             if ($response['is_error'] == 0) {
                 set_message('Thanks for submitting enquiry, we will contact you soon.');
             } else {
                 set_message($response['msg'], 'e');
             }
-            redirect(base_url() . $url);
+            redirect(base_url($url));
         }
     }
 }
