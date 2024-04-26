@@ -74,7 +74,7 @@
                                         <li><a href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
                                         <li><a href="<?php echo base_url('fees') ?>">Fees</a></li>
                                         <li><a href="<?php echo base_url('mess-fees') ?>">Mess fee</a></li>
-                                        <li><a href="dummy.pdf" target="_blank">Academic Calendar</a></li>
+                                        <li><a href="<?php echo mediaDownloadURL(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
                                         <li><a href="<?php echo base_url('tc') ?>">TC</a></li>
                                         <li><a href="<?php echo base_url('download') ?>">Download</a></li>
                                     </ul>

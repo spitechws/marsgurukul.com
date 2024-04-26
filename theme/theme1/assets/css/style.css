@@ -14107,5 +14107,6 @@ h3 {
 #close-btn {
   margin-top: 10px;
 }
-#prospectus-sheet td {
+#home-collapse ul li{
+  margin-left: 30px !important;
 }

@@ -80,7 +80,7 @@
                                     <a class="text-white" href="<?php echo base_url('fees') ?>">Fees</a>
                                 </li>
                                 <li><a class="text-white" href="<?php echo base_url('privacy-policy') ?>">Privacy Policy</a></li>
-                                <li> <a class="text-white" href="<?php echo base_url('terms-condtion') ?>">Temes & Condition</a></li>
+                                <li> <a class="text-white" href="<?php echo base_url('terms-condition') ?>">Terms & Condition</a></li>
                             </ul>
                         </div>
                     </div>

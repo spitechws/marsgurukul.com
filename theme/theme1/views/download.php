@@ -19,7 +19,6 @@
         </div>
     </div>
 </div>
-
 <div class="container">
     <div class="row" style="padding-top: 40px; padding-bottom:40px;">
         <div class="table-responsive">
@@ -33,8 +32,9 @@
                 </thead>
                 <tbody>
                     <?php
-                    $i = 1;
 
+                    $i = 1;
+                    debug($aDownload);
                     foreach ($aDownload as $row) {
                     ?>
                         <tr>
@@ -42,7 +42,6 @@
                             <td><?php echo $row->title ?></td>
                             <td> <a href="<?php echo mediaDownloadURL($row->image) ?>">Download</a>
                             </td>
-
                         </tr>
                     <?php } ?>
                 </tbody>

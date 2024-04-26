@@ -6,7 +6,7 @@
     <?php require_once('topbar.php'); ?>
     <div style="overflow-x:hidden;">
         <div class="row">
-            <div class="col-md-2 content-left" style="background: #101010">
+            <div class="col-md-2 content-left" style="background: #101010; height:700px">
                 <?php require_once('sidebar.php'); ?>
             </div>
             <div class="col-md-10 content-right">
