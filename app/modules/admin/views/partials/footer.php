@@ -1,4 +1,3 @@
-<div class="text-center"><span>Version :<?php echo config_item('version');?></span></div>
 </div>
 <script src="<?php assets();?>js/jquery-1.11.1.min.js"></script>
 <script src="<?php assets();?>js/bootstrap.min.js"></script>

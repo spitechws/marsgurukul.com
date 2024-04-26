@@ -603,9 +603,9 @@ function google_location_input($name, $place_holder = 'Location')
 
 function get_search_form($controls, $module_url, $search_key_place_holder = '', $is_add = 1, $add_url = 'add')
 {
-    $search_key = set_value('search_key');
-    $from_date = set_value('from_date');
-    $to_date = set_value('to_date');
+    $search_key = isset($_GET['search_key'])?$_GET['search_key']:'';
+    $from_date = isset($_GET['from_date'])?$_GET['from_date']:'';
+    $to_date = isset($_GET['to_date'])?$_GET['to_date']:'';
 
     if ($search_key_place_holder == '') {
         $search_key_place_holder = 'Search Here';
