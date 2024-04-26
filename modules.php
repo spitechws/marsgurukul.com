@@ -17,6 +17,7 @@ const MODULE_DOWNLOAD= 'admin_download';
 const MODULE_ACHIEVEMENTS= 'admin_achievements';
 const MODULE_FACILITIES= 'admin_facilities';
 const MODULE_EVENTS= 'admin_events';
+const MODULE_ADMISSION= 'admin_admission';
 
 /************
 Routes
@@ -36,4 +37,5 @@ const MODULES = [
     MODULE_ACHIEVEMENTS =>46,
     MODULE_FACILITIES =>47,
     MODULE_EVENTS =>48,
+    MODULE_ADMISSION =>49,
 ];
