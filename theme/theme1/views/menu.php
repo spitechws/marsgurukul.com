@@ -85,8 +85,8 @@
                                         <i class="icofont-rounded-down"></i></a>
                                     <ul class="headerarea__submenu">
                                         <?php
-                                        if (!empty($aGallery)) {
-                                            foreach ($aGallery as $row) {
+                                        if (!empty($aGalleryMenu)) {
+                                            foreach ($aGalleryMenu as $row) {
                                         ?>
                                                 <li><a href="<?php echo base_url('gallery?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
                                         <?php
