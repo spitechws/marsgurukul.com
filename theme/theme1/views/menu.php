@@ -30,7 +30,7 @@
                 <div class="col-md-4">
                     <div class="headerarea__left">
                         <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="index.php"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo"></a>
+                            <a href="<?php echo base_url()?>"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo"></a>
                         </div>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
                         <nav>
                             <ul>
                                 <li class="mega__menu position-static">
-                                    <a class="headerarea__has__dropdown" href="index.php">Home </a>
+                                    <a class="headerarea__has__dropdown" href="<?php echo base_url()?>">Home </a>
                                 </li>
 
                                 <li><a class="headerarea__has__dropdown" href="">About Us
@@ -102,7 +102,7 @@
             <div class="row align-items-center">
                 <div class="col-6">
                     <div class="mobile-logo">
-                        <a class="logo__dark" href="<?php echo base_url('index.php') ?>">
+                        <a class="logo__dark" href="<?php echo base_url('<?php echo base_url()?>') ?>">
                             <img src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo">
                         </a>
                     </div>
@@ -134,7 +134,7 @@
             <div class="mobile-navigation">
                 <nav>
                     <ul class="mobile-menu">
-                        <li class="menu-item-has-children"><a href="<?php echo base_url('index.php') ?>">Home</a>
+                        <li class="menu-item-has-children"><a href="<?php echo base_url('<?php echo base_url()?>') ?>">Home</a>
                         </li>
                         <li class="menu-item-has-children "><a href="#">About Us</a>
                             <ul class="dropdown">
@@ -154,7 +154,7 @@
                             </ul>
                         </li>
                         <li class="menu-item-has-children">
-                            <a class="" href="<?php echo base_url('index.php') ?>">Facilities
+                            <a class="" href="<?php echo base_url('<?php echo base_url()?>') ?>">Facilities
 
                                 <ul class="dropdown">
                                     <li><a href="<?php echo base_url('campus.php') ?>">Campus Overview</a></li>
