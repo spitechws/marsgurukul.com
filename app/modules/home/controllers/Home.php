@@ -48,11 +48,8 @@ class Home extends Base_Controller
         switch ($page_name) {
             case "index":
                 $data['aUpcomingEvents'] = [];
-                $data['aRecentActivity'] = $this->oMainModel->module(MODULE_POST)->all();
                 $data['aTestimonial'] = $this->oMainModel->module(MODULE_TESTIMONIALS)->all();
                 $data['aAchivements'] = $this->oMainModel->module(MODULE_ACHIEVEMENTS)->all();
-                $data['aAward'] = $this->oMainModel->module(MODULE_AWARDS)->all();
-                $data['aSuccessStory'] = $this->oMainModel->module(MODULE_SUCCESS_STORY)->all();
                 $data['aAnnouncement'] = $this->oMainModel->module(MODULE_ANNOUNCEMENT)->all();
                 $data['aBanner'] = $this->oMainModel->module(MODULE_BANNER)->all();
                 $data['aGalleryImages'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id >' => 0]);
@@ -63,25 +60,7 @@ class Home extends Base_Controller
                     $category_id = base64_decode($_GET['category']);
                 }
                 $data['aCategoryDetails'] = get_row('category', array("category_id" => $category_id));
-                break;
-
-            case "contact":
-                $this->saveEnquiry('contact');
-                break;
-
-            case "post":
-                $aWhere = [];
-                if (isset($_GET["id"])) {
-                    $view_name = 'post-single';
-                    $aWhere['id'] = $_GET['id'];
-                    $data['aContentInfo'] = $this->oMainModel->postDetails($aWhere);
-                }
-                if (isset($_GET["cat_id"])) {
-                    $aWhere['category_id'] = $_GET['category_id'];
-                }
-                $data['aPostCategory'] = get_rows('category', ['module_id' => MODULES[MODULE_POST]]);
-                $data['aPost'] = $this->oMainModel->postList($aWhere);
-                break;
+                break;    
 
             case "tc":
                 $view_name = 'tc';
@@ -101,11 +80,9 @@ class Home extends Base_Controller
                 break;
             case "director":
                 break;
-            case "disclosure":
-                $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
+            case "disclosure":                
                 break;
             case "academic-staff":
-                $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
                 break;
             case "admission-policy":
                 break;
