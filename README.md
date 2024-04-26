@@ -3,7 +3,7 @@
 # Techstack
 
 - Codeigniter-v3 : https://www.codeigniter.com/userguide3/
-- Bootstrap v3.3.7 : https://getbootstrap.com/docs/3.3/components
+- Bootstrap v5.x
 - Font Awesome 4.7.0 : https://fontawesome.com/v4/icons/
 - icons : https://www.w3schools.com/icons/bootstrap_icons_glyphicons.asp 
 
@@ -17,6 +17,12 @@
 6. Done, now you can open this project in your localhost
 
 
-## Integrations Steps
+## Theme Integrations Steps
 - replace all src="img/gislogo.png"  with src="<?php echo siteAsset('img/gislogo.png') ?>"
 - replace all link href="disclosure.php"  with href="<?php echo base_url('disclosure') ?>"
+
+## Deployment Steps
+- export Maste Tables (category,module_group,modules,message_templates) everytime if there is any changes done on local ,
+- Import master tables to production
+- Create PR from feature branch to master/dev branch
+- Merge PR then it will get deployed automatically by CI/CD
