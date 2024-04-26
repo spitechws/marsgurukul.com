@@ -30,7 +30,7 @@
                 <div class="col-md-4">
                     <div class="headerarea__left">
                         <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="<?php echo base_url()?>"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo"></a>
+                            <a href="<?php echo base_url() ?>"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo"></a>
                         </div>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
                         <nav>
                             <ul>
                                 <li class="mega__menu position-static">
-                                    <a class="headerarea__has__dropdown" href="<?php echo base_url()?>">Home </a>
+                                    <a class="headerarea__has__dropdown" href="<?php echo base_url() ?>">Home </a>
                                 </li>
 
                                 <li><a class="headerarea__has__dropdown" href="">About Us
@@ -55,7 +55,7 @@
                                     <a class="headerarea__has__dropdown" href="#">Facilities
                                         <i class="icofont-rounded-down"></i></a>
                                     <ul class="headerarea__submenu">
-                                        <?php                                    
+                                        <?php
                                         if (!empty($aFacilities)) {
                                             foreach ($aFacilities as $row) {
                                         ?>
@@ -74,15 +74,28 @@
                                         <li><a href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
                                         <li><a href="<?php echo base_url('fees') ?>">Fees</a></li>
                                         <li><a href="<?php echo base_url('mess-fees') ?>">Mess fee</a></li>
-                                        <!-- <li><a href=""><?php echo base_url('Fee Online') ?></a>Online Fees</li> -->
                                         <li><a href="dummy.pdf" target="_blank">Academic Calendar</a></li>
                                         <li><a href="<?php echo base_url('tc') ?>">TC</a></li>
                                         <li><a href="<?php echo base_url('download') ?>">Download</a></li>
                                     </ul>
                                 </li>
-                                <li><a class="headerarea__has__dropdown" href="<?php echo base_url('gallery') ?>">Gallery
-                                    </a>
+
+                                <li class="headerarea__has__dropdown">
+                                    <a class="headerarea__has__dropdown" href="#">Gallery
+                                        <i class="icofont-rounded-down"></i></a>
+                                    <ul class="headerarea__submenu">
+                                        <?php
+                                        if (!empty($aGallery)) {
+                                            foreach ($aGallery as $row) {
+                                        ?>
+                                                <li><a href="<?php echo base_url('gallery?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
+                                        <?php
+                                            }
+                                        }
+                                        ?>
+                                    </ul>
                                 </li>
+
                                 <li class="headerarea__has__dropdown">
                                     <a class="headerarea__has__dropdown" href="<?php echo base_url('contact') ?>">Contact Us
                                         <i class="icofont-rounded-down"></i></a>
