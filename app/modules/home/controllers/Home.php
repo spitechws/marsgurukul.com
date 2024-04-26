@@ -78,6 +78,8 @@ class Home extends Base_Controller
             case "online-admission":
                 $this->saveAdmission('online-admission');
                 break;
+            case "privacy-policy":
+                break;
             case "director":
                 break;
             case "disclosure":
@@ -119,7 +121,7 @@ class Home extends Base_Controller
                 break;
             case "labs":
                 break;
-            case "labs":
+            case "contact":
                 break;
             case "sports":
                 break;

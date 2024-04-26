@@ -36,7 +36,7 @@
                 <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6" data-aos="fade-up">
                     <div class="footerarea__inner">
                         <div class="footerarea__heading">
-                            <h3>Usefull Links</h3>
+                            <h3>Quick Links</h3>
                         </div>
                         <div class="footerarea__list">
                             <ul>
@@ -61,12 +61,27 @@
                     </div>
                 </div>
                 <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" data-aos="fade-up">
-                    <div class="footerarea__inner footerarea__padding__left">
+                    <div class="footerarea__inner">
                         <div class="footerarea__heading">
-                            <h3>Location Map</h3>
+                            <h3>Quick Links</h3>
                         </div>
                         <div class="footerarea__list">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3698.912785815945!2d82.5478240747413!3d22.014652453189598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a27c08f5aa50869%3A0x4198ac3a75b7009e!2sGurukul%20International%20School%20Janjgir!5e0!3m2!1sen!2sin!4v1708175317165!5m2!1sen!2sin" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <ul>
+
+
+                                <li>
+                                    <a href="<?php echo base_url('directors') ?>">Meet Our Directors</a>
+                                </li>
+                                <li>
+                                    <a href="<?php echo base_url('achievements') ?>">Achievements</a>
+                                </li>
+
+                                <li>
+                                    <a href="<?php echo base_url('fees') ?>">Fees</a>
+                                </li>
+                                <li><a href="<?php echo base_url('privacy-policy') ?>">Privacy Policy</a></li>
+                                <li> <a href="<?php echo base_url('terms-condtion') ?>">Temes & Condition</a></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -79,7 +94,7 @@
                             <div class="aboutarea__list__2">
                                 <ul>
                                     <li>
-                                        <a class="text-white" href="tel:8184071000"> <i class="bi bi-telephone-fill"></i>+91-8184071000</a>
+                                        <a class="text-white" href="tel:8184071000" style="font-family: math;"> <i class="bi bi-telephone-fill"></i>+91-8184071000</a>
                                     </li>
                                     <li>
                                         <a class="text-white" href="mailto:info@marsgurukul.com"><i class="bi bi-envelope"></i> info@marsgurukul.com</a>

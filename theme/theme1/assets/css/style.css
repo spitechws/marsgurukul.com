@@ -4289,8 +4289,8 @@ About Area
   }
 }
 .aboutarea__list__2 ul li:hover i {
-  color: var(--whiteColor);
-  background: var(--primaryColor);
+  /* color: var(--whiteColor);
+  background: var(--primaryColor); */
 }
 .aboutarea__list__2 ul li i {
   width: 31px;
@@ -4298,7 +4298,7 @@ About Area
   line-height: 31px;
   text-align: center;
   background: rgba(95, 45, 237, 0.04);
-  color: var(--primaryColor);
+  color: white;
   transition: var(--transition);
   display: inline-block;
   margin-right: 15px;

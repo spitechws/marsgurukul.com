@@ -11,7 +11,7 @@
                     </div>
                     <div class="breadcrumb__inner">
                         <ul>
-                            <li><a href="<?php echo base_url()?>">Home</a></li>
+                            <li><a href="<?php echo base_url() ?>">Home</a></li>
                             <li>Fee Structure</li>
                         </ul>
                     </div>
@@ -40,9 +40,8 @@
                     <tr>
                         <td><?php echo $i++; ?>.</td>
                         <td><?php echo $row->title ?></td>
-                        <td> <a target="_blank" href="<?php echo ($row->image) ?>">View</a>
+                        <td> <a target="_blank" href="<?php echo mediaUrl($row->image) ?>">View</a>
                         </td>
-
                     </tr>
                 <?php } ?>
             </tbody>
