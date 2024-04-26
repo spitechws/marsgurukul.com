@@ -30,7 +30,7 @@
           <p><?php echo $row->long_content ?></p>
         </div>
         <div class="col-md-3" data-aos="fade-left">
-          <img src="<?php echo $row->image ?>">
+          <img src="<?php echo mediaUrl($row->image) ?>">
         </div>
       <?php } ?>
     </div>
