@@ -29,7 +29,7 @@
                          <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font>Admission 2023-24</font> <span><a href=" online-admission.php" target=" _blank" style="color:#1e5639;">Click here</a></span>
+                                 <font>Admission 2023-24</font> <span><a href=" <?php echo base_url('online-admission') ?>" style="color:#1e5639;">Click here</a></span>
                              </h3>
                              <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
                          </div>
@@ -39,7 +39,7 @@
                          <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font>Prospectus</font> <span><a href=" dummy.pdf" target=" _blank">Click here</a></span>
+                                 <font>Prospectus</font> <span><a href=" <?php siteAsset('') ?>">Click here</a></span>
                              </h3>
                              <p>Click on the link above to find out more about Gurukul International School</p>
                          </div>
@@ -50,7 +50,7 @@
 
                          <div class="list-cnt">
                              <h3>
-                                 <font>Career & Guidance Cell</font> <span><a href=" career.php">Click here</a></span>
+                                 <font>Career & Guidance Cell</font> <span><a href=" <?php echo base_url('career') ?>">Click here</a></span>
                              </h3>
                              <p>The Career guidance and counselling programme at Gurukul International School aims to help students make more informed and better educational and career choices. </p>
                          </div>
@@ -139,7 +139,7 @@
                                  <h3>Message From The President</h3>
                              </div>
                              <div class="col-md-6 d-flex read-more" data-aos="fade-right">
-                                 <a href="director.php">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                                 <a href="<?php echo base_url('director') ?>">Read More <i class="fa-solid fa-arrow-right"></i></a>
                              </div>
                              <div class="col-md-6 head-row " data-aos="fade-left">
                                  <a href="#"><img src="<?php echo siteAsset('img/rajesh.jpg') ?>" alt=""></a>
@@ -152,7 +152,7 @@
                                  <h3>Message From The Vice President</h3>
                              </div>
                              <div class="col-md-6 d-flex read-more " data-aos="fade-right">
-                                 <a href="director.php">Read More <i class="fa-solid fa-arrow-right"></i></a>
+                                 <a href="<?php echo base_url('director') ?>">Read More <i class="fa-solid fa-arrow-right"></i></a>
                              </div>
                              <div class="col-md-6 head-row" data-aos="fade-left">
                                  <a href="#"><img src="<?php echo siteAsset('img/satish.jpg') ?>" alt=""></a>
@@ -224,7 +224,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter"><?php echo config_item('certified_teachers');?></span>+
+                                 <span class="counter"><?php echo config_item('certified_teachers'); ?></span>+
 
                              </div>
                              <p>Certified Teachers</p>
@@ -239,7 +239,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter"><?php echo config_item('acres_campus');?></span>+
+                                 <span class="counter"><?php echo config_item('acres_campus'); ?></span>+
 
                              </div>
                              <p>Acres Campus</p>
@@ -254,7 +254,7 @@
                          </div>
                          <div class="counter__content__wraper">
                              <div class="counter__number">
-                                 <span class="counter"><?php echo config_item('satisfied_parents');?></span>+
+                                 <span class="counter"><?php echo config_item('satisfied_parents'); ?></span>+
 
                              </div>
                              <p>Satisfied Parents</p>

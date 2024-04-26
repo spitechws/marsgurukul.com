@@ -10,7 +10,7 @@
     <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
     <!-- Place favicon.ico in the root directory -->
 
-    <?php  metaTags($cms)?>
+    <?php metaTags($cms) ?>
 
     <!-- CSS here -->
     <?php
@@ -56,7 +56,7 @@
         <li class="call">
             <div class="content">
                 <a href="#"><i class="bi bi-telephone-fill text-white"></i></a>
-                <p><a href="tel:+91 8184072000" class="National_Enquiry_Number text-white">+91 8184072000</a></p>
+                <p><a href="tel:+91 8184071000" class="National_Enquiry_Number text-white">+91 8184071000</a></p>
             </div>
         </li>
 
@@ -64,7 +64,7 @@
             <div class="content">
                 <a href="javascript:void(0)" rel="nofollow"><i class="bi bi-whatsapp text-white" aria-hidden="true"></i></a>
                 <h6>Chat Now</h6>
-                <p><a href="https://wa.me/8184072000" target="_blank" class="National_Enquiry_Whatsapp text-white">+91 7752-796424</a></p>
+                <p><a href="https://wa.me/8184071000" target="_blank" class="National_Enquiry_Whatsapp text-white">+91 8184071000</a></p>
             </div>
         </li>
     </ul>

@@ -5,9 +5,9 @@
             <ul>
                 <li><a href="<?php echo base_url() ?>"><i class="fa-solid fa-house"></i> Home</a></li>
                 <li><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
-                <li><a href="<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
-                <li><a href="#" class="whats"><i class="fa-solid fa-location-dot"></i> <?php echo config_item('site_address'); ?></a></li>
-                <li><a href="<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
+                <li><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
+                <li><a style="font-family: math;" href="#" class="whats"><i class="fa-solid fa-location-dot"></i> <?php echo config_item('site_address'); ?></a></li>
+                <li><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
                 <li><a href="<?php echo mediaDownloadURL(config_item('prospectus'), 'site_settings') ?> " target="_blank" class="primary">Prospectus Download</a></li>
                 <li><a href="<?php echo base_url('online-admission') ?>" class="apply text-white">Apply Online</a></li>
                 <li>

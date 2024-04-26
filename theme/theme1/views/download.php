@@ -10,7 +10,7 @@
                     </div>
                     <div class="breadcrumb__inner">
                         <ul>
-                            <li><a href="<?php echo base_url()?>">Home</a></li>
+                            <li><a href="<?php echo base_url() ?>">Home</a></li>
                             <li>Download</li>
                         </ul>
                     </div>
