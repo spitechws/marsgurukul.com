@@ -13,14 +13,11 @@ class Admin_uploads extends Admin_Controller
     public function index()
     {
         $allowedActions = [
-            'merit_list' => 'multiple',
-            'academic_calendar' => 'multiple',
+            'cbse_mandatory' => 'multiple',
             'general' => 'single',
-            'iqac' => 'multiple',
-            'naac' => 'multiple',
         ];
 
-        $action = !empty($_GET['action']) && array_key_exists($_GET['action'], $allowedActions) ? $_GET['action'] : 'academic_calendar';
+        $action = !empty($_GET['action']) && array_key_exists($_GET['action'], $allowedActions) ? $_GET['action'] : 'general';
         if (isset($_POST['submitform'])) {
             if ($allowedActions[$action] == 'multiple') {
                 $response = $this->oMainModel->uploadMultiple($action);

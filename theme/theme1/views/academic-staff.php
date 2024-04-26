@@ -61,7 +61,8 @@
     <div class="col-md-12">
         <h2 class="mt-5 fs-3 text-center"> Head Of Department <span class="text-danger">(HOD's)</span></h2>
         <div class="row pt-4 justify-content-evenly">
-            <div class="col-md-3 text-center">
+            
+        <div class="col-md-3 text-center">
                 <div class="card mx-auto" style="width: 10rem;">
                     <img src="<?php echo siteAsset('img/babita.jpg') ?>" class="card-img-top" alt="...">
                     <div class="card-body text-center">
@@ -70,40 +71,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-3 text-center">
-                <div class="card mx-auto" style="width: 10rem;">
-                    <img src="<?php echo siteAsset('img/babita.jpg') ?>" class="card-img-top" alt="...">
-                    <div class="card-body text-center">
-                        <h6 class="card-title">Anjali</h6>
-                        <p>Hindi</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 text-center">
-                <div class="card mx-auto" style="width: 10rem;">
-                    <img src="<?php echo siteAsset('img/babita.jpg') ?>" class="card-img-top" alt="...">
-                    <div class="card-body text-center">
-                        <h6 class="card-title">Anjali</h6>
-                        <p>Hindi</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 text-center">
-                <div class="card mx-auto" style="width: 10rem;">
-                    <img src="<?php echo siteAsset('img/babita.jpg') ?>" class="card-img-top" alt="...">
-                    <div class="card-body text-center">
-                        <h6 class="card-title">Anjali</h6>
-                        <p>Hindi</p>
-                    </div>
-                </div>
-            </div>
-
-
 
         </div>
-
-
-
     </div>
 </div>
 </div>

@@ -83,47 +83,6 @@ class Home extends Base_Controller
                 $data['aPost'] = $this->oMainModel->postList($aWhere);
                 break;
 
-            case "meritlist":
-                $data['aMerit'] = $this->oMainModel->merit_list();
-                break;
-
-            case "college-ssr":
-                $data['aSsr'] = $this->oMainModel->ssr_list();
-                break;
-
-            case "admission-lists":
-                $data['aAdmissionList'] = $this->oMainModel->admission_list();
-                break;
-
-            case "news":
-                $data['aNews'] = $this->oMainModel->news_list();
-                break;
-
-            case "important-links":
-                $data['aLinks'] = $this->oMainModel->links_list();
-                break;
-
-            case "feedback":
-                if (isset($_POST['submitform']) && $_POST['submitform'] != "") {
-                    $res = $this->oMainModel->feedback();
-                    if ($res['status'] == "1") {
-                        set_message($res['message']);
-                    } else {
-                        set_message($res['message'], 'e');
-                    }
-                    redirect(base_url() . "feedback/");
-                }
-                break;
-
-
-            case "teaching-staff":
-                $data['aFaculty'] = get_rows('contact', ['category' => Contact_model::CATEGORY_TEACHING_STAFF]);
-                break;
-
-            case "academic-calender":
-                $data['aPDF'] = $this->Uploads_model->list(['category' => Uploads_model::CATEGORY_ACADEMIC_CALENDAR]);
-                break;
-
             case "tc":
                 $view_name = 'tc';
                 $data['aTc'] = $this->oMainModel->module(MODULE_TC)->all();
@@ -138,10 +97,12 @@ class Home extends Base_Controller
                 $data['aAchievements'] = $this->oMainModel->module(MODULE_ACHIEVEMENTS)->all();
                 break;
             case "online-admission":
-                break;
-            case "":
+                $this->saveAdmission('online-admission');
                 break;
             case "director":
+                break;
+            case "disclosure":
+                $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
                 break;
             case "academic-staff":
                 $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
@@ -170,7 +131,7 @@ class Home extends Base_Controller
                 $data['aGallery'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => 0]);
                 if (!empty($_GET['category'])) {
                     $selectedGallery = $_GET['category'];
-                    $parent_id = slugToId(MODULE_GALLERY, $category);
+                    $parent_id = slugToId(MODULE_GALLERY, $selectedGallery);
                     $data['aGalleryImages'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => $parent_id]);
                 }
                 $data['selectedGallery'] = $selectedGallery;
@@ -197,16 +158,16 @@ class Home extends Base_Controller
     }
 
 
-    public function saveEnquiry($url)
+    public function saveAdmission($url)
     {
         if (!empty($_POST['submit'])) {
-            $response = $this->oMainModel->saveEnquiry();
+            $response = $this->oMainModel->saveAdmission();           
             if ($response['is_error'] == 0) {
                 set_message('Thanks for submitting enquiry, we will contact you soon.');
             } else {
                 set_message($response['msg'], 'e');
             }
-            redirect(base_url() . $url);
+            redirect(base_url($url));
         }
     }
 }

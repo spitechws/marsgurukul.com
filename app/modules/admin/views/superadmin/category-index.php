@@ -2,7 +2,7 @@
     <div class="card-header"><?php echo $title; ?> : <?php echo lang('Listing') ?></div>
     <div class="card-body">
         <?php show_message(); ?>
-        <?php get_search_form([], $moduleUrl, 'Search Module Name,Url,Group Name', 1, 'modules_add'); ?>
+        <?php get_search_form([], $moduleUrl, 'Search Module Name,Url,Group Name', 1, '_add'); ?>
         <!--GRID START-->
         <div class="table-container">
             <table class="table table-bordered table-responsive">
