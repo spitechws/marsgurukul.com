@@ -29,7 +29,7 @@
                 <tr>
                     <th>SN</th>
                     <th>File Name</th>
-                    <th>View</th>
+                    <th>Download</th>
                 </tr>
             </thead>
             <tbody>
@@ -40,7 +40,7 @@
                     <tr>
                         <td><?php echo $i++; ?>.</td>
                         <td><?php echo $row->title ?></td>
-                        <td> <a target="_blank" href="<?php echo mediaUrl($row->image) ?>">View</a>
+                        <td> <a href="<?php echo mediaDownloadURL($row->image) ?>">Download</a>
                         </td>
                     </tr>
                 <?php } ?>
