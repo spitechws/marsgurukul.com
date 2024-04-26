@@ -81,27 +81,7 @@ class Home extends Base_Controller
                 }
                 $data['aPostCategory'] = get_rows('category', ['module_id' => MODULES[MODULE_POST]]);
                 $data['aPost'] = $this->oMainModel->postList($aWhere);
-                break;
-
-            case "meritlist":
-                $data['aMerit'] = $this->oMainModel->merit_list();
-                break;
-
-            case "college-ssr":
-                $data['aSsr'] = $this->oMainModel->ssr_list();
-                break;
-
-            case "admission-lists":
-                $data['aAdmissionList'] = $this->oMainModel->admission_list();
-                break;
-
-            case "news":
-                $data['aNews'] = $this->oMainModel->news_list();
-                break;
-
-            case "important-links":
-                $data['aLinks'] = $this->oMainModel->links_list();
-                break;
+                break;         
 
             case "feedback":
                 if (isset($_POST['submitform']) && $_POST['submitform'] != "") {
@@ -114,15 +94,7 @@ class Home extends Base_Controller
                     redirect(base_url() . "feedback/");
                 }
                 break;
-
-
-            case "teaching-staff":
-                $data['aFaculty'] = get_rows('contact', ['category' => Contact_model::CATEGORY_TEACHING_STAFF]);
-                break;
-
-            case "academic-calender":
-                $data['aPDF'] = $this->Uploads_model->list(['category' => Uploads_model::CATEGORY_ACADEMIC_CALENDAR]);
-                break;
+        
 
             case "tc":
                 $view_name = 'tc';
@@ -173,7 +145,7 @@ class Home extends Base_Controller
                 $data['aGallery'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => 0]);
                 if (!empty($_GET['category'])) {
                     $selectedGallery = $_GET['category'];
-                    $parent_id = slugToId(MODULE_GALLERY, $category);
+                    $parent_id = slugToId(MODULE_GALLERY, $selectedGallery);
                     $data['aGalleryImages'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => $parent_id]);
                 }
                 $data['selectedGallery'] = $selectedGallery;
