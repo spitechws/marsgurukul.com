@@ -39,7 +39,7 @@
                          <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font>Prospectus</font> <span><a href=" <?php siteAsset('') ?>">Click here</a></span>
+                                 <font>Prospectus</font> <span><a href=" <?php echo mediaDownloadURL(config_item('prospectus'), 'site_settings') ?>">Click here</a></span>
                              </h3>
                              <p>Click on the link above to find out more about Gurukul International School</p>
                          </div>
@@ -213,7 +213,7 @@
          <div class="container">
              <div class="aboutarea__button text-center">
                  <div class="default__small__button">Our Goals</div>
-                 <p class="mb-5" style="font-size: 18px;font-family: math;color: black;font-weight: 700;">Here you can review some statistics about our School .</p>
+                 <p class="mb-5" style="font-size: 18px;font-family: math;color: black;font-weight: 700;">Here you can review some statistics about our school .</p>
              </div>
 
              <div class="row counterarea-mob">
