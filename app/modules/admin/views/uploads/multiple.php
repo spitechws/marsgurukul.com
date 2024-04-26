@@ -21,7 +21,7 @@
             <td>
                 <?php
                 $value = formValue('category', $aContentInfo);
-                $html = 'class="form-control"';
+                $html = 'class="form-select"';
                 echo form_dropdown('category', $aCategory, $value, $html)
                 ?>
                 <div class="error" id="error_category"></div>

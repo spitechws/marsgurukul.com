@@ -143,6 +143,9 @@ class Home extends Base_Controller
                 break;
             case "director":
                 break;
+            case "disclosure":
+                $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
+                break;
             case "academic-staff":
                 $data['aGallery'] = $this->oMainModel->module(MODULE_CONTACT)->all();
                 break;
