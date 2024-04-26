@@ -1,5 +1,5 @@
 <div class="row">
-    <?php
+    <!-- <?php
     $aModules = [
         'admin_uploads' => "PDF Uploads",
         'admin_iqac' => "IQAC",
@@ -28,5 +28,5 @@
         </div>
     <?php
     }
-    ?>
+    ?> -->
 </div>

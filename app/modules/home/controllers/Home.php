@@ -47,7 +47,7 @@ class Home extends Base_Controller
         $view_name = in_array($page_name, $aCMS) ? 'cms' : $page_name;
         switch ($page_name) {
             case "index":
-                $data['aUpcomingEvents'] = [];
+                $data['aUpcomingEvents'] = $this->oMainModel->module(MODULE_EVENTS)->all();
                 $data['aTestimonial'] = $this->oMainModel->module(MODULE_TESTIMONIALS)->all();
                 $data['aAchivements'] = $this->oMainModel->module(MODULE_ACHIEVEMENTS)->all();
                 $data['aAnnouncement'] = $this->oMainModel->module(MODULE_ANNOUNCEMENT)->all();
@@ -60,7 +60,7 @@ class Home extends Base_Controller
                     $category_id = base64_decode($_GET['category']);
                 }
                 $data['aCategoryDetails'] = get_row('category', array("category_id" => $category_id));
-                break;    
+                break;
 
             case "tc":
                 $view_name = 'tc';
@@ -80,7 +80,7 @@ class Home extends Base_Controller
                 break;
             case "director":
                 break;
-            case "disclosure":                
+            case "disclosure":
                 break;
             case "academic-staff":
                 break;
@@ -138,7 +138,7 @@ class Home extends Base_Controller
     public function saveAdmission($url)
     {
         if (!empty($_POST['submit'])) {
-            $response = $this->oMainModel->saveAdmission();           
+            $response = $this->oMainModel->saveAdmission();
             if ($response['is_error'] == 0) {
                 set_message('Thanks for submitting enquiry, we will contact you soon.');
             } else {

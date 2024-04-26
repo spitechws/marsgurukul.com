@@ -327,13 +327,7 @@
                                      <div class="date text-start">
                                          <h6>
                                              <?php echo date('d-m-Y', strtotime($row->edited_date)) ?>
-                                             <?php
-                                                if (date('m-Y') == date('m-Y', strtotime($row->edited_date))) {
-                                                ?>
-                                                 <span class="text-danger" style="font-style: italic">New</span>
-                                             <?php
-                                                }
-                                                ?>
+                                             <span class="text-danger" style="font-style: italic">New</span>
                                          </h6>
                                      </div>
                                      <div class="title text-start">
