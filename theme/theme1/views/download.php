@@ -28,18 +28,19 @@
                     <tr>
                         <th scope="col">SN</th>
                         <th scope="col">File Name</th>
-                        <th scope="col">View</th>
+                        <th scope="col">Download</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php
                     $i = 1;
+
                     foreach ($aDownload as $row) {
                     ?>
                         <tr>
                             <td><?php echo $i++; ?>.</td>
                             <td><?php echo $row->title ?></td>
-                            <td> <a target="_blank" href="<?php echo ($row->image) ?>">View</a>
+                            <td> <a href="<?php echo mediaDownloadURL($row->image) ?>">Download</a>
                             </td>
 
                         </tr>
