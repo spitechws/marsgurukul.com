@@ -4,7 +4,7 @@ defined('BASEPATH') || exit('No direct script access allowed');
 
 
 //url
-$config['base_url'] = BASE_URL;
+$config['base_url'] = getBaseUrl();
 $config['media_url'] = $config['base_url'] . 'media/';
 $config['assets'] = $config['base_url'] . 'assets/';
 
