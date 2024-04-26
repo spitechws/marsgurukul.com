@@ -65,6 +65,7 @@ const UPLOAD_SINGLE_PDF = [
     'fees_structure' => 'Fees Structure (.pdf)',
     'prospectus' => 'Prospectus (.pdf)',
     'ssr' => 'SSR (.pdf)',
+    'academic_calendar' => 'Academic Calendar (.pdf)',
 ];
 
 

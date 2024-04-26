@@ -56,11 +56,12 @@ class Uploads_model extends MY_Model
         $prospectus = fileUpload('prospectus', 'site_settings');
         $fees_structure = fileUpload('fees_structure', 'site_settings');
         $ssr = fileUpload('ssr', 'site_settings');
-
+        $academic_calendar = fileUpload('academic_calendar', 'site_settings');
         $aInput = array(
             "ssr" => $ssr['file'],
             "prospectus" => $prospectus['file'],
             "fees_structure" => $fees_structure['file'],
+            "academic_calendar" => $academic_calendar['file'],
         );
         foreach ($aInput as $key => $value) {
             $aWhere = ["name" => $key];
