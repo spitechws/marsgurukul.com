@@ -51,23 +51,59 @@
     <script type="text/javascript" src="<?php echo siteAsset('engine1/jquery.js') ?>"></script>
 
 </head>
-<div id="side-quick-links">
-    <ul>
-        <li class="call">
-            <div class="content">
-                <a href="#"><i class="bi bi-telephone-fill text-white"></i></a>
-                <p><a href="tel:+91 8184071000" class="National_Enquiry_Number text-white">+91 8184071000</a></p>
-            </div>
-        </li>
+<!-- The social media icon bar -->
+<div class="icon-bar" style="z-index:100;">
+    <a target="_blank" href="<?php echo config_item('facebook') ?>" class="facebook"><i class="fa fa-facebook"></i></a>
+    <a target="_blank" href="https://api.whatsapp.com/send?phone=%208184071000&text=Hello,%20I%20have%20a%20question%20about" class="whatsapp"><i class="fa fa-whatsapp"></i></a>
+    <a target="_blank" href="<?php echo config_item('instragram'); ?>" class="instagram"><i class="fa-brands fa-instagram"></i></a>
 
-        <li class="watsapp">
-            <div class="content">
-                <a href="javascript:void(0)" rel="nofollow"><i class="bi bi-whatsapp text-white" aria-hidden="true"></i></a>
-                <h6>Chat Now</h6>
-                <p><a href="https://wa.me/8184071000" target="_blank" class="National_Enquiry_Whatsapp text-white">+91 8184071000</a></p>
-            </div>
-        </li>
-    </ul>
+    <a target="_blank" href="<?php echo config_item('youtube'); ?>" class="youtube"><i class="fa fa-youtube"></i></a>
 </div>
+<style>
+    /* Fixed/sticky icon bar (vertically aligned 50% from the top of the screen) */
+    .icon-bar {
+        position: fixed;
+        top: 50%;
+        -webkit-transform: translateY(-50%);
+        -ms-transform: translateY(-50%);
+        transform: translateY(-50%);
+    }
+
+    /* Style the icon bar links */
+    .icon-bar a {
+        display: block;
+        text-align: center;
+        padding: 16px;
+        transition: all 0.3s ease;
+        color: white;
+        font-size: 20px;
+    }
+
+    /* Style the social media icons with color, if you want */
+    .icon-bar a:hover {
+        background-color: #000;
+    }
+
+    .facebook {
+        background: #3B5998;
+        color: white;
+    }
+
+    .whatsapp {
+        background: #25D366;
+        color: white;
+    }
+
+    .instagram {
+        background: #C13584;
+        color: white;
+    }
+
+
+    .youtube {
+        background: #bb0000;
+        color: white;
+    }
+</style>
 
 <body class="body__wrapper">

@@ -81,6 +81,8 @@ class Home extends Base_Controller
 
             case "director":
                 break;
+            case "student-zone":
+                break;
             case "disclosure":
                 break;
             case "academic-staff":

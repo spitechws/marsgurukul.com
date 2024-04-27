@@ -94,10 +94,10 @@
                             <div class="aboutarea__list__2">
                                 <ul>
                                     <li>
-                                        <a class="text-white" href="tel:8184071000" style="font-family: math;"> <i class="bi bi-telephone-fill"></i>+91-8184071000</a>
+                                        <a class="text-white" href="tel:<?php echo config_item('site_contact'); ?>" style="font-family: math;"> <i class="bi bi-telephone-fill"></i><?php echo config_item('site_contact'); ?></a>
                                     </li>
                                     <li>
-                                        <a class="text-white" href="mailto:info@marsgurukul.com"><i class="bi bi-envelope"></i> info@marsgurukul.com</a>
+                                        <a class="text-white" href="mailto:<?php echo config_item('site_email'); ?>"><i class="bi bi-envelope"></i> <?php echo config_item('site_email'); ?></a>
                                     </li>
 
                                 </ul>
@@ -199,6 +199,42 @@ foreach ($css as $link) {
             }
         })
     })
+</script>
+<script>
+    var url = 'https://wati-integration-service.clare.ai/ShopifyWidget/shopifyWidget.js?95951';
+    var s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.async = true;
+    s.src = url;
+    var options = {
+        "enabled": true,
+        "chatButtonSetting": {
+            "backgroundColor": "#4dc247",
+            "ctaText": "",
+            "borderRadius": "25",
+            "marginLeft": "0",
+            "marginBottom": "20",
+            "marginRight": "10",
+            "position": "right"
+        },
+        "brandSetting": {
+            "brandName": "Welcome To Gurukul International School",
+            "brandSubTitle": "Typically replies within a day",
+            "brandImg": "view-source:https://spitech.in/media/favicon.png",
+            "welcomeText": "Hi there!\nHow can I help you?",
+            "messageText": "Hello, I have a question about",
+            "backgroundColor": " #502900",
+            "ctaText": "Start Chat",
+            "borderRadius": "25",
+            "autoShow": false,
+            "phoneNumber": " 8184071000"
+        }
+    };
+    s.onload = function() {
+        CreateWhatsappChatWidget(options);
+    };
+    var x = document.getElementsByTagName('script')[0];
+    x.parentNode.insertBefore(s, x);
 </script>
 </body>
 
