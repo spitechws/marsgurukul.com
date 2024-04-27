@@ -1,21 +1,18 @@
 <!-- topbar__section__start -->
 <div class="topbararea topbararea--2">
     <div class="">
-        <div class="top-nav">
-            <ul>
-                <li><a href="<?php echo base_url() ?>"><i class="fa-solid fa-house"></i> Home</a></li>
-                <li><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
-                <li><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
-                <li><a style="font-family: math;" href="#" class="whats"><i class="fa-solid fa-location-dot"></i> <?php echo config_item('site_address'); ?></a></li>
-                <li><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
-                <li><a href="<?php echo mediaDownloadURL(config_item('prospectus'), 'site_settings') ?> " target="_blank" class="primary">Prospectus Download</a></li>
-                <li><a href="<?php echo base_url('online-admission') ?>" class="apply text-white">Apply Online</a></li>
-                <li>
-                    <a href="<?php echo config_item('instragram'); ?>"> <i class="fa-brands fa-instagram"></i></a></a>
-                </li>
-                <li>
-                    <a href="<?php echo config_item('facebook'); ?>"><i class="fa-brands fa-facebook"></i></a>
-                </li>
+        <div class="top-nav ">
+            <ul class="">
+
+                <li class=""><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
+                <li class=""><a href="<?php echo base_url('student-zone') ?>" class="disclosure"> Student Zone</a></li>
+
+                <li class=""><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
+                <li class=""><a style="font-family: math;" href="#" class="whats"><i class="fa-solid fa-location-dot"></i> <?php echo config_item('site_address'); ?></a></li>
+                <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
+
+                <li class=""><a href="<?php echo base_url('online-admission') ?>" class="disclosure"> Apply Online</a></li>
+                <li class=""><a href="<?php echo mediaDownloadURL(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
             </ul>
         </div>
     </div>
@@ -70,13 +67,13 @@
                                         <i class="icofont-rounded-down"></i>
                                     </a>
                                     <ul class="headerarea__submenu">
-                                        <li><a href="<?php echo base_url('online-admission') ?>">Online Admission Form</a></li>
-                                        <li><a href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
-                                        <li><a href="<?php echo base_url('fees') ?>">Fees</a></li>
-                                        <li><a href="<?php echo base_url('mess-fees') ?>">Mess fee</a></li>
-                                        <li><a href="<?php echo mediaDownloadURL(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
-                                        <li><a href="<?php echo base_url('tc') ?>">TC</a></li>
-                                        <li><a href="<?php echo base_url('download') ?>">Download</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('online-admission') ?>">Online Admission Form</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaDownloadURL(config_item('fees_structure'), 'site_settings') ?>">Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaDownloadURL(config_item('mess_fees'), 'site_settings') ?>">Mess Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaDownloadURL(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('tc') ?>">TC</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('download') ?>">Download</a></li>
                                     </ul>
                                 </li>
 
@@ -97,10 +94,10 @@
                                 </li>
 
                                 <li class="headerarea__has__dropdown">
-                                    <a class="headerarea__has__dropdown" href="<?php echo base_url('contact') ?>">Contact Us
+                                    <a class="headerarea__has__dropdown" href="<?php echo base_url('contact') ?>">Contact
                                         <i class="icofont-rounded-down"></i></a>
                                     <ul class="headerarea__submenu">
-                                        <li><a href="<?php echo base_url('location') ?>">Location Map</a></li>
+                                        <li><a href="<?php echo base_url('contact') ?>">Contact Us</a></li>
                                         <li><a href="<?php echo base_url('career') ?>">Careers@GIS</a></li>
                                     </ul>
 

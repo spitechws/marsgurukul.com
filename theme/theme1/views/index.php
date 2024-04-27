@@ -1,14 +1,17 @@
  <?php require_once('header.php') ?>
  <?php require_once('menu.php') ?>
  <?php require_once('slider.php') ?>
+ <?php require_once('popup.php') ?>
 
- <!-- <div id="popup-card">
+ <div id="popup-card">
      <div id="popup-content">
-         <img src=" <?php echo siteAsset('img/about.jpg') ?>" style="width: 500px;" alt="Popup Image">
+         <img src="<?php echo siteAsset('popup.jpg') ?>" style="width: 500px;" alt="Popup Image">
          <div id="close-btn">
              <i class=" fa-solid fa-xmark"></i>
          </div>
-     </div> -->
+     </div>
+ </div>
+
 
  </div>
  <main class="main_wrapper overflow-hidden">
