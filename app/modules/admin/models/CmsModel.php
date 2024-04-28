@@ -13,11 +13,6 @@ class CmsModel extends MY_Model
         $response = array('is_error' => '0', 'class' => 'text-success', 'msg' => '');
         $editId = $this->input->post('cms_id');
         $this->form_validation->set_rules('page_title', 'Page Title', "required|valid_unique[cms,page_title,cms_id,$editId]");
-
-        $this->form_validation->set_rules('meta_description', 'Meta Description', 'required');
-        $this->form_validation->set_rules('meta_keywords', 'Meta Keywords', 'required');
-        $this->form_validation->set_rules('meta_robots', 'Meta Robots', 'required');
-
         if ($this->form_validation->run())
         {
             $menu = $this->input->post('menu', true);
