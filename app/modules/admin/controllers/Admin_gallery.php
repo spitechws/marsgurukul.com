@@ -57,7 +57,7 @@ class Admin_gallery extends Admin_Controller
                 set_message($response['msg'], 'e');
             }
         }
-        $data['aGallery'] = $aContentInfo;
+        $data['aContentInfo'] = $aContentInfo;
         $data['moduleUrl'] = $this->getModuleUrl();
         $data['title'] = "Add Image : " . $aContentInfo->title;
         $data['breadcrumb'] = [$this->getModuleUrl() => self::TITLE, '' => 'Add Images to Gallery'];

@@ -77,20 +77,8 @@
                                     </ul>
                                 </li>
 
-                                <li class="headerarea__has__dropdown">
-                                    <a class="headerarea__has__dropdown" href="#">Gallery
-                                        <i class="icofont-rounded-down"></i></a>
-                                    <ul class="headerarea__submenu">
-                                        <?php
-                                        if (!empty($aGalleryMenu)) {
-                                            foreach ($aGalleryMenu as $row) {
-                                        ?>
-                                                <li><a href="<?php echo base_url('gallery?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
-                                        <?php
-                                            }
-                                        }
-                                        ?>
-                                    </ul>
+                                <li class="mega__menu position-static">
+                                    <a class="headerarea__has__dropdown" href="<?php echo base_url('gallery')?>">Gallery</a>                                    
                                 </li>
 
                                 <li class="headerarea__has__dropdown">

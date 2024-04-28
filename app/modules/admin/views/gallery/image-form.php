@@ -1,56 +1,45 @@
-<div class="row">
-    <div>
-        <div class="card">
-            <div class="card-header">Gallery : <?php echo $aContentInfo->title; ?></div>
-            <div class="card-body">
+<?php
+formOpen('form1', ['parent_id' => $aContentInfo->id]);
+?>
+<div class="card">
+    <div class="card-header">Gallery Images for Gallery : <?php echo $aContentInfo->title; ?></div>
+    <div class="card-body">
+        <div class="row form-group">
+            <div class="col-md-2">
                 <?php
-                formOpen('form1', ['parent_id' => $aGallery->id]);
+                $field = 'title';
+                echo form_label('Image Title', $field, ['class' => 'form-label'], true);
                 ?>
-
-                <div class="row">
-                    <div class="col-md-4">
-                        <?php
-                        $field = 'title';
-                        echo form_label('Image Title', $field, ['class' => 'form-label'], true);
-                        ?>
-                    </div>
-
-
-                    <div class="col-md-8">
-                        <?php
-                        $extra = ["validate" => "Required", "class" => "form-control"];
-                        $title = formValue($field, $aContentInfo);
-                        echo form_input($field, $title, $extra);
-                        formError($field);
-                        ?>
-                    </div>
-                </div>
             </div>
-
-            <div class="row">
-                <div class="col-md-4">
-                    <?php
-                    $field_name = 'image';
-                    echo form_label('Image', $field_name, ['class' => 'form-label'], true);
-                    ?>
-                </div>
-
-
-                <div class="col-md-8">
-                    <?php formImage($field_name, $aContentInfo, 'content'); ?>
-                </div>
-
+            <div class="col-md-8">
+                <?php
+                $extra = ["validate" => "Required", "class" => "form-control"];
+                $title = formValue($field, $aContentInfo);
+                echo form_input($field, $title, $extra);
+                formError($field);
+                ?>
             </div>
+        </div>
 
-            <div class="col-md-8 mt-3 p-3 offset-md-4">
-                <?php formButton(BUTTON_SAVE) ?>
-                &nbsp;&nbsp;&nbsp;
-                <?php formButton(BUTTON_CANCEL) ?>
+        <div class="row form-group">
+            <div class="col-md-2">
+                <?php
+                $field_name = 'image';
+                echo form_label('Image', $field_name, ['class' => 'form-label'], true);
+                ?>
             </div>
+            <div class="col-md-8">
+                <?php formImage($field_name, $aContentInfo, 'content'); ?>
+            </div>
+        </div>
 
-
-            <?php formClose(); ?>
+    </div>
+    <div class="card-footer">
+        <div class="offset-md-2">
+            <?php formButton(BUTTON_SAVE) ?>
+            &nbsp;&nbsp;&nbsp;
+            <?php formButton(BUTTON_CANCEL) ?>
         </div>
     </div>
 </div>
-</div><!--/.row-->
+<?php formClose(); ?>
