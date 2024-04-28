@@ -21,12 +21,10 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <?php
-                                $field_name = 'title';
+                                $field_name = 'date';
                                 echo form_label('Date', $field_name, ['class' => 'form-label'], true);
                                 ?>
                             </div>
-
-
                             <div class="col-md-10">
                                 <?php
                                 $title = formValue($field_name, $aContentInfo);

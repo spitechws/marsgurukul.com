@@ -43,6 +43,7 @@
                                         <i class="icofont-rounded-down"></i>
                                     </a>
                                     <ul class="headerarea__submenu">
+                                        <li><a href="<?php echo base_url('about-us') ?>">About MARS Gurukul</a></li>
                                         <li><a href="<?php echo base_url('director') ?>">Meet Our Directors</a></li>
                                         <li><a href="<?php echo base_url('achievements') ?>">Achievements</a></li>
                                         <li><a href="<?php echo base_url('academic-staff') ?>">Academic Staff</a></li>
@@ -78,7 +79,7 @@
                                 </li>
 
                                 <li class="mega__menu position-static">
-                                    <a class="headerarea__has__dropdown" href="<?php echo base_url('gallery')?>">Gallery</a>                                    
+                                    <a class="headerarea__has__dropdown" href="<?php echo base_url('gallery') ?>">Gallery</a>
                                 </li>
 
                                 <li class="headerarea__has__dropdown">

@@ -9,7 +9,7 @@
                             <h3>About us</h3>
                         </div>
                         <div class="footerarea__content">
-                            <p>Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. <a href="#">Read More</a></p>
+                            <p>Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. <a href="<?php echo base_url('about-us') ?>">Read More</a></p>
                         </div>
                         <div class="footerarea__icon footerarea__icon__2" style="text-align:start;">
                             <ul>
@@ -27,10 +27,8 @@
                                 <?php
                                 }
                                 ?>
-
                             </ul>
                         </div>
-
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6" data-aos="fade-up">
@@ -41,20 +39,20 @@
                         <div class="footerarea__list">
                             <ul>
                                 <li>
-                                    <a class="text-white" href="">Home</a>
+                                    <a href="<?php echo base_url() ?>">Home</a>
                                 </li>
 
                                 <li>
-                                    <a class="text-white" href="<?php echo base_url('academic-staff') ?>">Academics</a>
+                                    <a href="<?php echo base_url('academic-staff') ?>">Academics</a>
                                 </li>
                                 <li>
-                                    <a class="text-white" href="<?php echo base_url('gallery') ?>">Gallery</a>
+                                    <a href="<?php echo base_url('gallery') ?>">Gallery</a>
                                 </li>
                                 <li>
-                                    <a class="text-white" href="<?php echo base_url('career') ?>">career</a>
+                                    <a href="<?php echo base_url('career') ?>">Career</a>
                                 </li>
                                 <li>
-                                    <a class="text-white" href="<?php echo base_url('contact') ?>">Contact Us</a>
+                                    <a href="<?php echo base_url('contact') ?>">Contact Us</a>
                                 </li>
                             </ul>
                         </div>
@@ -67,20 +65,18 @@
                         </div>
                         <div class="footerarea__list">
                             <ul>
-
-
                                 <li>
-                                    <a class="text-white" href="<?php echo base_url('directors') ?> ">Meet Our Directors</a>
+                                    <a href="<?php echo base_url('directors') ?> ">Meet Our Directors</a>
                                 </li>
                                 <li>
-                                    <a class="text-white" href="<?php echo base_url('achievements') ?>">Achievements</a>
+                                    <a href="<?php echo base_url('achievements') ?>">Achievements</a>
                                 </li>
 
                                 <li>
-                                    <a class="text-white" href="<?php echo base_url('fees') ?>">Fees</a>
+                                    <a href="<?php echo base_url('fees') ?>">Fees</a>
                                 </li>
-                                <li><a class="text-white" href="<?php echo base_url('privacy-policy') ?>">Privacy Policy</a></li>
-                                <li> <a class="text-white" href="<?php echo base_url('terms-condition') ?>">Terms & Condition</a></li>
+                                <li><a href="<?php echo base_url('privacy-policy') ?>">Privacy Policy</a></li>
+                                <li> <a href="<?php echo base_url('terms-condition') ?>">Terms & Condition</a></li>
                             </ul>
                         </div>
                     </div>
