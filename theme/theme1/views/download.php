@@ -32,15 +32,13 @@
                 </thead>
                 <tbody>
                     <?php
-
                     $i = 1;
-                    debug($aDownload);
                     foreach ($aDownload as $row) {
                     ?>
                         <tr>
                             <td><?php echo $i++; ?>.</td>
                             <td><?php echo $row->title ?></td>
-                            <td> <a href="<?php echo mediaUrl($row->image) ?>">Download</a>
+                            <td> <a target="_blank" href="<?php echo mediaUrl($row->image) ?>">View/Download</a>
                             </td>
                         </tr>
                     <?php } ?>
