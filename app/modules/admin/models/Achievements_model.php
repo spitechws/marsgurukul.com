@@ -8,7 +8,7 @@ class Achievements_model extends Content_model
         $this->form_validation->set_rules('title', 'Title', "required");
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
-            $long_content = $this->input->post('long_content');
+            $short_content = $this->input->post('short_content');
             $date = $this->input->post('date');
 
             $image = fileUpload('image');
@@ -18,7 +18,7 @@ class Achievements_model extends Content_model
                 "title " => $title,
                 "image" => $image,
                 "date " => date('Y-m-d', strtotime($date)),
-                "long_content " => $long_content,
+                "short_content " => $short_content,
             );
             $lastId = $this->saveContent($aInput);
             $this->response['msg'] = $lastId;

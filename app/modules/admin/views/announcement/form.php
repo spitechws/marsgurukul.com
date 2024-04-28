@@ -14,12 +14,12 @@ echo form_hidden('id', $edit_id);
         <?php
         showMessage();
         ?>
-        <div class="row mb-3">
+          <div class="row form-group">
             <?php
             $field_name = 'date';
             echo form_label('Announcement Date', $field_name, ['class' => CONTROL_LABEL], true);
             ?>
-            <div class="col-md-10">
+            <div class="col-md-8">
                 <?php
                 $title = formValue($field_name, $aContentInfo);
                 $extra = ["validate" => "Required", "class" => "form-control", 'type' => 'date'];
@@ -39,31 +39,29 @@ echo form_hidden('id', $edit_id);
                 ?>
             </div>
         </div>
-        <div class="row mb-3">
-            <div class="col-md-2">
-                <?php
-                $field_name = 'short_content';
-                echo form_label('Announcement', $field_name, ['class' => 'form-label'], true);
-                ?>
-            </div>
 
-            <div class="col-md-10">
+        <div class="row form-group">
+            <?php
+            $field = 'title';
+            echo form_label('Title', $field, ['class' => CONTROL_LABEL], true);
+            ?>
+            <div class="col-md-8">
                 <?php
                 $extra = ["validate" => "Required", "class" => "form-control"];
-                $value = formValue($field_name, $aContentInfo);
-                echo form_textarea($field_name, $value, $extra);
-                formError($field_name);
+                $title = formValue($field, $aContentInfo);
+                echo form_input($field, $title, $extra);
+                formError($field);
                 ?>
-
             </div>
         </div>
 
-        <div class="mb-3 mb-3">
-            <div class="col-md-6 offset-md-2">
-                <?php formButton(BUTTON_SAVE) ?>
-                &nbsp;&nbsp;&nbsp;
-                <?php formButton(BUTTON_CANCEL) ?>
-            </div>
+
+    </div>
+    <div class="card-body">
+        <div class="offset-md-2">
+            <?php formButton(BUTTON_SAVE) ?>
+            &nbsp;&nbsp;&nbsp;
+            <?php formButton(BUTTON_CANCEL) ?>
         </div>
     </div>
 </div>

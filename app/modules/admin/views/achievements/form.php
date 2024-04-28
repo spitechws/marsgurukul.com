@@ -1,98 +1,89 @@
-<div class="row">
-    <div>
-        <div class="card">
-            <div class="card-header"><?php echo $title; ?> : Manage</div>
-            <div class="card-body">
-                <?php
-                $edit_id = 0;
-                if (isset($aContentInfo->id)) {
-                    $edit_id = $aContentInfo->id;
-                }
-                formOpen('form1', ['id' => $edit_id]);
-                showMessage();
-                ?>
-
-
-                <div class="form-group">
-                    <?php
-                    $field = 'image';
-                    echo form_label('Image', $field, ['class' => CONTROL_LABEL], true);
-                    ?>
-                    <div class="col-md-8">
-                        <?php formImage($field, $aContentInfo, 'content'); ?>
-                    </div>
-                </div>
-
-
-
-                <div class="form-group">
-                    <?php
-                    $field = 'title';
-                    echo form_label('Title', $field, ['class' => CONTROL_LABEL], true);
-                    ?>
-                    <div class="col-md-8">
-                        <?php
-                        $extra = ["validate" => "Required", "class" => "form-control"];
-                        $title = formValue($field, $aContentInfo);
-                        echo form_input($field, $title, $extra);
-                        formError($field);
-                        ?>
-                    </div>
-                </div>
-
-                <div class="row mb-3">
-                    <?php
-                    $field_name = 'date';
-                    echo form_label('Acievement Date', $field_name, ['class' => CONTROL_LABEL], true);
-                    ?>
-                    <div class="col-md-10">
-                        <?php
-                        $title = formValue($field_name, $aContentInfo);
-                        $extra = ["validate" => "Required", "class" => "form-control", 'type' => 'date'];
-                        $data = array(
-                            'name'        => $field_name,
-                            'id'          => $field_name,
-                            'type'        => 'date',
-                            'value'       => $title,
-                            'required'    => 'required',
-                            'placeholder' => 'YYYY-MM-DD',
-                            'class'       => 'form-control',
-                            'validate'    => 'Required',
-                            'style'       => 'width:200px;'
-                        );
-                        echo form_input($data);
-                        formError($field_name);
-                        ?>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <?php
-                    $field = 'long_content';
-                    echo form_label('Description', $field, ['class' => CONTROL_LABEL], true);
-                    ?>
-                    <div class="col-md-9">
-                        <?php
-                        $field = 'long_content';
-                        $extra = ["validate" => "", "class" => "form-control"];
-                        $value = formValue($field, $aContentInfo);
-                        echo form_textarea($field, $value, $extra);
-                        formError($field);
-                        full_ckeditor('long_content');
-                        ?>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <div class="col-md-6 col-md-offset-3">
-                        <?php formButton(BUTTON_SAVE) ?>
-                        &nbsp;&nbsp;&nbsp;
-                        <?php formButton(BUTTON_CANCEL) ?>
-                    </div>
-                </div>
-
-                <?php formClose(); ?>
+<div class="card">
+    <div class="card-header"><?php echo $title; ?> : Manage</div>
+    <div class="card-body">
+        <?php
+        $edit_id = 0;
+        if (isset($aContentInfo->id)) {
+            $edit_id = $aContentInfo->id;
+        }
+        formOpen('form1', ['id' => $edit_id]);
+        showMessage();
+        ?>
+        <div class="form-group">
+            <?php
+            $field = 'image';
+            echo form_label('Image', $field, ['class' => CONTROL_LABEL], true);
+            ?>
+            <div class="col-md-8">
+                <?php formImage($field, $aContentInfo, 'content'); ?>
             </div>
         </div>
+
+        <div class="form-group">
+            <?php
+            $field = 'title';
+            echo form_label('Title', $field, ['class' => CONTROL_LABEL], true);
+            ?>
+            <div class="col-md-8">
+                <?php
+                $extra = ["validate" => "Required", "class" => "form-control"];
+                $title = formValue($field, $aContentInfo);
+                echo form_input($field, $title, $extra);
+                formError($field);
+                ?>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <?php
+            $field_name = 'date';
+            echo form_label('Achievement Date', $field_name, ['class' => CONTROL_LABEL], true);
+            ?>
+            <div class="col-md-10">
+                <?php
+                $title = formValue($field_name, $aContentInfo);
+                $extra = ["validate" => "Required", "class" => "form-control", 'type' => 'date'];
+                $data = array(
+                    'name'        => $field_name,
+                    'id'          => $field_name,
+                    'type'        => 'date',
+                    'value'       => $title,
+                    'required'    => 'required',
+                    'placeholder' => 'YYYY-MM-DD',
+                    'class'       => 'form-control',
+                    'validate'    => 'Required',
+                    'style'       => 'width:200px;'
+                );
+                echo form_input($data);
+                formError($field_name);
+                ?>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <?php
+            $field = 'short_content';
+            echo form_label('Description', $field, ['class' => CONTROL_LABEL], true);
+            ?>
+            <div class="col-md-9">
+                <?php
+                $extra = ["validate" => "", "class" => "form-control"];
+                $value = formValue($field, $aContentInfo);
+                echo form_textarea($field, $value, $extra);
+                formError($field);
+                full_ckeditor('short_content');
+                ?>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-6 col-md-offset-3">
+                <?php formButton(BUTTON_SAVE) ?>
+                &nbsp;&nbsp;&nbsp;
+                <?php formButton(BUTTON_CANCEL) ?>
+            </div>
+        </div>
+
+        <?php formClose(); ?>
     </div>
-</div><!--/.row-->
+</div>
