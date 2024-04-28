@@ -297,9 +297,9 @@
                                  <div class="info-1">
                                      <div class="date text-start">
                                          <h6>
-                                             <?php echo date('d-m-Y', strtotime($row->edited_date)) ?>
+                                             <?php echo date('d-m-Y', strtotime($row->date)) ?>
                                              <?php
-                                                if (date('m-Y') == date('m-Y', strtotime($row->edited_date))) {
+                                                if (date('m-Y') == date('m-Y', strtotime($row->date))) {
                                                 ?>
                                                  <span class="text-danger" style="font-style: italic">New</span>
                                              <?php
@@ -329,7 +329,7 @@
                                  <div class="info-1">
                                      <div class="date text-start">
                                          <h6>
-                                             <?php echo date('d-m-Y', strtotime($row->edited_date)) ?>
+                                             <?php echo date('d-m-Y', strtotime($row->date)) ?>
                                              <span class="text-danger" style="font-style: italic">New</span>
                                          </h6>
                                      </div>
@@ -355,9 +355,9 @@
                                  <div class="info-1">
                                      <div class="date text-start">
                                          <h6>
-                                             <?php echo date('d-m-Y', strtotime($row->edited_date)) ?>
+                                             <?php echo date('d-m-Y', strtotime($row->date)) ?>
                                              <?php
-                                                if (date('m-Y') == date('m-Y', strtotime($row->edited_date))) {
+                                                if (date('m-Y') == date('m-Y', strtotime($row->date))) {
                                                 ?>
                                                  <span class="text-danger" style="font-style: italic">New</span>
                                              <?php

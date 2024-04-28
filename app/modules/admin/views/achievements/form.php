@@ -40,6 +40,32 @@
                     </div>
                 </div>
 
+                <div class="row mb-3">
+                    <?php
+                    $field_name = 'date';
+                    echo form_label('Acievement Date', $field_name, ['class' => CONTROL_LABEL], true);
+                    ?>
+                    <div class="col-md-10">
+                        <?php
+                        $title = formValue($field_name, $aContentInfo);
+                        $extra = ["validate" => "Required", "class" => "form-control", 'type' => 'date'];
+                        $data = array(
+                            'name'        => $field_name,
+                            'id'          => $field_name,
+                            'type'        => 'date',
+                            'value'       => $title,
+                            'required'    => 'required',
+                            'placeholder' => 'YYYY-MM-DD',
+                            'class'       => 'form-control',
+                            'validate'    => 'Required',
+                            'style'       => 'width:200px;'
+                        );
+                        echo form_input($data);
+                        formError($field_name);
+                        ?>
+                    </div>
+                </div>
+
                 <div class="form-group">
                     <?php
                     $field = 'long_content';

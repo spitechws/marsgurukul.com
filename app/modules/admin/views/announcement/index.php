@@ -11,24 +11,22 @@
                             <thead>
                                 <tr>
                                     <th width="5%">#</th>
-                                    <th width="10%">Date</th>
                                     <th width="*">Announcement</th>
+                                    <th width="10%">Date</th>
                                     <th width="15%">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php
                                 $columns = 4;
-                                if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows))
-                                {
+                                if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)) {
                                     $i = getGridSN();
-                                    foreach ($aGrid->rows as $row)
-                                    {
+                                    foreach ($aGrid->rows as $row) {
                                 ?>
                                         <tr>
                                             <td><?php echo $i ?></td>
                                             <td><?php echo $row->title ?></td>
-                                            <td><?php echo $row->short_content ?></td>
+                                            <td><?php echo configDate($row->date) ?></td>
                                             <td class="text-center">
                                                 <?php formButton(BUTTON_EDIT, $moduleUrl . 'add/' . $row->id); ?>
                                                 <?php formButton(BUTTON_DELETE, $moduleUrl . 'delete/' . $row->id); ?>
@@ -37,9 +35,7 @@
                                     <?php
                                         $i++;
                                     }
-                                }
-                                else
-                                {
+                                } else {
                                     ?>
                                     <tr>
                                         <td colspan="<?php echo $columns ?>" class="text-center">No Records Found</td>
@@ -50,8 +46,7 @@
                             </tbody>
                         </table>
                         <?php
-                        if (isset($aGrid->pages))
-                        {
+                        if (isset($aGrid->pages)) {
                             echo $aGrid->pages;
                         }
                         ?>

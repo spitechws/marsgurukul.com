@@ -9,14 +9,16 @@ class Achievements_model extends Content_model
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
             $long_content = $this->input->post('long_content');
+            $date = $this->input->post('date');
+
             $image = fileUpload('image');
             $image = $image['status'] ? $image['file'] : '';
 
             $aInput = array(
                 "title " => $title,
                 "image" => $image,
+                "date " => date('Y-m-d', strtotime($date)),
                 "long_content " => $long_content,
-
             );
             $lastId = $this->saveContent($aInput);
             $this->response['msg'] = $lastId;
