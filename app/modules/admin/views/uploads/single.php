@@ -14,10 +14,10 @@
     <table class="table table-bordered">
         <thead>
             <tr>
-                <td>PDF Name</td>
-                <td>Browse</td>
-                <td>Download</td>
-                <td class="<?php superAdminAccess() ?>">config</td>
+                <td width="*">PDF Name</td>
+                <td width="20%">Browse</td>
+                <td width="20%">Download</td>
+                <td width="20%" class="<?php superAdminAccess() ?>">config</td>
             </tr>
         </thead>
         <?php

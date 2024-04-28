@@ -64,11 +64,8 @@ const APP_SETTINGS = [
 const UPLOAD_SINGLE_PDF = [
     'fees_structure' => 'Fees Structure (.pdf)',
     'prospectus' => 'Prospectus (.pdf)',
-    'mess_fees' => 'Mess fees (.pdf)',
-    'academic_calendar' => 'Academic Calendar (.pdf)',
+    'mess_fees' => 'Mess fees (.pdf)',    
 ];
-
-
 
 // const CONSTACT_DESIGNATION = [
 //     '' => '-Select-',

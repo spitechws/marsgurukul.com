@@ -12,7 +12,22 @@
 
                     <li role="presentation" class="<?php get_active('cbse_mandatory', $action) ?>">
                         <a class="nav-link  <?php echo ($action === 'cbse_mandatory') ? 'active' : ''; ?>" href="<?php echo $url ?>=cbse_mandatory">CBSE Mandatory Disclosure</a>
-                    </li>                    
+                    </li>
+                    <li role="presentation" class="<?php get_active('examination', $action) ?>">
+                        <a class="nav-link  <?php echo ($action === 'examination') ? 'active' : ''; ?>" href="<?php echo $url ?>=examination">Examination</a>
+                    </li>
+
+                    <li role="presentation" class="<?php get_active('class_time_table', $action) ?>">
+                        <a class="nav-link  <?php echo ($action === 'class_time_table') ? 'active' : ''; ?>" href="<?php echo $url ?>=class_time_table">Class Time Table</a>
+                    </li>
+
+                    <li role="presentation" class="<?php get_active('assignment', $action) ?>">
+                        <a class="nav-link  <?php echo ($action === 'assignment') ? 'active' : ''; ?>" href="<?php echo $url ?>=assignment">Assignment</a>
+                    </li>
+
+                    <li role="presentation" class="<?php get_active('academic_calendar', $action) ?>">
+                        <a class="nav-link  <?php echo ($action === 'academic_calendar') ? 'active' : ''; ?>" href="<?php echo $url ?>=academic_calendar">Academic Calendar</a>
+                    </li>
 
                 </ul>
 

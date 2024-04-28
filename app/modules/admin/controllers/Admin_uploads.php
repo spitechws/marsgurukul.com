@@ -14,6 +14,10 @@ class Admin_uploads extends Admin_Controller
     {
         $allowedActions = [
             'cbse_mandatory' => 'multiple',
+            'examination' => 'multiple',
+            'assignment' => 'multiple',
+            'class_time_table' => 'multiple',
+            'academic_calendar' => 'multiple',
             'general' => 'single',
         ];
 
