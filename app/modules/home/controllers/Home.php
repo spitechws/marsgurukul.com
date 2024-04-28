@@ -7,10 +7,8 @@ class Home extends Base_Controller
         parent::__construct();
         $this->load->model('HomeModel', 'oMainModel');
         $adminModels = [
-            'admin/Uploads_model',
-            'admin/Iqac_meetings_model',
-            'admin/Contact_model',
-            'admin/Department_model',
+            'admin/Uploads_model',           
+            'admin/Contact_model',           
             'admin/Gallery_model'
         ];
         $this->load->models($adminModels);
