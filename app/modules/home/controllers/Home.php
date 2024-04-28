@@ -84,6 +84,7 @@ class Home extends Base_Controller
             case "disclosure":
                 break;
             case "academic-staff":
+                $data['aTeacher'] = get_rows('contact');
                 break;
             case "admission-policy":
                 break;

@@ -10,7 +10,7 @@
                     </div>
                     <div class="breadcrumb__inner">
                         <ul>
-                            <li><a href="<?php echo base_url()?>">Home</a></li>
+                            <li><a href="<?php echo base_url() ?>">Home</a></li>
                             <li>Academic Staff</li>
                         </ul>
                     </div>
@@ -61,17 +61,22 @@
     <div class="col-md-12">
         <h2 class="mt-5 fs-3 text-center"> Head Of Department <span class="text-danger">(HOD's)</span></h2>
         <div class="row pt-4 justify-content-evenly">
-            
-        <div class="col-md-3 text-center">
-                <div class="card mx-auto" style="width: 10rem;">
-                    <img src="<?php echo siteAsset('img/babita.jpg') ?>" class="card-img-top" alt="...">
-                    <div class="card-body text-center">
-                        <h6 class="card-title">Anjali</h6>
-                        <p>Hindi</p>
+            <?php
+            $aHOD = get_rows('contact', ['designation' => 'hod']);
+            $i = 1;
+            foreach ($aHOD as $row) { ?>
+                <div class="col-md-3 text-center">
+                    <div class="card mx-auto" style="width: 10rem;">
+                        <?php showImage($row->photo, ['class' => 'card-img-top']) ?>
+                        <div class="card-body text-center">
+                            <h6 class="card-title"><?php echo $row->name; ?></h6>
+                            <p><?php echo $row->subject; ?></p>
+                        </div>
                     </div>
                 </div>
-            </div>
-
+            <?php
+            }
+            ?>
         </div>
     </div>
 </div>
@@ -81,26 +86,15 @@
 <div class="container mb-3">
     <h1 class="text-center pt-5 pb-2b text-danger fs-3">Teacher Details</h1>
     <div class="mb-3">
-        <label for="departmentSelect" class="form-label">Select Department:</label>
-        <select class="form-select" id="departmentSelect">
-            <option value="HINDI" selected>HINDI</option>
-            <option value="ENGLISH">ENGLISH</option>
-            <option value="MATHEMATICS">MATHEMATICS</option>
-            <option value="SANSKRIT">SANSKRIT</option>
-            <option value="SCIENCE">SCIENCE</option>
-            <option value="SOCIAL SCIENCE">SOCIAL SCIENCE</option>
-            <option value="COMPUTER SCIENCE">COMPUTER SCIENCE</option>
-            <option value="SPORTS">SPORTS</option>
-            <option value="HEALTH WELLNESS">HEALTH WELLNESS</option>
-            <option value="LIBRARY">LIBRARY</option>
-            <option value="COMMERCE">COMMERCE</option>
-            <option value="EXAM DEPARTMENT">EXAM DEPARTMENT</option>
-            <option value="ACADEMIC CHECKPOINT INCHARGES">ACADEMIC CHECKPOINT INCHARGES</option>
-            <option value="PERFORMING ARTS">PERFORMING ARTS</option>
-            <option value="PRE-PRIMARY TEACHER">PRE-PRIMARY TEACHER</option>
-            <option value="COORDINATOR">COORDINATOR</option>
-            <option value="CLUB ACTIVITY">CLUB ACTIVITY</option>
-        </select>
+        <label for="department" class="form-label">Select Department:</label>
+        <form id="form1">
+            <?php
+            $aOption = array_merge(['' => 'Select'], DEPARTMENT_LIST);
+            $value = isset($_GET['department']) ? $_GET['department'] : '';
+            $attribute = 'id="department" class="form-select" onchange="this.form.submit()"';
+            echo form_dropdown('department', $aOption, $value, $attribute);
+            ?>
+        </form>
     </div>
     <table class="table table-striped">
         <thead>
@@ -111,87 +105,26 @@
                 <th>Teacher Image</th>
             </tr>
         </thead>
-        <tbody id="teacherTableBody">
-            <!-- Teacher data will be dynamically added here -->
+        <tbody>
+            <?php
+            $department = isset($_GET['department']) ? $_GET['department'] : '';
+            $aTeacher = get_rows('contact', ['department' => $department, 'designation' => 'teacher']);
+            $i = 1;
+            foreach ($aTeacher as $row) { ?>
+                <tr>
+                    <td><?php echo $i++; ?></td>
+                    <td><?php echo $row->title ?></td>
+                    <td><?php echo $row->name ?></td>
+                    <td><?php showImage($row->photo, ['class' => 'teacher-photo']) ?></td>
+                </tr>
+            <?php
+            }
+            ?>
         </tbody>
     </table>
 </div>
 
-<script>
-    // Dummy data for each department
-    const teacherData = {
-        HINDI: [{
-                title: "Mrs.",
-                name: "Mona",
-                designation: "PGT",
-                image: "<?php siteAsset('image1.jpg') ?>"
-            },
-            {
-                title: "Mr.",
-                name: "Sumit",
-                designation: "TGT",
-                image: "image2.jpg"
-            }
-        ],
-        ENGLISH: [{
-                title: "Title 3",
-                name: "Name 3",
-                designation: "Designation 3",
-                image: "image3.jpg"
-            },
-            {
-                title: "Title 4",
-                name: "Name 4",
-                designation: "Designation 4",
-                image: "image4.jpg"
-            }
-        ],
-        MATHEMATICS: [{
-                title: "Title 5",
-                name: "Name 3",
-                designation: "Designation 3",
-                image: "image3.jpg"
-            },
-            {
-                title: "Title 6",
-                name: "Name 4",
-                designation: "Designation 4",
-                image: "image4.jpg"
-            }
-        ],
-        // Add dummy data for other departments similarly
-    };
 
-    const departmentSelect = document.getElementById("departmentSelect");
-    const teacherTableBody = document.getElementById("teacherTableBody");
-
-    // Function to update the table based on the selected department
-    function updateTable() {
-        const selectedDepartment = departmentSelect.value;
-        const teachers = teacherData[selectedDepartment];
-
-        // Clear existing table rows
-        teacherTableBody.innerHTML = "";
-
-        // Add new rows for the selected department
-        teachers.forEach((teacher) => {
-            const row = document.createElement("tr");
-            row.innerHTML = `
-          <td>${teacher.title}</td>
-          <td>${teacher.name}</td>
-          <td>${teacher.designation}</td>
-          <td><img src="${teacher.image}" alt="Teacher Image" width="50"></td>
-        `;
-            teacherTableBody.appendChild(row);
-        });
-    }
-
-    // Initial table update
-    updateTable();
-
-    // Event listener for department select change
-    departmentSelect.addEventListener("change", updateTable);
-</script>
 
 
 <?php include_once('footer.php') ?>
