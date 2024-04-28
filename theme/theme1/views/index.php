@@ -42,7 +42,7 @@
                          <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font>Prospectus</font> <span><a href=" <?php echo mediaDownloadURL(config_item('prospectus'), 'site_settings') ?>">Click here</a></span>
+                                 <font>Prospectus</font> <span><a href=" <?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>">Click here</a></span>
                              </h3>
                              <p>Click on the link above to find out more about Gurukul International School</p>
                          </div>
@@ -298,13 +298,7 @@
                                      <div class="date text-start">
                                          <h6>
                                              <?php echo date('d-m-Y', strtotime($row->date)) ?>
-                                             <?php
-                                                if (date('m-Y') == date('m-Y', strtotime($row->date))) {
-                                                ?>
-                                                 <span class="text-danger" style="font-style: italic">New</span>
-                                             <?php
-                                                }
-                                                ?>
+                                             <span class="text-danger" style="font-style: italic">New</span>
                                          </h6>
                                      </div>
                                      <div class="title text-start">
@@ -356,13 +350,7 @@
                                      <div class="date text-start">
                                          <h6>
                                              <?php echo date('d-m-Y', strtotime($row->date)) ?>
-                                             <?php
-                                                if (date('m-Y') == date('m-Y', strtotime($row->date))) {
-                                                ?>
-                                                 <span class="text-danger" style="font-style: italic">New</span>
-                                             <?php
-                                                }
-                                                ?>
+                                             <span class="text-danger" style="font-style: italic">New</span>
                                          </h6>
                                      </div>
                                      <div class="title text-start">

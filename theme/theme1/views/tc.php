@@ -40,7 +40,7 @@
                     <tr>
                         <td><?php echo $i++; ?>.</td>
                         <td><?php echo $row->title ?></td>
-                        <td> <a href="<?php echo mediaDownloadURL($row->image) ?>">Download</a>
+                        <td> <a href="<?php echo mediaUrl($row->image) ?>">Download</a>
                         </td>
                     </tr>
                 <?php } ?>

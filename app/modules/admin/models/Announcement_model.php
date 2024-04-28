@@ -14,6 +14,7 @@ class Announcement_model extends Content_model
             $long_content = $this->input->post('long_content');
             $short_content = $this->input->post('short_content');
             $date = $this->input->post('date');
+            
             $image = fileUpload('image', 'content');
             $image = $image['status'] ? $image['file'] : '';
 

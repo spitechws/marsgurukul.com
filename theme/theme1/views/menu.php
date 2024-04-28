@@ -12,7 +12,7 @@
                 <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
 
                 <li class=""><a href="<?php echo base_url('online-admission') ?>" class="disclosure"> Apply Online</a></li>
-                <li class=""><a href="<?php echo mediaDownloadURL(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
+                <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
             </ul>
         </div>
     </div>
@@ -70,9 +70,9 @@
                                     <ul class="headerarea__submenu">
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('online-admission') ?>">Online Admission Form</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo mediaDownloadURL(config_item('fees_structure'), 'site_settings') ?>">Fees</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo mediaDownloadURL(config_item('mess_fees'), 'site_settings') ?>">Mess Fees</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo mediaDownloadURL(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('fees_structure'), 'site_settings') ?>">Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('mess_fees'), 'site_settings') ?>">Mess Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('tc') ?>">TC</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('download') ?>">Download</a></li>
                                     </ul>
