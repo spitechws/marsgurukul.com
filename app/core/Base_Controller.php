@@ -35,7 +35,7 @@ abstract class Base_Controller extends CI_Controller
     {
         $cms = get_row('cms', array('page_name' => $page_name));
         $data['cms'] = $cms;
-        $data['menu'] = $cms->menu;       
+        $data['menu'] = $cms->menu;
         $data['aFacilities'] = $this->oMainModel->module(MODULE_FACILITIES)->all();
         return $data;
     }

@@ -11,12 +11,12 @@ class Events_model extends Content_model
             $title = $this->input->post('title');
             $short_content = $this->input->post('short_content');
             $date = $this->input->post('date');
-            $aInput = array(
+            $aInput = [
                 "title " => $title,
-                "date " => date('Y-m-d',strtotime($date)),
+                "date " => date('Y-m-d', strtotime($date)),
                 "slug " => slug($title),
-                "short_content " => $short_content,
-            );
+                "short_content " => $short_content
+            ];
             $lastId = $this->saveContent($aInput);
             $this->response['msg'] = $lastId;
             $this->response['is_error'] = 0;

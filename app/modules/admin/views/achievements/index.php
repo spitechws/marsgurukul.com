@@ -11,10 +11,8 @@
                             <thead>
                                 <tr>
                                     <th width="5%">#</th>
-                                    <th width="5%">Image</th>
-                                    <th width="25%">Title</th>
-                                    <th width="*">Long Content</th>
-                                    <th width="15%">Updated On</th>
+                                    <th width="*">Title</th>
+                                    <th width="10%">Date</th>
                                     <th width="15%">Action</th>
                                 </tr>
                             </thead>
@@ -27,15 +25,8 @@
                                 ?>
                                         <tr>
                                             <td><?php echo $i ?></td>
-                                            <td>
-                                                <?php
-                                                $attribute = array('width' => '50', 'height' => '50');
-                                                showImage($row->image, $attribute);
-                                                ?>
-                                            </td>
                                             <td><?php echo $row->title ?></td>
-                                            <td><?php echo $row->$long_content ?></td>
-                                            <td><?php echo configDatetime($row->edited_date) ?></td>
+                                            <td><?php echo configDate($row->date) ?></td>
                                             <td class="text-center">
                                                 <?php formButton(BUTTON_EDIT, $moduleUrl . 'add/' . $row->id); ?>
                                                 <?php formButton(BUTTON_DELETE, $moduleUrl . 'delete/' . $row->id); ?>

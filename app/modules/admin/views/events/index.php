@@ -8,10 +8,9 @@
                 <table class="table table-bordered table-responsive ">
                     <thead>
                         <tr>
-                            <th width="5%">#</th>                          
-                            <th width="25%">Title</th>
-                            <th width="*">Description</th>
-                            <th width="15%">Updated On</th>
+                            <th width="5%">#</th>
+                            <th width="*">Title</th>
+                            <th width="10%">Date</th>
                             <th width="15%">Action</th>
                         </tr>
                     </thead>
@@ -23,10 +22,9 @@
                             foreach ($aGrid->rows as $row) {
                         ?>
                                 <tr>
-                                    <td><?php echo $i ?></td>                                   
+                                    <td><?php echo $i ?></td>
                                     <td><?php echo $row->title ?></td>
-                                    <td><?php echo $row->short_content ?></td>
-                                    <td><?php echo configDatetime($row->edited_date) ?></td>
+                                    <td><?php echo configDate($row->date) ?></td>
                                     <td class="text-center">
                                         <?php formButton(BUTTON_EDIT, $moduleUrl . 'add/' . $row->id); ?>
                                         <?php formButton(BUTTON_DELETE, $moduleUrl . 'delete/' . $row->id); ?>

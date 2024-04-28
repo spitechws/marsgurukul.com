@@ -13,13 +13,14 @@ class Announcement_model extends Content_model
             $title = $this->input->post('title');
             $long_content = $this->input->post('long_content');
             $short_content = $this->input->post('short_content');
-
+            $date = $this->input->post('date');
             $image = fileUpload('image', 'content');
             $image = $image['status'] ? $image['file'] : '';
 
             $aInput = array(
                 "title " => $title,
                 "image" => $image,
+                "date " => date('Y-m-d', strtotime($date)),
                 "long_content " => $long_content,
                 "short_content " => $short_content,
             );
