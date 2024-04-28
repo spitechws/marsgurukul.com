@@ -31,31 +31,43 @@
             </p>
         </div>
     </div>
-    <div class="row mb-3 p-3" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;">
-        <div class="col-md-9" data-aos="fade-right">
-            <h3>Rajesh Agrawal <span class="text-danger">President</span></h3>
-            <p>Dear Students, Parents, and Guardians,
-                Welcome to Gurukul International School, where we are dedicated to nurturing young minds and fostering a passion for lifelong learning.
-                At Gurukul, we believe that education goes beyond textbooks and examinations. It is about instilling values, fostering creativity, and empowering students to become compassionate global citizens. Our holistic approach to education emphasizes not only academic excellence but also the development of character, leadership skills, and a sense of responsibility towards society.
-                As the Director of Gurukul International School, it is my privilege to witness the growth and achievements of our students. I am proud of the vibrant learning environment we have created, where each student is en couraged to explore their interests, express their ideas, and pursue their dreams.</p>
-        </div>
-        <div class="col-md-3 " data-aos="fade-left">
-            <img src="<?php echo siteAsset('img/rajesh.jpg') ?>">
-        </div>
-    </div>
 
-    <div class="row mt-5 p-3" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;">
-        <div class="col-md-3" data-aos="fade-right">
-            <img src="<?php echo siteAsset('img/satish.jpg') ?>">
+    <?php
+    $aContact = get_rows('contact', ['designation' => 'president']);
+    $i = 1;
+    foreach ($aContact as $row) {
+    ?>
+
+        <div class="row mb-3 p-3" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;">
+            <div class="col-md-9" data-aos="fade-right">
+                <h3><?php echo $row->name; ?> <span class="text-danger"><?php echo CONSTACT_DESIGNATION_LIST['president'] ?></span></h3>
+                <p><?php echo $row->message; ?></p>
+            </div>
+            <div class="col-md-3 " data-aos="fade-left">
+                 <?php showImage($row->photo,[],'contact') ?>
+            </div>
         </div>
-        <div class="col-md-9" data-aos="fade-left">
-            <h3>Satish Agrawal <span class="text-danger">Vice President</span></h3>
-            <p>Dear Students, Parents, and Guardians,
-                Welcome to Gurukul International School, where we are dedicated to nurturing young minds and fostering a passion for lifelong learning.
-                At Gurukul, we believe that education goes beyond textbooks and examinations. It is about instilling values, fostering creativity, and empowering students to become compassionate global citizens. Our holistic approach to education emphasizes not only academic excellence but also the development of character, leadership skills, and a sense of responsibility towards society.
-                As the Director of Gurukul International School, it is my privilege to witness the growth and achievements of our students. I am proud of the vibrant learning environment we have created, where each student is en couraged to explore their interests, express their ideas, and pursue their dreams.</p>
+    <?php
+    }
+    ?>
+
+    <?php
+    $aContact = get_rows('contact', ['designation' => 'vice_president']);
+    $i = 1;
+    foreach ($aContact as $row) {
+    ?>
+        <div class="row mt-5 p-3" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;">
+            <div class="col-md-3" data-aos="fade-right">
+                 <?php showImage($row->photo,[],'contact') ?>
+            </div>
+            <div class="col-md-9" data-aos="fade-left">
+                <h3><?php echo $row->name; ?> <span class="text-danger"><?php echo CONSTACT_DESIGNATION_LIST['vice_president'] ?></span></h3>
+                <p><?php echo $row->message; ?></p>
+            </div>
         </div>
-    </div>
+    <?php
+    }
+    ?>
 </div>
 <div class="container">
     <div class="col-md-12">
@@ -67,7 +79,7 @@
             foreach ($aHOD as $row) { ?>
                 <div class="col-md-3 text-center">
                     <div class="card mx-auto" style="width: 10rem;">
-                        <?php showImage($row->photo, ['class' => 'card-img-top']) ?>
+                        <?php showImage($row->photo, ['class' => 'card-img-top'],'contact') ?>
                         <div class="card-body text-center">
                             <h6 class="card-title"><?php echo $row->name; ?></h6>
                             <p><?php echo $row->subject; ?></p>
