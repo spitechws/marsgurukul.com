@@ -127,7 +127,7 @@
             <tr>
               <td><?php echo $i++ ?></td>
               <td><?php echo $row->title ?></td>
-              <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">View</a>
+              <td> <a href="<?php echo mediaUrl($row->file_name) ?>">View</a>
               </td>
             </tr>
           <?php
@@ -167,7 +167,7 @@
             <tr>
               <td><?php echo $i++ ?></td>
               <td><?php echo $row->title ?></td>
-              <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">View</a>
+              <td> <a href="<?php echo mediaUrl($row->file_name) ?>">View</a>
               </td>
             </tr>
           <?php
