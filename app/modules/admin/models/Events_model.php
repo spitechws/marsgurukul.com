@@ -6,7 +6,6 @@ class Events_model extends Content_model
     public function add()
     {
         $this->form_validation->set_rules('title', 'Title', "required");
-        $this->form_validation->set_rules('short_content', 'Short Description', "required");
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
             $short_content = $this->input->post('short_content');
