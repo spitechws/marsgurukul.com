@@ -47,7 +47,7 @@
                         <div class="tab-pane fade show active" id="pills-examination" role="tabpanel" aria-labelledby="pills-examination-tab">
                             <div class="d-flex align-items-start" style="overflow: scroll;">
                                 <div class="nav flex-column nav-pills me-3 " style="margin-left: 10px;" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                    <button class="nav-link active " id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true" style="    width: 180px;">Time Table</button>
+                                    <button class="nav-link active " id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true" style="width: 180px;">Time Table</button>
                                     <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Syllabus</button>
                                 </div>
                                 <div class="container">
@@ -65,31 +65,20 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <tr>
-                                                                    <td>1</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>2</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>3</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>4</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
-
+                                                                <?php
+                                                                $pdfs = get_rows('uploads', ['category' => 'exam_time_table']);
+                                                                $i = 1;
+                                                                foreach ($pdfs as $row) {
+                                                                ?>
+                                                                    <tr>
+                                                                        <td><?php echo $i++ ?></td>
+                                                                        <td><?php echo $row->title ?></td>
+                                                                        <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                        </td>
+                                                                    </tr>
+                                                                <?php
+                                                                }
+                                                                ?>
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -110,38 +99,25 @@
                                                                                     </tr>
                                                                                 </thead>
                                                                                 <tbody>
-                                                                                    <tr>
-                                                                                        <td>1</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>2</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>3</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>4</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-
+                                                                                    <?php
+                                                                                    $pdfs = get_rows('uploads', ['category' => 'syllabus']);
+                                                                                    $i = 1;
+                                                                                    foreach ($pdfs as $row) {
+                                                                                    ?>
+                                                                                        <tr>
+                                                                                            <td><?php echo $i++ ?></td>
+                                                                                            <td><?php echo $row->title ?></td>
+                                                                                            <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    <?php
+                                                                                    }
+                                                                                    ?>
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">...</div>
-                                                                    <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">...</div>
-                                                                    <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">...</div>
+
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -176,12 +152,20 @@
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td>1</td>
-                                                                            <td>5th Class Assigment</td>
-                                                                            <td> <a href="#">Download</a>
-                                                                            </td>
-                                                                        </tr>
+                                                                        <?php
+                                                                        $pdfs = get_rows('uploads', ['category' => 'class_time_table']);
+                                                                        $i = 1;
+                                                                        foreach ($pdfs as $row) {
+                                                                        ?>
+                                                                            <tr>
+                                                                                <td><?php echo $i++ ?></td>
+                                                                                <td><?php echo $row->title ?></td>
+                                                                                <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                                </td>
+                                                                            </tr>
+                                                                        <?php
+                                                                        }
+                                                                        ?>
 
                                                                     </tbody>
                                                                 </table>
@@ -222,30 +206,20 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <tr>
-                                                                    <td>1</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>2</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>3</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
-                                                                <tr>
-                                                                    <td>4</td>
-                                                                    <td>5th Class Assigment</td>
-                                                                    <td> <a href="#">Download</a>
-                                                                    </td>
-                                                                </tr>
+                                                                <?php
+                                                                $pdfs = get_rows('uploads', ['category' => 'summar_vacation_assigment']);
+                                                                $i = 1;
+                                                                foreach ($pdfs as $row) {
+                                                                ?>
+                                                                    <tr>
+                                                                        <td><?php echo $i++ ?></td>
+                                                                        <td><?php echo $row->title ?></td>
+                                                                        <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                        </td>
+                                                                    </tr>
+                                                                <?php
+                                                                }
+                                                                ?>
 
                                                             </tbody>
                                                         </table>
@@ -267,31 +241,20 @@
                                                                                     </tr>
                                                                                 </thead>
                                                                                 <tbody>
-                                                                                    <tr>
-                                                                                        <td>1</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>2</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>3</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>4</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-
+                                                                                    <?php
+                                                                                    $pdfs = get_rows('uploads', ['category' => 'dussehra_holiday_assigment']);
+                                                                                    $i = 1;
+                                                                                    foreach ($pdfs as $row) {
+                                                                                    ?>
+                                                                                        <tr>
+                                                                                            <td><?php echo $i++ ?></td>
+                                                                                            <td><?php echo $row->title ?></td>
+                                                                                            <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    <?php
+                                                                                    }
+                                                                                    ?>
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>
@@ -318,31 +281,20 @@
                                                                                     </tr>
                                                                                 </thead>
                                                                                 <tbody>
-                                                                                    <tr>
-                                                                                        <td>1</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>2</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>3</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>4</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-
+                                                                                    <?php
+                                                                                    $pdfs = get_rows('uploads', ['category' => 'diwali_holiday_assigment']);
+                                                                                    $i = 1;
+                                                                                    foreach ($pdfs as $row) {
+                                                                                    ?>
+                                                                                        <tr>
+                                                                                            <td><?php echo $i++ ?></td>
+                                                                                            <td><?php echo $row->title ?></td>
+                                                                                            <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    <?php
+                                                                                    }
+                                                                                    ?>
                                                                                 </tbody>
                                                                             </table>
                                                                         </div>
@@ -373,30 +325,20 @@
                                                                                     </tr>
                                                                                 </thead>
                                                                                 <tbody>
-                                                                                    <tr>
-                                                                                        <td>1</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>2</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>3</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td>4</td>
-                                                                                        <td>5th Class Assigment</td>
-                                                                                        <td> <a href="#">Download</a>
-                                                                                        </td>
-                                                                                    </tr>
+                                                                                    <?php
+                                                                                    $pdfs = get_rows('uploads', ['category' => 'winter_vacation_assigment']);
+                                                                                    $i = 1;
+                                                                                    foreach ($pdfs as $row) {
+                                                                                    ?>
+                                                                                        <tr>
+                                                                                            <td><?php echo $i++ ?></td>
+                                                                                            <td><?php echo $row->title ?></td>
+                                                                                            <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    <?php
+                                                                                    }
+                                                                                    ?>
 
                                                                                 </tbody>
                                                                             </table>
@@ -407,12 +349,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-
-
-
                                                 </div>
-
-
                                             </div>
                                         </div>
                                     </div>
@@ -421,8 +358,6 @@
                         </div>
                         <!-- assigment tab end -->
                         <div class="tab-pane fade" id="pills-academic-calendar" role="tabpanel" aria-labelledby="pills-academic-calendar-tab">
-
-
                             <div class="container">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -441,13 +376,20 @@
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td>1</td>
-                                                                            <td>5th Class Assigment</td>
-                                                                            <td> <a href="#">Download</a>
-                                                                            </td>
-                                                                        </tr>
-
+                                                                        <?php
+                                                                        $pdfs = get_rows('uploads', ['category' => 'academic_calendar']);
+                                                                        $i = 1;
+                                                                        foreach ($pdfs as $row) {
+                                                                        ?>
+                                                                            <tr>
+                                                                                <td><?php echo $i++ ?></td>
+                                                                                <td><?php echo $row->title ?></td>
+                                                                                <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">Download</a>
+                                                                                </td>
+                                                                            </tr>
+                                                                        <?php
+                                                                        }
+                                                                        ?>
                                                                     </tbody>
                                                                 </table>
                                                             </div>

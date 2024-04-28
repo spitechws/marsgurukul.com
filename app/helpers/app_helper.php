@@ -75,7 +75,7 @@ function pdfCategory($category)
         'syllabus' => 'Syllabus'
     ];
     $assignment = [
-        'exam_time_table' => 'Summar Vacation Assigment',
+        'summar_vacation_assigment' => 'Summar Vacation Assigment',
         'dussehra_holiday_assigment' => 'Dussehra Holiday Assigment',
         'diwali_holiday_assigment' => 'Diwali Holiday Assigment',
         'winter_vacation_assigment' => 'Winter Vacation Assigment'

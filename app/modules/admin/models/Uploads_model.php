@@ -3,10 +3,6 @@
 class Uploads_model extends MY_Model
 {
 
-    const CATEGORY_IQAC = 'iqac';
-    const CATEGORY_naac = 'naac';
-    const CATEGORY_MERIT_LIST = 'merit_list';
-    const CATEGORY_ACADEMIC_CALENDAR = 'academic_calendar';
 
     public function __construct()
     {
@@ -22,14 +18,13 @@ class Uploads_model extends MY_Model
 
     public function uploadMultiple($module)
     {
-        $response = $this->response;
         $editId = $this->input->post('id');
         $this->form_validation->set_rules('title', 'Title', "required");
         $this->form_validation->set_rules('category', 'Category', "required");
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
             $category = $this->input->post('category');
-            $pdf_file = fileUpload('file_name', $module);
+            $pdf_file = fileUpload('file_name');
             if ($pdf_file['status']) {
                 $aInput = array(
                     "module" => $module,
@@ -39,16 +34,15 @@ class Uploads_model extends MY_Model
                 );
                 $_POST['rowId'] = $editId;
                 $lastId = parent::save($this->getTable(), $aInput, 'id');
-                $response['msg'] = $lastId;
+                $this->response['msg'] = $lastId;
+                $this->response['is_error'] = 0;
             } else {
-                $response['is_error'] = 1;
-                $response['msg'] = $pdf_file['file'];
+                $this->response['msg'] = $pdf_file['file'];
             }
         } else {
-            $response['is_error'] = 1;
-            $response['msg'] = validation_errors();
+            $this->response['msg'] = validation_errors();
         }
-        return $response;
+        return $this->response;
     }
 
     public function uploadSingle()
@@ -76,6 +70,7 @@ class Uploads_model extends MY_Model
                 $this->db->update(tbl_prefix() . 'config', ["value" => $value], $aWhere);
             }
         }
+        $this->response['is_error'] = 0;
         return $this->response;
     }
 
