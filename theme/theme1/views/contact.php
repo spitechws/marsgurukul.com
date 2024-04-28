@@ -62,12 +62,10 @@
                         </svg>
                     </div>
                     <div class="contact__text">
-                        <h5>Office address</h5>
+                        <h5>Office Address</h5>
                         <div class="contact__email">
                             <p>Village - Banari, Janjgir Road, Janjgir,
                                 Dist. Janjgir Champa-495668, Chhattisgarh</p>
-                            <!-- <span>Eastbourne Terrace</span> -->
-
                         </div>
                     </div>
                 </div>
@@ -86,8 +84,6 @@
                         <h5>Phone Number</h5>
                         <div class="contact__email">
                             <p><a href="tel:<?php echo config_item('site_contact'); ?>"><?php echo config_item('site_contact'); ?></a></p>
-                            <!-- <span>+880 123 456 789 </span> -->
-
                         </div>
                     </div>
                 </div>
@@ -100,7 +96,7 @@
 <div class="container mb-4">
     <div class="row">
         <div class="col-md-12">
-            <iframe src="<?php echo config_item('site_map') ?>" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src="<?php echo config_item('google_map') ?>" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
     </div>
 </div>
