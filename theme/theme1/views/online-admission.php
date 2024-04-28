@@ -30,7 +30,7 @@
           <h5 class="card-title">
             <p style="font-size:17px;"><span style="color: red;">Please fill the form</span> given below to take admission for session 2024-25, we will process your
               admission form and get back to you as soon as possible</p>
-            <?php show_message(); ?>
+            <?php showMessage(); ?>
           </h5>
 
           <!-- Floating Labels Form -->

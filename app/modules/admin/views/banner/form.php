@@ -9,7 +9,7 @@
                     $edit_id = $aContentInfo->id;
                 }
                 formOpen('form1', ['id' => $edit_id]);
-                show_message();
+                showMessage();
                 ?>
 
                 <div class="row">

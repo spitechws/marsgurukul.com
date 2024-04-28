@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-header"><?php echo $title; ?> : Permission Settings</div>
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <div align="center">
                     <?php
                     $attribute = array("height" => "40px", "width" => "40px", "class" => "img-circle");

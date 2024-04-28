@@ -12,7 +12,7 @@
                 ?>
 
                 <div class="text-center">
-                    <?php echo show_message(); ?>
+                    <?php echo showMessage(); ?>
                 </div>
                 <div class="col-md-12">
                     <div class="panel panel-primary mt-2">

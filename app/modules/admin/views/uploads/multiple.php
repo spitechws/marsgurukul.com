@@ -57,7 +57,7 @@
 </div>
 
 <div>
-    <?php show_message(); ?>
+    <?php showMessage(); ?>
     <div class="table-container">
         <table class="table table-bordered table-responsive ">
             <thead>

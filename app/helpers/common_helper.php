@@ -111,7 +111,7 @@ function set_message($msg, $type = 's')
 }
 
 
-function show_message()
+function showMessage()
 {
     $ci = &get_instance();
     echo $ci->session->userdata('msg');

@@ -14,7 +14,7 @@
         ?>
 
         <div class="form-group">
-            <div class="col-md-6 col-md-offset-3"><?php show_message() ?></div>
+            <div class="col-md-6 col-md-offset-3"><?php showMessage() ?></div>
         </div>
 
         <div class="form-group">

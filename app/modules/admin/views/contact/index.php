@@ -1,6 +1,6 @@
 <div class="card">
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
 
                 <div class="col-xs-12 no-padding table-search">
                     <form method="get">

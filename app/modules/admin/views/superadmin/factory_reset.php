@@ -10,7 +10,7 @@
                 ?>
                 <fieldset>
                     <div class="text-center">
-                        <?php echo show_message(); ?>
+                        <?php echo showMessage(); ?>
                     </div>
                     <div class="col-sm-6 col-xs-12">
                         <form method="post" id="form1" name="form1">

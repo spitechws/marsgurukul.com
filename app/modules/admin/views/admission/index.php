@@ -1,7 +1,7 @@
 <div class="card">
             <div class="card-header"><?php echo $title; ?> : Listing</div>
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php get_search_form('', $moduleUrl, 'Search By Name',0); ?>
                 <!--GRID START-->
                 <div class="table-container">

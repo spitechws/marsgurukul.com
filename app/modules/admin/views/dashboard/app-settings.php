@@ -6,7 +6,7 @@
         echo form_open('', $attribute);
         ?>
         <div class="text-center">
-            <?php echo show_message(); ?>
+            <?php echo showMessage(); ?>
         </div>
         <div class="col-md-12">
 

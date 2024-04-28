@@ -11,7 +11,7 @@
         $attribute = array("id" => "form1", "method" => "post", "class" => "row g-3");
         echo form_open_multipart(currentURL(), $attribute);
         echo form_hidden('id', $edit_id);
-        show_message();
+        showMessage();
         ?>
         <fieldset>
             <div class="row">

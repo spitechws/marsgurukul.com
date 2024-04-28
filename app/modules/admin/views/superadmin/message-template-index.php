@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-header"><?php echo $title; ?> : <?php echo lang('Listing') ?></div>
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php get_search_form('', $moduleUrl, 'Search Template Name,From Name,From Email', 1, 'message_template_add'); ?>
                 <!--GRID START-->
                 <div class="table-container">
