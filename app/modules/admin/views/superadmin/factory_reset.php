@@ -3,14 +3,13 @@
         <div class="card">
             <div class="card-header"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
             <div class="card-body">
-                <?php
-                //debug($this->config);
+                <?php             
                 $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal", 'enctype' => 'multipart/form-data');
                 echo form_open('', $attribute);
                 ?>
                 <fieldset>
                     <div class="text-center">
-                        <?php echo show_message(); ?>
+                        <?php echo showMessage(); ?>
                     </div>
                     <div class="col-sm-6 col-xs-12">
                         <form method="post" id="form1" name="form1">
@@ -49,39 +48,7 @@
                         </form>
                     </div>
 
-                    <div class="col-sm-6 col-xs-12">
-                        <form method="post" id="form2" name="form2">
-                            <div class="form-group">
-                                <table class="table table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th>Table Name</th>
-                                            <th>Rows Count</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php
-                                        $aData = dbScan();
-                                        foreach ($aData as $row) {
-                                        ?>
-                                            <tr>
-                                                <td><?php echo $row->table_name; ?></td>
-                                                <td><?php echo $row->row_count; ?></td>
-                                            </tr>
-                                        <?php
-                                        }
-                                        ?>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <input type="hidden" name="submitform_db" id="submitform_db" value="submit">
-                                    <button type="button" onclick="delete_db()" class="btn btn-danger btn-md">Clean Database</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+                    
                 </fieldset>
                 <?php echo form_close(); ?>
             </div>

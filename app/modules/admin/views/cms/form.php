@@ -2,7 +2,7 @@
     <div>
         <div class="card">
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php
                 $edit_id = 0;
                 $activeClass = '';

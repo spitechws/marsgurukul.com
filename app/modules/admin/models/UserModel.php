@@ -27,7 +27,7 @@ class UserModel extends MY_Model
         if ($this->uri->segment(3)) {
             $offset = $this->uri->segment(3);
         }
-        $this->db->where("t1.role_id !=", USER_ROLE_SUPERADMIN);
+        $this->db->where("t1.role_id >", USER_ROLE_SUPERADMIN);
         $this->db->where($aWhere);
         $this->db->order_by("t1.name", 'asc');
         $this->db->limit($limit, $offset);

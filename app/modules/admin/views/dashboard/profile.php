@@ -3,7 +3,7 @@
 		<div class="card">
 			<div class="card-header p-2"><?php echo $title; ?> : Manage</div>
 			<div class="card-body mt-2">
-				<?php show_message(); ?>
+				<?php showMessage(); ?>
 				<?php
 				$edit_id = 0;
 				$activeClass = '';

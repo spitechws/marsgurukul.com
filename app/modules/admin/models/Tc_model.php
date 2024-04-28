@@ -8,7 +8,7 @@ class Tc_model extends Content_model
         $this->form_validation->set_rules('title', 'Title', "required");
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
-
+            $image = fileUpload('image');
             $image = $image['status'] ? $image['file'] : '';
 
             $aInput = array(

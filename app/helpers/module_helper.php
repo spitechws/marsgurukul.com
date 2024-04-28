@@ -174,7 +174,7 @@ function getMenu()
         $ci->db->where('t1.menu_visible', 1);
         $ci->db->where('t1.group_id', $value->id);
         $ci->db->where('t1.status', '1');
-        $ci->db->order_by('t1.title', 'asc');
+        $ci->db->order_by('t1.display_name', 'asc');
         $results[$key]->aModules = $ci->db->get()->result();
     }
     return $results;

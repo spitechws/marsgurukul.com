@@ -11,7 +11,7 @@
           </div>
           <div class="breadcrumb__inner">
             <ul>
-              <li><a href="<?php echo base_url()?>">Home</a></li>
+              <li><a href="<?php echo base_url() ?>">Home</a></li>
               <li>CBSE Mandatory Disclosure</li>
             </ul>
           </div>
@@ -119,67 +119,20 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>1.</td>
-            <td>
-              COPIES OF AFFILIATION/ UPGRATION LETTER AND RECENT EXTENSION
-              OF AFFILIATION, IF ANY
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>2.</td>
-            <td>
-              COPIES OF SOCIETIES /TRUST/COMPANY REGISTRATION/ RENEWAL
-              CERTIFICATE AS APPLICABLE
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>3.</td>
-            <td>
-              COPY OF NO OBJECTION CERTIFICATE(NOC) ISSUED, IF APPLICABLE BY
-              THE STATE GOVT/ UT
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>4.</td>
-            <td>COPIES OF RECOGNITION CERTIFICATE UNDER RTE ACT,2009</td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>5.</td>
-            <td>
-              COPY OF VALID BUILDING SAFETY CERTIFICATE AS PER THE NATIONAL
-              BUILDING CODE
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>6.</td>
-            <td>
-              COPY OF VALID FIRE SAFETY CERTIFICATE ISSUED BY THE COMPETENT
-              AUTORITY
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>7.</td>
-            <td>
-              COPY OF THE DEO CERTIFICATE SUBMITTED BY THE SCHOOL FOR
-              AFFILIATION/UPGRADATION/EXTENSION OF AFFILIATIONOR SELF
-              CERTIFICATION BY SCHOOL
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>7.</td>
-            <td>
-              COPIES OF VALID WATER, HEALTH AND SANITATION CERTIFICATE
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
+          <?php
+          $pdfs = get_rows('uploads', ['category' => 'documents_information']);
+          $i = 1;
+          foreach ($pdfs as $row) {
+          ?>
+            <tr>
+              <td><?php echo $i++ ?></td>
+              <td><?php echo $row->title ?></td>
+              <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">View</a>
+              </td>
+            </tr>
+          <?php
+          }
+          ?>
         </tbody>
       </table>
     </div>
@@ -206,34 +159,20 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>1.</td>
-            <td>FEE STRUCTURE OF THE SCHOOL</td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>2.</td>
-            <td>ANNUAL ACADEMIC CALANDER</td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>3.</td>
-            <td>LIST OF SCHOOL MANAGEMENT COMMITTEE (SMC)</td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>4.</td>
-            <td>LIST OF PARENTS TEACHERS ASSOCIATION (PTA) MEMBERStd></td>
-            <td><a href="#">View</a></td>
-          </tr>
-          <tr>
-            <td>5.</td>
-            <td>
-              LAST THREE-YEAR RESULT OF THE BOARD EXAMINATION AS PER
-              APPLICABILITY
-            </td>
-            <td><a href="#">View</a></td>
-          </tr>
+        <?php
+          $pdfs = get_rows('uploads', ['category' => 'result_academics']);
+          $i = 1;
+          foreach ($pdfs as $row) {
+          ?>
+            <tr>
+              <td><?php echo $i++ ?></td>
+              <td><?php echo $row->title ?></td>
+              <td> <a href="<?php echo mediaDownloadURL($row->file_name) ?>">View</a>
+              </td>
+            </tr>
+          <?php
+          }
+          ?>
         </tbody>
       </table>
     </div>

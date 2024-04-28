@@ -23,6 +23,10 @@ const YESNO_ARRAY = [
     0 => 'No'
 ];
 
+const CATEGORY_MASTER = [
+    CATEGORY_POST => 'Post'
+];
+
 const FILE_FORMAT = 'jpg|jpeg|png|gif|bmp|pdf|docx|doc';
 const DEFAULT_MEDIA_DIR = 'content';
 
@@ -47,9 +51,9 @@ const STATUS = 'status';
 const IS_ERROR = 'is_error';
 
 const APP_SETTINGS = [
-    'certified_teachers' => 'Certified Teachers',
-    'acres_campus' => 'Acres Campus',
-    'satisfied_parents' => 'Satisfied Parents',
+    'certified_teachers' => 'Certified Teachers Counter',
+    'acres_campus' => 'Acres Campus Counter',
+    'satisfied_parents' => 'Satisfied Parents Counter',
     'facebook_posts_iframe' => 'Facebook Posts iframe',
     'site_name' => 'Site Name',
     'site_contact' => 'Contact Number',
@@ -65,28 +69,22 @@ const UPLOAD_SINGLE_PDF = [
     'fees_structure' => 'Fees Structure (.pdf)',
     'prospectus' => 'Prospectus (.pdf)',
     'mess_fees' => 'Mess fees (.pdf)',
-    'academic_calendar' => 'Academic Calendar (.pdf)',
 ];
 
+const CONSTACT_DESIGNATION_LIST = [
+    'president' => 'President',
+    'vice_president' => 'Vice President',
+    'secretary' => 'Secretary',
+    'tresurer' => 'Tresurer',
+    'director' => 'Director',
+    'hod' => 'HOD',
+    'teacher' => 'Teacher',
+];
 
-
-// const CONSTACT_DESIGNATION = [
-//     '' => '-Select-',
-//     'president' => 'President',
-//     'vice_president' => 'Vice President',
-//     'secretary' => 'Secretary',
-//     'tresurer' => 'Tresurer',
-//     'director' => 'Director',
-//     'hod' => 'HOD',
-//     'teacher' => 'Teacher',
-// ];
-
-// const DEPARTMENT_LIST = [
-//     '-Select-',
-//     'Management',
-//     'Teaching',
-//     'Non Teaching'
-// ];
+const DEPARTMENT_LIST = [
+    'hindi' => 'Hindi',
+    'english' => 'English',
+];
 
 const CONSTACT_TITLE = [
     'Mr' => 'Mr',
@@ -99,10 +97,3 @@ const CATEGORY_DESIGNATION = 'designation';
 const CATEGORY_DEPARTMENT = 'department';
 const CATEGORY_POST = 'post';
 const CATEGORY_SUBJECT = 'subject';
-
-const CATEGORY_MASTER = [
-    CATEGORY_POST => 'Post',
-    CATEGORY_SUBJECT => 'Subject',
-    CATEGORY_DESIGNATION => 'Designation',
-    CATEGORY_DEPARTMENT => 'Department',
-];

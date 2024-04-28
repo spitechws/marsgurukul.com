@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-header"><?php echo $title; ?> : Listing</div>
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php get_search_form('', $moduleUrl, 'Title, Slug'); ?>
                 <div class="table-container">
                     <table class="table table-bordered table-responsive">

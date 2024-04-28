@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-header"><?php echo $title; ?> : <?php echo lang('Listing') ?></div>
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php get_search_form('', $moduleUrl, 'Search News'); ?>
                 <!--GRID START-->
                 <div class="table-container">
@@ -13,9 +13,9 @@
                                 <th width="5%">#</th>
                                 <th width="15%">Name</th>
                                 <th width="15%">Role</th>
-                                <th width="15%">Email</th>
+                                <th width="*">Email</th>
                                 <th width="20%">Mobile</th>
-                                <th width="*">Action</th>
+                                <th width="10%">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -24,20 +24,18 @@
                             if (!empty($aGrid->rows)) {
                                 $i = getGridSN();
                                 foreach ($aGrid->rows as $row) {
-                                    $status = $status[$row->status]
+                                    $role = USER_ROLES[$row->role_id];
                             ?>
                                     <tr>
                                         <td><?php echo $i++ ?></td>
                                         <td><?php echo $row->name; ?></td>
-                                        <td><?php echo $row->role; ?></td>
+                                        <td><?php echo $role; ?></td>
                                         <td><?php echo $row->email; ?></td>
                                         <td><?php echo $row->mobile; ?></td>
-                                        <td class="status-<?php echo strtolower($status); ?>"><?php echo $status; ?></td>
                                         <td class="action">
-                                            <a class="edit" href="<?php echo $moduleUrl; ?>permission/<?php echo $row->user_id ?>"><i class="glyphicon glyphicon-pencil"></i>Permission</a>
-                                            <a class="edit" href="<?php echo $moduleUrl; ?>add/<?php echo $row->user_id ?>"><i class="glyphicon glyphicon-pencil" title="<?php echo lang('Edit') ?>"><?php echo lang('Edit') ?></i></a>
+                                            <a class="btn btn-primary btn-sm" href="<?php echo $moduleUrl; ?>add/<?php echo $row->user_id ?>">Edit</a>
                                             &nbsp;
-                                            <a onclick="return confirm('Are you sure want to delete this user?')" class="delete" href="<?php echo $moduleUrl; ?>delete/<?php echo $row->user_id ?>"><i class="glyphicon glyphicon-remove" title="<?php echo lang('Delete') ?>"><?php echo lang('Delete') ?></i></a>
+                                            <a onclick="return confirm('Are you sure want to delete this user?')" class="delete" href="<?php echo $moduleUrl; ?>delete/<?php echo $row->user_id ?>">Delete</a>
                                         </td>
                                     </tr>
                                 <?php

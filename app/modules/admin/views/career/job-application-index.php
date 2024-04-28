@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-header"><?php echo $title; ?> : Listing</div>
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php get_search_form(array("from_date" => 1, "to_date" => 1), $moduleUrl, 'Search By Candidate Name', 0); ?>
                 <!--GRID START-->
                 <div class="table-container">

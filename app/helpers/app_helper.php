@@ -66,12 +66,32 @@ function site_favicon()
 
 function pdfCategory($category)
 {
-    $cbse_mandatory = [
+    $cbseMandatory = [
         'documents_information' => 'Documents & Information',
         'result_academics' => 'Result And Academics'
     ];
+    $examination = [
+        'exam_time_table' => 'Time Table',
+        'syllabus' => 'Syllabus'
+    ];
+    $assignment = [
+        'summar_vacation_assigment' => 'Summar Vacation Assigment',
+        'dussehra_holiday_assigment' => 'Dussehra Holiday Assigment',
+        'diwali_holiday_assigment' => 'Diwali Holiday Assigment',
+        'winter_vacation_assigment' => 'Winter Vacation Assigment'
+    ];
+    $classTimeTable = [
+        'class_time_table' => 'Class Time Table',
+    ];
+    $academicCalendar = [
+        'academic_calendar' => 'Academic Calendar',
+    ];
     $data = [
-        'cbse_mandatory' => $cbse_mandatory,
+        'cbse_mandatory' => $cbseMandatory,
+        'examination' => $examination,
+        'assignment' => $assignment,
+        'class_time_table' => $classTimeTable,
+        'academic_calendar' => $academicCalendar,
     ];
     return $data[$category];
 }

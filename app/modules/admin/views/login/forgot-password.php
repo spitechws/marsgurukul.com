@@ -9,7 +9,7 @@
                 <?php echo lang('Password Reset'); ?>
             </div>
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php
                 $aAttributes = array("id" => "form1", "role" => "form");
                 echo form_open('', $aAttributes);

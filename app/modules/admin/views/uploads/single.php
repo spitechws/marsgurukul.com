@@ -9,15 +9,15 @@
     $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
     echo form_open_multipart(currentURL(), $attribute);
     echo form_hidden('id', $edit_id);
-    show_message();
+    showMessage();
     ?>
     <table class="table table-bordered">
         <thead>
             <tr>
-                <td>PDF Name</td>
-                <td>Browse</td>
-                <td>Download</td>
-                <td class="<?php superAdminAccess() ?>">config</td>
+                <td width="*">PDF Name</td>
+                <td width="20%">Browse</td>
+                <td width="20%">Download</td>
+                <td width="20%" class="<?php superAdminAccess() ?>">config</td>
             </tr>
         </thead>
         <?php

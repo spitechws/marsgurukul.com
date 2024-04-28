@@ -9,7 +9,7 @@
                     $edit_id = $aContentInfo->id;
                 }
                 formOpen('form1', ['id' => $edit_id]);
-                show_message();
+                showMessage();
                 ?>
 
                 <div class="row">
@@ -21,6 +21,8 @@
                     </div>
                     <div class="col-md-9 mt-3">
                         <?php formImage($field, $aContentInfo, 'content'); ?>
+                        <div class="hint">Recommended size: 1600 × 583 px</div>
+
                     </div>
                 </div>
                 <div class="row mt-3">

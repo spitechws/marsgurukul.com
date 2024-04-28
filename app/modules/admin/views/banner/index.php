@@ -2,7 +2,7 @@
     <div>
         <div class="card">
             <div class="card-body">
-                <?php show_message(); ?>
+                <?php showMessage(); ?>
                 <?php get_search_form('', $moduleUrl, 'Search By Title'); ?>
 
                 <div>
