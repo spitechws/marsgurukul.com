@@ -82,8 +82,23 @@ const CONSTACT_DESIGNATION_LIST = [
 ];
 
 const DEPARTMENT_LIST = [
-    'hindi' => 'Hindi',
-    'english' => 'English',
+    'hindi' => 'HINDI',
+    'english' => 'ENGLISH',
+    'mathematics' => 'MATHEMATICS',
+    'sanskrit' => 'SANSKRIT',
+    'science' => 'SCIENCE',
+    'social_science' => 'SOCIAL SCIENCE',
+    'computer_science' => 'COMPUTER SCIENCE',
+    'sports' => 'SPORTS',
+    'healt_wellness' => 'HEALTH WELLNESS',
+    'library' => 'LIBRARY',
+    'commerce' => 'COMMERCE',
+    'exam_department' => 'EXAM DEPARTMENT',
+    'academic_checkpoint_incharges' => 'ACADEMIC CHECKPOINT INCHARGES',
+    'performing_arts' => 'PERFORMING ARTS',
+    'pre_primary_tearcher' => 'PRE-PRIMARY TEACHER',
+    'coordinator' => 'COORDINATOR',
+    'club_activity' => 'CLUB ACTIVITY',
 ];
 
 const CONSTACT_TITLE = [
