@@ -372,7 +372,7 @@ section.why-choose .choose-cnt .equipmets .slide-arrows a.right {
 }
 
 .top-nav ul li {
-  padding-right: 30px;
+  padding-right: 15px;
 }
 
 .top-nav ul li .disclosure {
@@ -383,6 +383,7 @@ section.why-choose .choose-cnt .equipmets .slide-arrows a.right {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0px;
+  font-size: 12px !important;
 }
 
 .top-nav ul li .apply {
@@ -772,4 +773,11 @@ section.why-choose .choose-list .list-cnt h3 span {
 
 .gallery-name.active {
   border: 1px solid red !important;
+}
+th {
+  color: red;
+}
+td {
+  color: black;
+  /* width: 15px !important; */
 }
