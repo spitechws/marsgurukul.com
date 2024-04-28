@@ -10,8 +10,10 @@ class Events_model extends Content_model
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
             $short_content = $this->input->post('short_content');
+            $date = $this->input->post('date');
             $aInput = array(
                 "title " => $title,
+                "date " => date('Y-m-d',strtotime($date)),
                 "slug " => slug($title),
                 "short_content " => $short_content,
             );
