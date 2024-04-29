@@ -45,9 +45,9 @@
         color: white !important;
     }
 
-    .nav-link {
+    /* .nav-link {
         color: black !important;
-    }
+    } */
 
     .nav-pills .nav-link.active,
     .nav-pills .show>.nav-link {

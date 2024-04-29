@@ -9,7 +9,7 @@
                             <h3>About us</h3>
                         </div>
                         <div class="footerarea__content">
-                            <p>Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. <a href="<?php echo base_url('about-us') ?>">Read More</a></p>
+                            <p>Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. </p>
                         </div>
                         <div class="footerarea__icon footerarea__icon__2" style="text-align:start;">
                             <ul>

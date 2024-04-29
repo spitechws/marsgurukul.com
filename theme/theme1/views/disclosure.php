@@ -83,17 +83,12 @@
 
     <div class="col-md-4">
       <div class="submenu">
-        <div class="inSub"><a href="#">Photo Gallery</a></div>
-        <div class="inSub"><a href="#">Media Gallery</a></div>
-        <div class="inSub"><a href="#">TC Detail</a></div>
-        <div class="inSub"><a href="#">Downloads</a></div>
-        <div class="inSub"><a href="#">Campuspro ERP System</a></div>
-        <div class="inSub"><a href="#">Teaching Methodology</a></div>
-        <div class="inSub"><a href="#">Apply Online</a></div>
-        <div class="inSub"><a href="#">News Letter</a></div>
-        <div class="inSub"><a href="#">Carrer With Us</a></div>
-        <div class="inSub"><a href="#">Online Enqiury Form</a></div>
-        <div class="inSub"><a href="#">CBSE Mandatory Disclosure</a></div>
+        <div class="inSub"><a href="<?php echo base_url('gallery') ?>">Photo Gallery</a></div>
+        <div class="inSub"><a href="<?php echo base_url('tc') ?>">TC Detail</a></div>
+        <div class="inSub"><a href="<?php echo base_url('download') ?>">Downloads</a></div>
+        <div class="inSub"><a href="<?php echo base_url('online-admission') ?>">Apply Online</a></div>
+        <div class="inSub"><a href="<?php echo base_url('carrer') ?>">Carrer With Us</a></div>
+        <div class="inSub"><a href="<?php echo base_url('online-admission') ?>">Online Enqiury Form</a></div>
       </div>
     </div>
   </div>
@@ -159,7 +154,7 @@
           </tr>
         </thead>
         <tbody>
-        <?php
+          <?php
           $pdfs = get_rows('uploads', ['category' => 'result_academics']);
           $i = 1;
           foreach ($pdfs as $row) {

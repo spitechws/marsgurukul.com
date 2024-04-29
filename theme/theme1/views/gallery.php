@@ -30,7 +30,7 @@ if (!empty($aGallery)) {
         ?>
             <div class="row">
                 <div>
-                    <a href="<?php echo $url; ?>" class="gallery-name btn btn-default filter-button" data-filter="hdpe">
+                    <a href="<?php echo $url; ?>" class=" text-white gallery-name btn btn-danger filter-button" data-filter="hdpe">
                         <?php echo $row->title; ?>
                     </a>
                 </div>
