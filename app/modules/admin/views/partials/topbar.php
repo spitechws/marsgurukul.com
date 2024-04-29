@@ -7,19 +7,19 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="<?php echo base_url() ?>" target="_blank">View Site</a>
+                    <a class="nav-link text-white" href="<?php echo base_url() ?>" target="_blank">View Site</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?php echo base_url('admin_cms') ?>">Page</a>
+                    <a class="nav-link text-white" href="<?php echo base_url('admin_cms') ?>">Page</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?php echo base_url('admin_post') ?>">Post</a>
+                    <a class="nav-link text-white" href="<?php echo base_url('admin_post') ?>">Post</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?php echo base_url('admin_custom') ?>">Custom HTML</a>
+                    <a class="nav-link text-white" href="<?php echo base_url('admin_custom') ?>">Custom HTML</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?php echo base_url('admin_dashboard/app_settings') ?>">Settings</a>
+                    <a class="nav-link text-white" href="<?php echo base_url('admin_dashboard/app_settings') ?>">Settings</a>
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto">
@@ -40,3 +40,8 @@
         </div>
     </div>
 </nav>
+<style>
+    nav-link {
+        color: white !important;
+    }
+</style>
