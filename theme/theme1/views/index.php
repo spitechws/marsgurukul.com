@@ -3,27 +3,47 @@
  <?php require_once('slider.php') ?>
  <?php require_once('popup.php') ?>
 
+ <!-- <style>
+     .sidebar {
+         position: fixed;
+         top: 50%;
+         right: 0;
+         transform: translateY(-50%);
+         text-align: center;
+     }
+
+     .sidebar-button {
+         display: block;
+         margin: 0 auto;
+     }
+ </style>
+
+ <div class="sidebar">
+     <button class="sidebar-button">Prospectus Download</button>
+ </div> -->
+
  <div id="popup-card">
      <div id="popup-content">
          <img src="<?php echo siteAsset('popup.jpg') ?>" style="width: 500px;" alt="Popup Image">
          <div id="close-btn">
-             <i class=" fa-solid fa-xmark"></i>
+             <b class="text-black">Close</b>
          </div>
+         <div class="btn btn-danger"> <a class="text-white" href="<?php echo base_url('online-admission') ?>">Apply Now
+         </div></a>
      </div>
  </div>
 
 
  </div>
  <main class="main_wrapper overflow-hidden">
-     <div class="container mt-5 mb-5">
-         <div class="row">
-             <div class="col-md-12 news-sec">
-                 <h2 class="text-center">News </h2>
-                 <h1 class="text-center"> Our latest news & events</h1>
+     <div class="main">
+         <marquee class="marq" scrollamount="12" direction="left" style="margin-top: 20px;background: #e4c01f;">
+             <div class="geek1 text-black">
+                 Welcome To Gurukul International School | Janjgir, C.G
              </div>
-         </div>
-     </div>
 
+         </marquee>
+     </div>
      <section class="why-choose mt-md-5">
          <div class="container">
              <div class="row">

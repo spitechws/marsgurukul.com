@@ -5,14 +5,15 @@
             <ul class="">
 
                 <li class=""><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
-                <li class=""><a href="<?php echo base_url('student-zone') ?>" class="disclosure"> Student Zone</a></li>
+                <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
 
                 <li class=""><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
-                <li class=""><a style="font-family: math;" href="#" class="whats"><i class="fa-solid fa-location-dot"></i> <?php echo config_item('site_address'); ?></a></li>
+                <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_address'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_address'); ?></a></li>
                 <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
 
                 <li class=""><a href="<?php echo base_url('online-admission') ?>" class="disclosure"> Apply Online</a></li>
-                <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
+                <li class=""><a href="<?php echo base_url('student-zone') ?>" class="disclosure"> Student Zone</a></li>
+
             </ul>
         </div>
     </div>
@@ -101,7 +102,7 @@
             <div class="row align-items-center">
                 <div class="col-6">
                     <div class="mobile-logo">
-                        <a class="logo__dark" href="<?php echo base_url('<?php echo base_url()?>') ?>">
+                        <a class="logo__dark" href="<?php echo base_url('') ?>">
                             <img src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo">
                         </a>
                     </div>
@@ -137,41 +138,55 @@
                         </li>
                         <li class="menu-item-has-children "><a href="#">About Us</a>
                             <ul class="dropdown">
-                                <li><a href="<?php echo base_url('director.php') ?>">Meet Our Directors</a></li>
-                                <li><a href="<?php echo base_url('achievements.php') ?>">Achievements</a></li>
-                                <li><a href="">Academic Staff</a></li>
+
+                                <li><a href="<?php echo base_url('director') ?>">Meet Our Directors</a></li>
+                                <li><a href="<?php echo base_url('achievements') ?>">Achievements</a></li>
+                                <li><a href="<?php echo base_url('academic-staff') ?>">Academic Staff</a></li>
                             </ul>
                         </li>
                         <li class="menu-item-has-children "><a href="#">Academics</a>
                             <ul class="dropdown">
-                                <li class="menu-item-has-children">
-                                <li><a href="<?php echo base_url('online-admission.php') ?>">Online Admission Form</a></li>
-                                <li><a href="<?php echo base_url('admission-policy.php') ?>">Admission Policy</a></li>
-                                <li><a href="<?php echo base_url('fees.php') ?>">Fees</a></li>
-                                <li><a href="<?php echo base_url('mess-fees.php') ?>">Mess fee</a></li>
-                                <li><a href="#">Fee Online</a></li>
+                                <li><a style="font-size: 13px;" href="<?php echo base_url('online-admission') ?>">Online Admission Form</a></li>
+                                <li><a style="font-size: 13px;" href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
+                                <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('fees_structure'), 'site_settings') ?>">Fees</a></li>
+                                <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('mess_fees'), 'site_settings') ?>">Mess Fees</a></li>
+                                <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
+                                <li><a style="font-size: 13px;" href="<?php echo base_url('tc') ?>">TC</a></li>
+                                <li><a style="font-size: 13px;" href="<?php echo base_url('download') ?>">Download</a></li>
                             </ul>
                         </li>
                         <li class="menu-item-has-children">
-                            <a class="" href="<?php echo base_url('<?php echo base_url()?>') ?>">Facilities
+                            <a class="" href="#">Facilities
 
                                 <ul class="dropdown">
-                                    <li><a href="<?php echo base_url('campus.php') ?>">Campus Overview</a></li>
-                                    <li><a href="<?php echo base_url('smart-class.php') ?>">Smart Classrooms</a></li>
-                                    <li><a href="<?php echo base_url('labs.php') ?>">Labs</a></li>
-                                    <li><a href="l<?php echo base_url('ibrary.php') ?>">Library</a></li>
-                                    <li><a href="<?php echo base_url('transport.php') ?>">Transport</a></li>
-                                    <li><a href="<?php echo base_url('sports.php') ?>">Sports</a></li>
+                                    <?php
+                                    if (!empty($aFacilities)) {
+                                        foreach ($aFacilities as $row) {
+                                    ?>
+                                            <li><a href="<?php echo base_url('facilities?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
+                                    <?php
+                                        }
+                                    }
+                                    ?>
                                 </ul>
                         </li>
-                        <li class="menu-item-has-children"><a href="gallery.php">Gallery</a>
+                        <li class="menu-item-has-children"><a href="<?php echo base_url('gallery') ?>">Gallery</a>
                         </li>
-                        <li class="menu-item-has-children"><a href="contact.php">Contact Us</a>
+                        <li class="menu-item-has-children"><a href="<?php echo base_url('contact') ?>">Contact Us</a>
                             <ul class="dropdown">
                                 <li><a href="<?php echo base_url('location_map.php') ?>">Location Map</a></li>
                                 <li><a href="<?php echo base_url('career.php') ?>">Careers@GIS</a></li>
                             </ul>
                         </li>
+                        <ul class="">
+
+                            <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
+                            <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
+                            <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo base_url('online-admission') ?>" class="disclosure"> Apply Online</a></li>
+                            <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo base_url('student-zone') ?>" class="disclosure"> Student Zone</a></li>
+
+                        </ul>
+
                     </ul>
                     </li>
                     </ul>
@@ -180,15 +195,13 @@
             </div>
 
         </div>
-        <div class="mobile-curr-lang-wrap">
-
-        </div>
-        <div class="mobile-social-wrap">
+        <div class="mobile-curr-lang-wrap"></div>
+        <!-- <div class="mobile-social-wrap">
             <a class="facebook" href="#"><i class="icofont icofont-facebook"></i></a>
 
             <a class="instagram" href="#"><i class="icofont icofont-instagram"></i></a>
 
-        </div>
+        </div> -->
     </div>
 </div>
 <!-- Mobile Menu end Here -->

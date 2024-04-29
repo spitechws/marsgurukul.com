@@ -367,7 +367,7 @@ section.why-choose .choose-cnt .equipmets .slide-arrows a.right {
   display: flex;
   list-style: none;
   align-items: center;
-  justify-content: end;
+  justify-content: center;
   padding-right: 11.5vh;
 }
 
@@ -787,4 +787,20 @@ td {
 }
 .footerarea__list a {
   color: white !important;
+}
+
+.main {
+  text-align: center;
+  font-family: "Times New Roman";
+}
+
+.geek1 {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}
+
+.geek2 {
+  text-align: center;
 }
