@@ -35,10 +35,10 @@
                             <button class="nav-link text-black" id="pills-class-time-table-tab" data-bs-toggle="pill" data-bs-target="#pills-class-time-table" type="button" role="tab" aria-controls="pills-class-time-table" aria-selected="false">Class Time Table</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link text-black" id="pills-assigment-tab" data-bs-toggle="pill" data-bs-target="#pills-assigment" type="button" role="tab" aria-controls="pills-assigment" aria-selected="false">Assigment</button>
+                            <button class="nav-link text-black" id="pills-assigment-tab" data-bs-toggle="pill" data-bs-target="#pills-assigment" type="button" role="tab" aria-controls="pills-assigment" aria-selected="false">Assignment</button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link text-black" id="pills-academic-calendar-tab" data-bs-toggle="pill" data-bs-target="#pills-academic-calendar" type="button" role="tab" aria-controls="pills-academic-calendar" aria-selected="false">Academic Calendar</button>
+                            <button class="nav-link text-black" id="pills-academic-calendar-tab" data-bs-toggle="pill" data-bs-target="#pills-academic-calendar" type="button" role="tab" aria-controls="pills-academic-calendar" aria-selected="false">Academic Circulars</button>
                         </li>
                         <!-- // main tab  end // -->
                     </ul>
@@ -186,10 +186,10 @@
                         <div class="tab-pane fade" id="pills-assigment" role="tabpanel" aria-labelledby="pills-assigment-tab">
                             <div class="d-flex align-items-start" style=" overflow: scroll;">
                                 <div class="nav flex-column nav-pills me-3" style="      margin-left: 20px;  width: 341px;" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                    <button class="nav-link active " id="v-pills-Summar-tab" data-bs-toggle="pill" data-bs-target="#v-pills-Summar" type="button" role="tab" aria-controls="v-pills-Summar" aria-selected="true">Summar Vacation Assigment</button>
-                                    <button class="nav-link" id="v-pills-dussehra -tab" data-bs-toggle="pill" data-bs-target="#v-pills-dussehra " type="button" role="tab" aria-controls="v-pills-dussehra" aria-selected="false">Dussehra Holiday Assigment</button>
-                                    <button class="nav-link" id="v-pills-Diwali -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Diwali " type="button" role="tab" aria-controls="v-pills-Diwali" aria-selected="false">Diwali Holiday Assigment</button>
-                                    <button class="nav-link" id="v-pills-Winter -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Winter " type="button" role="tab" aria-controls="v-pills-Winter" aria-selected="false">Winter Vacation Assigment</button>
+                                    <button class="nav-link active " id="v-pills-Summar-tab" data-bs-toggle="pill" data-bs-target="#v-pills-Summar" type="button" role="tab" aria-controls="v-pills-Summar" aria-selected="true">Summer Vacation Assignment</button>
+                                    <button class="nav-link" id="v-pills-dussehra -tab" data-bs-toggle="pill" data-bs-target="#v-pills-dussehra " type="button" role="tab" aria-controls="v-pills-dussehra" aria-selected="false">Dussehra Holiday Assignment</button>
+                                    <button class="nav-link" id="v-pills-Diwali -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Diwali " type="button" role="tab" aria-controls="v-pills-Diwali" aria-selected="false">Diwali Holiday Assignment</button>
+                                    <button class="nav-link" id="v-pills-Winter -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Winter " type="button" role="tab" aria-controls="v-pills-Winter" aria-selected="false">Winter Vacation Assignment</button>
                                 </div>
                                 <div class="container">
                                     <div class="row">
