@@ -87,7 +87,7 @@
         <div class="inSub"><a href="<?php echo base_url('tc') ?>">TC Detail</a></div>
         <div class="inSub"><a href="<?php echo base_url('download') ?>">Downloads</a></div>
         <div class="inSub"><a href="<?php echo base_url('online-admission') ?>">Apply Online</a></div>
-        <div class="inSub"><a href="<?php echo base_url('carrer') ?>">Carrer With Us</a></div>
+        <div class="inSub"><a href="<?php echo base_url('carrer') ?>">Career With Us</a></div>
         <div class="inSub"><a href="<?php echo base_url('online-admission') ?>">Online Enqiury Form</a></div>
       </div>
     </div>

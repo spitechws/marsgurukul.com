@@ -4,7 +4,7 @@
         <div class="top-nav ">
             <ul class="">
 
-                <li class=""><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
+                <li class=""><a href="<?php echo base_url('') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
                 <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
 
                 <li class=""><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
@@ -180,7 +180,7 @@
                         </li>
                         <ul class="">
 
-                            <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo base_url('disclosure') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
+                            <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo base_url('') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
                             <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
                             <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo base_url('online-admission') ?>" class="disclosure"> Apply Online</a></li>
                             <li style="  background: #ffc107; padding: 10px;border-radius: 13px;margin-bottom: 5px;" class=""><a href="<?php echo base_url('student-zone') ?>" class="disclosure"> Student Zone</a></li>
