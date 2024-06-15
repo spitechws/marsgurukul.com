@@ -27,7 +27,7 @@
       ?>
         <div class="col-md-9" data-aos="fade-right">
           <h2><?php echo $row->title ?></h2>
-          <p><?php echo $row->long_content ?></p>
+          <p><?php echo $row->short_content ?></p>
         </div>
         <div class="col-md-3" data-aos="fade-left">
           <img src="<?php echo mediaUrl($row->image) ?>">
