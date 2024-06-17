@@ -23,10 +23,10 @@
     <div class="row mb-3 p-3">
         <div class="col-md-12">
             <h2 class="mt-5 fs-3">Teachers Team <span class="text-danger">GIS</span></h2>
-            <p> Realizing the role of an educator in the present global rostrum, the academic faculty of brilliant with their subject expertise adopts effective pedagogical practices to facilitate the learning experience of the student, making them holistic with strong roots of ethos and values.
+            <p> Realizing the role of an educator in the present global rostrum, the academic faculty of GIS with their subject expertise adopts effective pedagogical practices to facilitate the learning experience of the student, making them holistic with strong roots of ethos and values.
             </p>
             <p>
-                We at Brilliant have kept our doors open for parents to keep in touch with the teachers to check and monitor the performance of their wards. Regular periodic meetings are arranged between teachers and parents and a common path is sought for the sole and ultimate benefit of the child. The meetings tend to be interactive and are highly effective in the management of the main goal of effectively educating the child.
+                We at GIS have kept our doors open for parents to keep in touch with the teachers to check and monitor the performance of their wards. Regular periodic meetings are arranged between teachers and parents and a common path is sought for the sole and ultimate benefit of the child. The meetings tend to be interactive and are highly effective in the management of the main goal of effectively educating the child.
 
             </p>
         </div>
@@ -44,7 +44,7 @@
                 <p><?php echo $row->message; ?></p>
             </div>
             <div class="col-md-3 " data-aos="fade-left">
-                 <?php showImage($row->photo,[],'contact') ?>
+                <?php showImage($row->photo, [], 'contact') ?>
             </div>
         </div>
     <?php
@@ -58,7 +58,7 @@
     ?>
         <div class="row mt-5 p-3" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;">
             <div class="col-md-3" data-aos="fade-right">
-                 <?php showImage($row->photo,[],'contact') ?>
+                <?php showImage($row->photo, [], 'contact') ?>
             </div>
             <div class="col-md-9" data-aos="fade-left">
                 <h3><?php echo $row->name; ?> <span class="text-danger"><?php echo CONSTACT_DESIGNATION_LIST['vice_president'] ?></span></h3>
@@ -79,7 +79,7 @@
             foreach ($aHOD as $row) { ?>
                 <div class="col-md-3 text-center">
                     <div class="card mx-auto" style="width: 10rem;">
-                        <?php showImage($row->photo, ['class' => 'card-img-top'],'contact') ?>
+                        <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
                         <div class="card-body text-center">
                             <h6 class="card-title"><?php echo $row->name; ?></h6>
                             <p><?php echo $row->subject; ?></p>
