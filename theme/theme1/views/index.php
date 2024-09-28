@@ -22,7 +22,7 @@
      <button class="sidebar-button">Prospectus Download</button>
  </div> -->
 
- <div id="popup-card">
+ <!-- <div id="popup-card">
      <div id="popup-content">
          <img src="<?php echo siteAsset('popup.jpg') ?>" style="width: 500px;" alt="Popup Image">
          <div id="close-btn">
@@ -31,7 +31,7 @@
          <div class="btn btn-danger"> <a class="text-white" href="<?php echo base_url('online-admission') ?>">Apply Now
          </div></a>
      </div>
- </div>
+ </div> -->
 
 
  </div>

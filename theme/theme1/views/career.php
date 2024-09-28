@@ -11,7 +11,7 @@
           </div>
           <div class="breadcrumb__inner">
             <ul>
-              <li><a href="<?php echo base_url()?>">Home</a></li>
+              <li><a href="<?php echo base_url() ?>">Home</a></li>
               <li>Career</li>
             </ul>
           </div>
@@ -29,16 +29,10 @@
         <p>
           Thank you for considering a career with GIS Janjgir, where we strive to provide an exceptional educational experience and cultivate an environment of growth and excellence. At GIS, we value passion, dedication, and innovation, and we are always seeking individuals who are committed to making a positive impact in the lives of our students.
 
-        <h3>Current Openings:</h3>
-        <br>
+        <h6 class="text-white p-3 bg-dark">Current Openings</h6>
+
 
         <h4>Teaching Positions:</h4>
-
-        We are seeking qualified and experienced educators who are passionate about their subject areas and dedicated to fostering a nurturing learning environment. Opportunities may be available in various subjects and grade levels.
-        <br>
-        <br>
-
-        <h4>Administrative Positions:</h4>
 
         <div class="container">
           <div class="row">
@@ -46,58 +40,70 @@
               <table class="table table-bordered">
                 <thead>
                   <tr>
-                    <th class="col-xs-1">SL NO.</th>
-                    <th class="col-xs-9">NAME</th>
-                    <th class="col-xs-2">VIEW</th>
+                    <th class="col-xs-1">SN</th>
+                    <th class="col-xs-9">Post</th>
+                    <th class="col-xs-2">Number Of Post</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>1.</td>
-                    <td>PRINCIPAL</td>
-                    <td>Mr.JASPAL SINGH (MATH)</td>
+                    <td>PPRT</td>
+                    <td>2</td>
                   </tr>
                   <tr>
                     <td>2.</td>
-                    <td>TOTAL NO. OF TEACHERS</td>
-                    <td>105</td>
+                    <td>PPRT Coordinator</td>
+                    <td>1</td>
                   </tr>
                   <tr>
                     <td>3.</td>
-                    <td>PGT</td>
-                    <td>14</td>
+                    <td>PRT Math</td>
+                    <td>1</td>
                   </tr>
                   <tr>
                     <td>4.</td>
-                    <td>TGT</td>
-                    <td>27</td>
+                    <td>PRT English</td>
+                    <td>1</td>
                   </tr>
 
                   <tr>
                     <td>5.</td>
-                    <td>PRT</td>
-                    <td>61</td>
+                    <td>TGT English</td>
+                    <td>1</td>
                   </tr>
                   <tr>
                     <td>6.</td>
-                    <td>TEACHERS SECTION RATIO</td>
-                    <td>1:20</td>
+                    <td>TGT Math</td>
+                    <td>1</td>
                   </tr>
                   <tr>
                     <td>7.</td>
-                    <td>DETAILS OF SPECIAL EDUCATOR</td>
-                    <td>Ms. Nidhi Saha</td>
+                    <td>TGT Social-Science</td>
+                    <td>1</td>
                   </tr>
                   <tr>
                     <td>8.</td>
-                    <td>DETAILS OF COUNSELLOR AND WELNESS TEACHER</td>
-                    <td>Dr. Monalisa Debata</td>
+                    <td>TGT Sanskrit</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td>9.</td>
+                    <td>Academic Coordinator</td>
+                    <td>1</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
+
+
+        We are seeking qualified and experienced educators who are passionate about their subject areas and dedicated to fostering a nurturing learning environment. Opportunities may be available in various subjects and grade levels.
+        <br>
+        <br>
+
+        <h4>Administrative Positions:</h4>
 
 
         Positions in administration play a crucial role in ensuring the smooth operation of our school. We are looking for individuals with strong organizational skills, leadership abilities, and a commitment to supporting the educational mission of GIS Janjgir.
@@ -123,7 +129,7 @@
 
         <h2> How To Apply</h2>
 
-        If you are interested in joining our team at GIS Janjgir, please submit your resume along with a cover letter outlining your qualifications and why you are passionate about working with us. You can email your application to contact@email.com or visit our school office during business hours.
+        If you are interested in joining our team at GIS Janjgir, please submit your resume along with a cover letter outlining your qualifications and why you are passionate about working with us. You can email your application to <b class="text-danger"> gurukuljanjgir@gmail.com</b> or visit our school office during business hours.
 
         We thank all applicants for their interest in GIS Janjgir. Only those selected for an interview will be contacted. We look forward to welcoming new members to our dedicated team of educators and professionals.</p>
       </div>

@@ -3,17 +3,12 @@
     <div class="">
         <div class="top-nav ">
             <ul class="">
-
                 <li class=""><a href="<?php echo base_url('') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
                 <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
-
                 <li class=""><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
-                <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_address'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_address'); ?></a></li>
                 <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
-
                 <li class=""><a href="<?php echo base_url('online-admission') ?>" class="disclosure"> Apply Online</a></li>
                 <li class=""><a href="<?php echo base_url('student-zone') ?>" class="disclosure"> Student Zone</a></li>
-
             </ul>
         </div>
     </div>
@@ -22,17 +17,34 @@
 
 <!-- headar section start -->
 <header>
+
     <div class="headerarea headerarea__2 header__sticky header__area">
+
         <div class="container desktop__menu__wrapper">
             <div class="row">
-                <div class="col-md-4">
-                    <div class="headerarea__left">
-                        <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="<?php echo base_url() ?>"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo"></a>
+                <section class="pt-4">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="logo text-center">
+                                    <img style="width:100% " src="<?php echo siteAsset('img/gislogo1.png') ?> " alt="logo">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="logo-text text-center">
+                                    <img style="width:100% " src="<?php echo siteAsset('img/gislogo2.png') ?> " alt="logo">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="logo text-center">
+                                    <img style="width:100% " src="<?php echo siteAsset('img/gislogo3.png') ?> " alt="logo">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-md-8 main_menu_wrap">
+                </section>
+
+                <div class="col-md-12 main_menu_wrap">
                     <div class="headerarea__main__menu">
                         <nav>
                             <ul>

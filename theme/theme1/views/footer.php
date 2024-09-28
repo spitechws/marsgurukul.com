@@ -11,24 +11,7 @@
                         <div class="footerarea__content">
                             <p>Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. </p>
                         </div>
-                        <div class="footerarea__icon footerarea__icon__2" style="text-align:start;">
-                            <ul>
-                                <?php
-                                if (config_item('facebook')) {
-                                ?>
-                                    <li><a href="<?php echo config_item('facebook'); ?>"><i class="icofont-facebook"></i></a></li>
-                                <?php
-                                }
-                                ?>
-                                <?php
-                                if (config_item('linkedin')) {
-                                ?>
-                                    <li><a href="<?php echo config_item('instragram'); ?>"><i class="icofont-linkedin"></i></a></li>
-                                <?php
-                                }
-                                ?>
-                            </ul>
-                        </div>
+
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6" data-aos="fade-up">
@@ -153,6 +136,10 @@ foreach ($css as $link) {
 <?php
 }
 ?>
+<script type="text/javascript" src="<?php echo siteAsset('engine1/jquery.js') ?>"></script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="https://kit.fontawesome.com/dd6927e325.js" crossorigin="anonymous"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
 <script>
     $(document).ready(function() {
@@ -231,6 +218,11 @@ foreach ($css as $link) {
     };
     var x = document.getElementsByTagName('script')[0];
     x.parentNode.insertBefore(s, x);
+</script>
+<script>
+    AOS.init({
+        duration: 900,
+    });
 </script>
 </body>
 
