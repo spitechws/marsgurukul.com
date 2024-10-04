@@ -22,29 +22,14 @@
 
         <div class="container desktop__menu__wrapper">
             <div class="row">
-                <section class="pt-4">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="logo text-center">
-                                    <img style="width:100% " src="<?php echo siteAsset('img/gislogo1.png') ?> " alt="logo">
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="logo-text text-center">
-                                    <img style="width:100% " src="<?php echo siteAsset('img/gislogo2.png') ?> " alt="logo">
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="logo text-center">
-                                    <img style="width:100% " src="<?php echo siteAsset('img/gislogo3.png') ?> " alt="logo">
-                                </div>
-                            </div>
+                <div class="col-md-4">
+                    <div class="headerarea__left">
+                        <div class="headerarea__left__logo rounded mx-auto d-block">
+                            <a href="<?php echo base_url() ?>"><img class="img-fluid" src="<?php echo siteAsset('img/gis.jpg') ?>" alt="logo"></a>
                         </div>
                     </div>
-                </section>
-
-                <div class="col-md-12 main_menu_wrap">
+                </div>
+                <div class="col-md-8 main_menu_wrap">
                     <div class="headerarea__main__menu">
                         <nav>
                             <ul>

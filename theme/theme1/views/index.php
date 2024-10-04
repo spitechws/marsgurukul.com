@@ -39,7 +39,7 @@
      <div class="main">
          <marquee class="marq" scrollamount="12" direction="left" style="margin-top: 20px;background: #e4c01f;">
              <div class="geek1 text-black">
-                 Welcome To Gurukul International School | Janjgir, C.G
+                 Welcome To Gurukul International School | Janjagir , A Day Boarding Sr. Sec. English Medium School Run By Mars Education Society - Janjgir
              </div>
 
          </marquee>
