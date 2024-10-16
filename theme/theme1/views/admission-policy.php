@@ -8,12 +8,7 @@
           <div class="breadcrumb__title">
             <h2 class="heading">Admission Policy</h2>
           </div>
-          <div class="breadcrumb__inner">
-            <ul>
-              <li><a href="<?php echo base_url()?>">Home</a></li>
-              <li>Admission Policy</li>
-            </ul>
-          </div>
+
         </div>
       </div>
     </div>

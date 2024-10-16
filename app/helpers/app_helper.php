@@ -75,10 +75,10 @@ function pdfCategory($category)
         'syllabus' => 'Syllabus'
     ];
     $assignment = [
-        'summar_vacation_assigment' => 'Summar Vacation Assigment',
-        'dussehra_holiday_assigment' => 'Dussehra Holiday Assigment',
-        'diwali_holiday_assigment' => 'Diwali Holiday Assigment',
-        'winter_vacation_assigment' => 'Winter Vacation Assigment'
+        'weekly_study_material' => 'Weekly Study Material',
+        'practice_sheet' => 'Practice Sheet',
+        'term_i' => 'Term-I',
+        'term_ii' => 'Term-II',
     ];
     $classTimeTable = [
         'class_time_table' => 'Class Time Table',

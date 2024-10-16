@@ -9,12 +9,7 @@
           <div class="breadcrumb__title">
             <h2 class="heading">Online Admission Form</h2>
           </div>
-          <div class="breadcrumb__inner">
-            <ul>
-              <li><a href="<?php echo base_url() ?>">Home</a></li>
-              <li>Online Admission Form</li>
-            </ul>
-          </div>
+
         </div>
       </div>
     </div>
@@ -37,26 +32,26 @@
           <form class="row g-3" method="POST">
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="text" class="form-control" name="name" id="name" value="<?php echo set_value('name')?>" placeholder="Your Name">
+                <input type="text" class="form-control" name="name" id="name" value="<?php echo set_value('name') ?>" placeholder="Your Name">
                 <label for="floatingName">Name</label>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="email" class="form-control" name="email" id="email" value="<?php echo set_value('email')?>" placeholder="Your Email">
+                <input type="email" class="form-control" name="email" id="email" value="<?php echo set_value('email') ?>" placeholder="Your Email">
                 <label for="floatingEmail">Email</label>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="number" class="form-control" name="mobile" id="mobile" value="<?php echo set_value('mobile')?>" placeholder="Phone Number">
+                <input type="text" class="form-control" name="mobile" id="mobile" value="<?php echo set_value('mobile') ?>" placeholder="Phone Number">
                 <label for="floatingPassword">Phone Number</label>
               </div>
             </div>
             <div class="col-md-6">
               <div class="col-md-12">
                 <div class="form-floating">
-                  <input type="text" class="form-control" name="student_name" id="student_name" value="<?php echo set_value('student_name')?>" placeholder="City">
+                  <input type="text" class="form-control" name="student_name" id="student_name" value="<?php echo set_value('student_name') ?>" placeholder="City">
                   <label for="floatingCity">Student Name</label>
                 </div>
               </div>
@@ -93,13 +88,13 @@
 
             <div class="col-6">
               <div class="form-floating">
-                <textarea class="form-control" name="address" placeholder="Address" id="address" style="height: 100px;"><?php echo set_value('address')?></textarea>
+                <textarea class="form-control" name="address" placeholder="Address" id="address" style="height: 100px;"><?php echo set_value('address') ?></textarea>
                 <label for="floatingTextarea">Address</label>
               </div>
             </div>
             <div class="col-6">
               <div class="form-floating">
-                <textarea class="form-control" id="message" name="message" placeholder="Query" id="floatingTextarea" style="height: 100px;"><?php echo set_value('message')?></textarea>
+                <textarea class="form-control" id="message" name="message" placeholder="Query" id="floatingTextarea" style="height: 100px;"><?php echo set_value('message') ?></textarea>
                 <label for="message">Query</label>
               </div>
             </div>

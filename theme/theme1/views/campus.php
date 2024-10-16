@@ -9,12 +9,7 @@
                     <div class="breadcrumb__title">
                         <h2 class="heading">Campus Overview</h2>
                     </div>
-                    <div class="breadcrumb__inner">
-                        <ul>
-                            <li><a href="<?php echo base_url()?>">Home</a></li>
-                            <li>Campus Overview</li>
-                        </ul>
-                    </div>
+
                 </div>
             </div>
         </div>

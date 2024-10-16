@@ -7,14 +7,9 @@
       <div class="col-xl-12">
         <div class="breadcrumb__content__wraper aos-init aos-animate" data-aos="fade-up">
           <div class="breadcrumb__title">
-            <h2 class="heading">Facilities</h2>
+            <h2 class="heading"><?php echo $cms->page_title; ?></h2>
           </div>
-          <div class="breadcrumb__inner">
-            <ul>
-              <li><a href="<?php echo base_url() ?>">Home</a></li>
-              <li><?php echo $aFacility->title ?></li>
-            </ul>
-          </div>
+
         </div>
       </div>
     </div>
