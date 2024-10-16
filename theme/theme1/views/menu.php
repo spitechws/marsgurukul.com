@@ -3,7 +3,7 @@
     <div class="">
         <div class="top-nav ">
             <ul class="">
-                <li class=""><a href="<?php echo base_url('') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
+                <li class=""><a href="<?php echo mediaUrl(config_item('cbsc_mandatory_disclosure'), 'site_settings') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
                 <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
                 <li class=""><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
                 <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>

@@ -81,6 +81,7 @@ const UPLOAD_SINGLE_PDF = [
     'prospectus' => 'Prospectus (.pdf)',
     'mess_fees' => 'Mess fees (.pdf)',
     'academic_calendar' => 'Academic Calendar',
+    'cbsc_mandatory_disclosure' => ' CBSE Mandatory Disclosure',
 ];
 
 const CONSTACT_DESIGNATION_LIST = [
