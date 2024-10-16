@@ -8,12 +8,7 @@
                     <div class="breadcrumb__title">
                         <h2 class="heading">Academic Staff</h2>
                     </div>
-                    <div class="breadcrumb__inner">
-                        <ul>
-                            <li><a href="<?php echo base_url() ?>">Home</a></li>
-                            <li>Academic Staff</li>
-                        </ul>
-                    </div>
+
                 </div>
             </div>
         </div>
@@ -33,18 +28,18 @@
     </div>
 
     <?php
-    $aContact = get_rows('contact', ['designation' => 'president']);
+    $aPrincpal = get_rows('contact', ['designation' => 'princpal']);
     $i = 1;
-    foreach ($aContact as $row) {
+    foreach ($aPrincpal as $row) {
     ?>
 
         <div class="row mb-3 p-3" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;">
             <div class="col-md-9" data-aos="fade-right">
-                <h3><?php echo $row->name; ?> <span class="text-danger"><?php echo CONSTACT_DESIGNATION_LIST['president'] ?></span></h3>
-                <p><?php echo $row->message; ?></p>
+                <h3><?php echo $row->name; ?> <span class="text-danger"><?php echo CONSTACT_DESIGNATION_LIST['princpal'] ?></span></h3>
+                <p style="text-align: justify;"><?php echo $row->message; ?></p>
             </div>
             <div class="col-md-3 " data-aos="fade-left">
-                <?php showImage($row->photo, [], 'contact') ?>
+                <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
             </div>
         </div>
     <?php
@@ -52,16 +47,17 @@
     ?>
 
     <?php
-    $aContact = get_rows('contact', ['designation' => 'vice_president']);
+    $aAdministrator = get_rows('contact', ['designation' => 'administrator']);
     $i = 1;
-    foreach ($aContact as $row) {
+    foreach ($aAdministrator as $row) {
     ?>
         <div class="row mt-5 p-3" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;">
             <div class="col-md-3" data-aos="fade-right">
-                <?php showImage($row->photo, [], 'contact') ?>
+                <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
+
             </div>
             <div class="col-md-9" data-aos="fade-left">
-                <h3><?php echo $row->name; ?> <span class="text-danger"><?php echo CONSTACT_DESIGNATION_LIST['vice_president'] ?></span></h3>
+                <h3><?php echo $row->name; ?> <span class="text-danger"><?php echo CONSTACT_DESIGNATION_LIST['administrator'] ?></span></h3>
                 <p><?php echo $row->message; ?></p>
             </div>
         </div>
@@ -81,7 +77,8 @@
                     <div class="card mx-auto" style="width: 10rem;">
                         <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
                         <div class="card-body text-center">
-                            <h6 class="card-title"><?php echo $row->name; ?></h6>
+                            <p class="card-title"><?php echo $row->name; ?></p>
+
                             <p><?php echo $row->subject; ?></p>
                         </div>
                     </div>
@@ -111,12 +108,17 @@
     <table class="table table-striped">
         <thead>
             <tr>
-                <th>Title</th>
+                <th>SN</th>
                 <th>Name</th>
                 <th>Designation</th>
                 <th>Teacher Image</th>
             </tr>
         </thead>
+        <style>
+            .teacher img {
+                width: 150px;
+            }
+        </style>
         <tbody>
             <?php
             $department = isset($_GET['department']) ? $_GET['department'] : '';
@@ -125,14 +127,17 @@
             foreach ($aTeacher as $row) { ?>
                 <tr>
                     <td><?php echo $i++; ?></td>
-                    <td><?php echo $row->title ?></td>
-                    <td><?php echo $row->name ?></td>
-                    <td><?php showImage($row->photo, ['class' => 'teacher-photo']) ?></td>
+                    <td><?php echo $row->name; ?></td>
+                    <td style="text-transform:capitalize;"><?php echo $row->designation; ?></td>
+                    <td class="teacher"><?php showImage($row->photo, 'class="teacher" style="width: 100px;"', 'contact'); ?></td>
                 </tr>
             <?php
             }
             ?>
         </tbody>
+
+
+
     </table>
 </div>
 

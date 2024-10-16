@@ -3,7 +3,7 @@
  <?php require_once('slider.php') ?>
  <?php require_once('popup.php') ?>
 
- <!-- <style>
+ <style>
      .sidebar {
          position: fixed;
          top: 50%;
@@ -16,17 +16,21 @@
          display: block;
          margin: 0 auto;
      }
+
+     .close :hover {
+         color: red !important;
+     }
  </style>
 
  <div class="sidebar">
      <button class="sidebar-button">Prospectus Download</button>
- </div> -->
+ </div>
 
  <div id="popup-card">
      <div id="popup-content">
          <img src="<?php echo siteAsset('popup.jpg') ?>" style="width: 500px;" alt="Popup Image">
          <div id="close-btn">
-             <b class="text-black">Close</b>
+             <b class="close">Close</b>
          </div>
          <div class="btn btn-danger"> <a class="text-white" href="<?php echo base_url('online-admission') ?>">Apply Now
          </div></a>
@@ -39,7 +43,7 @@
      <div class="main">
          <marquee class="marq" scrollamount="12" direction="left" style="margin-top: 20px;background: #e4c01f;">
              <div class="geek1 text-black">
-                 Welcome To Gurukul International School | Janjgir, C.G
+                 Welcome To Gurukul International School | Janjagir , A Day Boarding Sr. Sec. English Medium School Run By Mars Education Society - Janjgir
              </div>
 
          </marquee>
@@ -85,7 +89,6 @@
                      <div class="choose-cnt">
                          <h2>Welcome to <span>GIS, Janjgir</span> </h2>
                          <p align="justify">Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. </p>
-
                          <div class="equipmets">
                              <h3>GIS Campus Tour</h3>
                              <div class="owl-carousel owl-theme">
@@ -209,13 +212,14 @@
                                  <div class="col-md-3 col-sm-12" data-aos="fade-up">
                                      <div class="single__service">
                                          <div class="service__img">
-                                             <img src="<?php echo mediaUrl($row->image) ?>" class="img-fluid" alt="">
+                                             <img src="<?php echo mediaUrl($row->image); ?>" class="img-fluid" alt="">
                                          </div>
                                          <div class="service__content service__content__2">
-                                             <h3<?php echo $row->title; ?>< /h3>
-                                                 <p><?php echo get_substring($row->short_content, 200) ?></p>
+                                             <h3><?php echo $row->title; ?></h3>
+                                             <p><?php echo get_substring($row->short_content, 200); ?></p>
                                          </div>
                                          <div class="service__button">
+                                             <!-- Add button content if needed -->
                                          </div>
                                      </div>
                                  </div>
@@ -223,6 +227,7 @@
                                 }
                             }
                             ?>
+
                      </div>
                  </div>
              </div>

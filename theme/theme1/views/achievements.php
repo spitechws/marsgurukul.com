@@ -8,12 +8,7 @@
           <div class="breadcrumb__title">
             <h2 class="heading">Achievements</h2>
           </div>
-          <div class="breadcrumb__inner">
-            <ul>
-              <li><a href="<?php echo base_url() ?>">Home</a></li>
-              <li>Achievements</li>
-            </ul>
-          </div>
+
         </div>
       </div>
     </div>

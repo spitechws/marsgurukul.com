@@ -9,12 +9,7 @@
           <div class="breadcrumb__title">
             <h2 class="heading">Fee Structure</h2>
           </div>
-          <div class="breadcrumb__inner">
-            <ul>
-              <li><a href="<?php echo base_url()?>">Home</a></li>
-              <li>Fee Structure</li>
-            </ul>
-          </div>
+
         </div>
       </div>
     </div>
@@ -163,13 +158,13 @@
                           <table class="table">
                             <thead>
                               <tr class="transport-header" style="background-color: #CE3E11 ;color:white;">
-                                <th>TRANSPORT FEE (for 10 months)</th>
-                                <th>Up to 10 Km</th>
-                                <th>10 – 15 Km</th>
-                                <th>15 – 20 Km</th>
-                                <th>20 – 30 Km</th>
-                                <th>30 – 40 Km</th>
-                                <th>40 – 50 Km</th>
+                                <th class="text-white">TRANSPORT FEE (for 10 months)</th>
+                                <th class="text-white">Up to 10 Km</th>
+                                <th class="text-white">10 – 15 Km</th>
+                                <th class="text-white">15 – 20 Km</th>
+                                <th class="text-white">20 – 30 Km</th>
+                                <th class="text-white">30 – 40 Km</th>
+                                <th class="text-white">40 – 50 Km</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -201,14 +196,14 @@
             </h1>
             <div class="row">
               <div class="col-md-12">
-                <p><i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Books, Copies, Uniforms Other</p>
-                <p> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Educational Tours/Excursion.</p>
-                <p> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Educational Tours/Excursion.</p>
-                <p><i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fine of Rs 50/- per day shall be levied from the 13 day of the due month, if fee dues are not cleared on or before due</p>
-                <p> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees Does Not Include Cost Of Educational Tours/excursion.</p>
-                <b style="font-size: 14px;"><i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fee’s To Be Paid In Our Bank A/c – Bank Detail – Hdfc Branch, Janjgir. In Favour Of Gurukul International School, A/c – 50200026334770, Ifsc Code – Hdfc0009210</b>
-                <p> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Educational Tours/Excursion.</p>
-                <p><i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Account Office time 9:00 am to 3:00 pm on all working days.</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Books, Copies, Uniforms Other</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Educational Tours/Excursion.</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Educational Tours/Excursion.</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fine of Rs 50/- per day shall be levied from the 13 day of the due month, if fee dues are not cleared on or before due</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees Does Not Include Cost Of Educational Tours/excursion.</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fee’s To Be Paid In Our Bank A/c – Bank Detail – Hdfc Branch, Janjgir. In Favour Of Gurukul International School, A/c – 50200026334770, Ifsc Code – Hdfc0009210</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Fees does not include cost of Educational Tours/Excursion.</p>
+                <p class="text-start"> <i class="fa-regular fa-circle-right" style=" font-weight: 900;  font-size: 17px;  color: #dc3545;"></i> Account Office time 9:00 am to 3:00 pm on all working days.</p>
 
               </div>
             </div>

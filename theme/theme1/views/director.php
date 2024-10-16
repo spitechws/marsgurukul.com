@@ -9,12 +9,7 @@
           <div class="breadcrumb__title">
             <h2 class="heading">Meet Our Directors</h2>
           </div>
-          <div class="breadcrumb__inner">
-            <ul>
-              <li><a href="<?php echo base_url() ?>">Home</a></li>
-              <li>Meet Our Directors</li>
-            </ul>
-          </div>
+
         </div>
       </div>
     </div>
@@ -35,7 +30,7 @@
           <p><?php echo $row->message; ?></p>
         </div>
         <div class="col-md-3 " data-aos="fade-left">
-           <?php showImage($row->photo,[],'contact') ?>
+          <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
         </div>
       </div>
     <?php } ?>
@@ -48,7 +43,7 @@
     ?>
       <div class="row mb-3">
         <div class="col-md-3" data-aos="fade-right">
-           <?php showImage($row->photo,[],'contact') ?>
+          <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
         </div>
         <div class="col-md-9" data-aos="fade-left">
           <h3><?php echo $row->name; ?> <span>(<?php echo CONSTACT_DESIGNATION_LIST[$designation] ?>)</span></h3>
@@ -69,7 +64,7 @@
           <p><?php echo $row->message; ?></p>
         </div>
         <div class="col-md-3 " data-aos="fade-left">
-           <?php showImage($row->photo,[],'contact') ?>
+          <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
         </div>
       </div>
     <?php } ?>
@@ -86,7 +81,7 @@
           <p><?php echo $row->message; ?></p>
         </div>
         <div class="col-md-3 " data-aos="fade-left">
-           <?php showImage($row->photo,[],'contact') ?>
+          <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
         </div>
       </div>
     <?php } ?>
@@ -103,7 +98,7 @@
           <p><?php echo $row->message; ?></p>
         </div>
         <div class="col-md-3 " data-aos="fade-left">
-          <?php showImage($row->photo,[],'contact') ?>
+          <?php showImage($row->photo, ['class' => 'card-img-top'], 'contact') ?>
         </div>
       </div>
     <?php } ?>

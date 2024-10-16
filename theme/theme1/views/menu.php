@@ -3,17 +3,12 @@
     <div class="">
         <div class="top-nav ">
             <ul class="">
-
                 <li class=""><a href="<?php echo base_url('') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
                 <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
-
                 <li class=""><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
-                <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_address'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_address'); ?></a></li>
                 <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
-
                 <li class=""><a href="<?php echo base_url('online-admission') ?>" class="disclosure"> Apply Online</a></li>
                 <li class=""><a href="<?php echo base_url('student-zone') ?>" class="disclosure"> Student Zone</a></li>
-
             </ul>
         </div>
     </div>
@@ -22,13 +17,15 @@
 
 <!-- headar section start -->
 <header>
+
     <div class="headerarea headerarea__2 header__sticky header__area">
+
         <div class="container desktop__menu__wrapper">
             <div class="row">
                 <div class="col-md-4">
                     <div class="headerarea__left">
                         <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="<?php echo base_url() ?>"><img class="img-fluid" style="width: 370px;" src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo"></a>
+                            <a href="<?php echo base_url() ?>"><img class="img-fluid" src="<?php echo siteAsset('img/gis.jpg') ?>" alt="logo"></a>
                         </div>
                     </div>
                 </div>
@@ -71,8 +68,8 @@
                                     <ul class="headerarea__submenu">
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('online-admission') ?>">Online Admission Form</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('fees_structure'), 'site_settings') ?>">Fees</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('mess_fees'), 'site_settings') ?>">Mess Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('fees') ?>">Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('mess-fees') ?>">Mess Fees</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('tc') ?>">TC</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('download') ?>">Download</a></li>

@@ -35,9 +35,20 @@ const GALLERY_CATEGORY = [
 ];
 
 const RESETABLE_TABLES = [
-    "content", "career", "download", "enquiry", "gallery", "facility",
-    "job_application", "subscriber", "post_category", "post",
-    "page_component", "topper", "testimonial", "user_permission"
+    "content",
+    "career",
+    "download",
+    "enquiry",
+    "gallery",
+    "facility",
+    "job_application",
+    "subscriber",
+    "post_category",
+    "post",
+    "page_component",
+    "topper",
+    "testimonial",
+    "user_permission"
 ];
 
 const BUTTON_DELETE = 'Delete';
@@ -74,6 +85,8 @@ const UPLOAD_SINGLE_PDF = [
 const CONSTACT_DESIGNATION_LIST = [
     'president' => 'President',
     'vice_president' => 'Vice President',
+    'princpal' => 'Princpal',
+    'administrator' => 'Administrator',
     'secretary' => 'Secretary',
     'tresurer' => 'Tresurer',
     'director' => 'Director',
@@ -104,6 +117,7 @@ const DEPARTMENT_LIST = [
 const CONSTACT_TITLE = [
     'Mr' => 'Mr',
     'Mrs' => 'Mrs',
+    'Ms' => 'Ms',
 ];
 
 
