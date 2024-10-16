@@ -22,9 +22,7 @@
      }
  </style>
 
- <div class="sidebar">
-     <button class="sidebar-button">Prospectus Download</button>
- </div>
+
  <div id="popup-card">
      <div id="popup-content">
          <img src="<?php echo siteAsset('popup.jpg') ?>" style="width: 500px;" alt="Popup Image">
