@@ -25,17 +25,28 @@
  <div class="sidebar">
      <button class="sidebar-button">Prospectus Download</button>
  </div>
-
  <div id="popup-card">
      <div id="popup-content">
          <img src="<?php echo siteAsset('popup.jpg') ?>" style="width: 500px;" alt="Popup Image">
          <div id="close-btn">
-             <b class="close">Close</b>
+             <b id="close">Close</b>
          </div>
-         <div class="btn btn-danger"> <a class="text-white" href="<?php echo base_url('online-admission') ?>">Apply Now
-         </div></a>
+         <div class="btn btn-danger">
+             <a class="text-white" href="<?php echo base_url('online-admission') ?>">Apply Now</a>
+         </div>
      </div>
  </div>
+ <script>
+     const close = document.getElementById('close');
+     // Change color to red on mouseover
+     close.addEventListener('mouseover', () => {
+         close.style.color = 'red';
+     });
+     // Revert color back to original on mouseout
+     close.addEventListener('mouseout', () => {
+         close.style.color = ''; // Reset to original color (inherited or default)
+     });
+ </script>
 
 
  </div>

@@ -7,8 +7,8 @@ class Home extends Base_Controller
         parent::__construct();
         $this->load->model('HomeModel', 'oMainModel');
         $adminModels = [
-            'admin/Uploads_model',           
-            'admin/Contact_model',           
+            'admin/Uploads_model',
+            'admin/Contact_model',
             'admin/Gallery_model'
         ];
         $this->load->models($adminModels);
@@ -39,8 +39,13 @@ class Home extends Base_Controller
     {
         $data = $this->loadCommonData($page_name);
         $aCMS = [
-            'privacy-policy', 'webinar', 'college',
-            'programme-and-courses', 'admission-open', 'admission-form', 'programme-and-courses'
+            'privacy-policy',
+            'webinar',
+            'college',
+            'programme-and-courses',
+            'admission-open',
+            'admission-form',
+            'programme-and-courses'
         ];
         $view_name = in_array($page_name, $aCMS) ? 'cms' : $page_name;
         switch ($page_name) {
@@ -89,6 +94,8 @@ class Home extends Base_Controller
             case "admission-policy":
                 break;
 
+            case "academic_calendar":
+                break;
             case "fees":
                 break;
             case "mess-fees":
