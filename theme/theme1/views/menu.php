@@ -68,8 +68,8 @@
                                     <ul class="headerarea__submenu">
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('online-admission') ?>">Online Admission Form</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('fees_structure'), 'site_settings') ?>">Fees</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('mess_fees'), 'site_settings') ?>">Mess Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('fees') ?>">Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo base_url('mess-fees') ?>">Mess Fees</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('tc') ?>">TC</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('download') ?>">Download</a></li>

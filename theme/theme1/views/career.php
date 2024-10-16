@@ -8,18 +8,12 @@
           <div class="breadcrumb__title">
             <h2 class="heading">Career</h2>
           </div>
-          <div class="breadcrumb__inner">
-            <ul>
-              <li><a href="<?php echo base_url() ?>">Home</a></li>
-              <li>Career</li>
-            </ul>
-          </div>
+
         </div>
       </div>
     </div>
   </div>
 </div>
-
 <section>
   <div class="container">
     <div class="row">

@@ -186,10 +186,10 @@
                         <div class="tab-pane fade" id="pills-assigment" role="tabpanel" aria-labelledby="pills-assigment-tab">
                             <div class="d-flex align-items-start" style=" overflow: scroll;">
                                 <div class="nav flex-column nav-pills me-3" style="      margin-left: 20px;  width: 341px;" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                    <button class="nav-link active " id="v-pills-Summar-tab" data-bs-toggle="pill" data-bs-target="#v-pills-Summar" type="button" role="tab" aria-controls="v-pills-Summar" aria-selected="true">Summer Vacation Assignment</button>
-                                    <button class="nav-link" id="v-pills-dussehra -tab" data-bs-toggle="pill" data-bs-target="#v-pills-dussehra " type="button" role="tab" aria-controls="v-pills-dussehra" aria-selected="false">Dussehra Holiday Assignment</button>
-                                    <button class="nav-link" id="v-pills-Diwali -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Diwali " type="button" role="tab" aria-controls="v-pills-Diwali" aria-selected="false">Diwali Holiday Assignment</button>
-                                    <button class="nav-link" id="v-pills-Winter -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Winter " type="button" role="tab" aria-controls="v-pills-Winter" aria-selected="false">Winter Vacation Assignment</button>
+                                    <button class="nav-link active " id="v-pills-Summar-tab" data-bs-toggle="pill" data-bs-target="#v-pills-Summar" type="button" role="tab" aria-controls="v-pills-Summar" aria-selected="true">Weekly Study Material</button>
+                                    <button class="nav-link" id="v-pills-dussehra -tab" data-bs-toggle="pill" data-bs-target="#v-pills-dussehra " type="button" role="tab" aria-controls="v-pills-dussehra" aria-selected="false">Practice Sheet</button>
+                                    <button class="nav-link" id="v-pills-Diwali -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Diwali " type="button" role="tab" aria-controls="v-pills-Diwali" aria-selected="false">Term-I</button>
+                                    <button class="nav-link" id="v-pills-Winter -tab" data-bs-toggle="pill" data-bs-target="#v-pills-Winter " type="button" role="tab" aria-controls="v-pills-Winter" aria-selected="false">Term-II</button>
                                 </div>
                                 <div class="container">
                                     <div class="row">
@@ -207,7 +207,7 @@
                                                             </thead>
                                                             <tbody>
                                                                 <?php
-                                                                $pdfs = get_rows('uploads', ['category' => 'summar_vacation_assigment']);
+                                                                $pdfs = get_rows('uploads', ['category' => 'weekly_study_material']);
                                                                 $i = 1;
                                                                 foreach ($pdfs as $row) {
                                                                 ?>
@@ -242,7 +242,7 @@
                                                                                 </thead>
                                                                                 <tbody>
                                                                                     <?php
-                                                                                    $pdfs = get_rows('uploads', ['category' => 'dussehra_holiday_assigment']);
+                                                                                    $pdfs = get_rows('uploads', ['category' => 'practice_sheet']);
                                                                                     $i = 1;
                                                                                     foreach ($pdfs as $row) {
                                                                                     ?>
@@ -282,7 +282,7 @@
                                                                                 </thead>
                                                                                 <tbody>
                                                                                     <?php
-                                                                                    $pdfs = get_rows('uploads', ['category' => 'diwali_holiday_assigment']);
+                                                                                    $pdfs = get_rows('uploads', ['category' => 'term_i']);
                                                                                     $i = 1;
                                                                                     foreach ($pdfs as $row) {
                                                                                     ?>
@@ -326,7 +326,7 @@
                                                                                 </thead>
                                                                                 <tbody>
                                                                                     <?php
-                                                                                    $pdfs = get_rows('uploads', ['category' => 'winter_vacation_assigment']);
+                                                                                    $pdfs = get_rows('uploads', ['category' => 'term_ii']);
                                                                                     $i = 1;
                                                                                     foreach ($pdfs as $row) {
                                                                                     ?>
