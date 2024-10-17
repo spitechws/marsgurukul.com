@@ -40,7 +40,7 @@
                                 <li><a class="headerarea__has__dropdown" href="">About Us
                                         <i class="icofont-rounded-down"></i>
                                     </a>
-                                    <ul class="headerarea__submenu">
+                                    <ul class="headerarea__submenu" style="width: 250px;">
                                         <li><a href="<?php echo base_url('about-us') ?>">About MARS Gurukul</a></li>
                                         <li><a href="<?php echo base_url('director') ?>">Meet Our Directors</a></li>
                                         <li><a href="<?php echo base_url('achievements') ?>">Achievements</a></li>
