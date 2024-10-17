@@ -3,25 +3,7 @@
  <?php require_once('slider.php') ?>
  <?php require_once('popup.php') ?>
 
- <style>
-     .sidebar {
-         position: fixed;
-         top: 50%;
-         right: 0;
-         transform: translateY(-50%);
-         text-align: center;
-     }
-
-     .sidebar-button {
-         display: block;
-         margin: 0 auto;
-     }
-
-     .close :hover {
-         color: red !important;
-     }
- </style>
-
+ <!-- popup start -->
 
  <div id="popup-card">
      <div id="popup-content">
@@ -36,25 +18,21 @@
  </div>
  <script>
      const close = document.getElementById('close');
-     // Change color to red on mouseover
      close.addEventListener('mouseover', () => {
          close.style.color = 'red';
      });
-     // Revert color back to original on mouseout
      close.addEventListener('mouseout', () => {
-         close.style.color = ''; // Reset to original color (inherited or default)
+         close.style.color = '';
      });
  </script>
+ <!-- popup close -->
 
-
- </div>
  <main class="main_wrapper overflow-hidden">
      <div class="main">
          <marquee class="marq" scrollamount="12" direction="left" style="margin-top: 20px;background: #e4c01f;">
              <div class="geek1 text-black">
                  Welcome To Gurukul International School | Janjagir , A Day Boarding Sr. Sec. English Medium School Run By Mars Education Society - Janjgir
              </div>
-
          </marquee>
      </div>
      <section class="why-choose mt-md-5">
@@ -100,37 +78,29 @@
                          <p align="justify">Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. </p>
                          <div class="equipmets">
                              <h3>GIS Campus Tour</h3>
-                             <div class="owl-carousel owl-theme">
-                                 <div class="item">
-                                     <img src="<?php echo siteAsset('img/gallery/1.JPG') ?>" alt="">
+                             <div class="swiper mySwiper">
+                                 <div class="swiper-wrapper">
+                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/1.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/2.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/3.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/4.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/5.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/6.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/7.jpg') ?>" alt=""></div>
                                  </div>
-                                 <div class="item">
-                                     <img src="<?php echo siteAsset('img/gallery/2.JPG') ?>" alt="">
-                                 </div>
-                                 <div class="item">
-                                     <img src="<?php echo siteAsset('img/gallery/3.JPG') ?>" alt="">
-                                 </div>
-                                 <div class="item">
-                                     <img src="<?php echo siteAsset('img/gallery/4.JPG') ?>" alt="">
-                                 </div>
-                                 <div class="item">
-                                     <img src="<?php echo siteAsset('img/gallery/5.JPG') ?>" alt="">
-                                 </div>
+                                 <div class="swiper-pagination"></div>
                              </div>
                          </div>
+
                      </div>
                  </div>
+
              </div>
          </div>
      </section>
-
-
-
-     <!-- aboutarea__2__section__start -->
      <div class="aboutarea__2 sp_top_30">
          <div class="container">
              <div class="row">
-
                  <div class="col-md-6 col-sm-12 col-12" data-aos="fade-up">
                      <div class="aboutarea__content__wraper">
                          <div class="aboutarea__button">
@@ -160,10 +130,6 @@
              </div>
          </div>
      </div>
-     <!-- aboutarea__2__section__end -->
-
-     <!-- Chairman's message start -->
-
      <section>
          <div class="ch-msg">
              <div class="container">
@@ -198,11 +164,6 @@
              </div>
          </div>
      </section>
-
-     <!-- Chairman's message end -->
-
-
-     <!-- populer__section__start -->
      <div class="populerarea__2 sp_top_50 sp_bottom_50">
          <div class="container">
              <div class="row">
@@ -243,9 +204,6 @@
          </div>
      </div>
      </div>
-
-     <!-- populer__section__end-->
-     <!-- counter__section__start -->
      <div class="counterarea sp_bottom_100 sp_top_50">
          <div class="container">
              <div class="aboutarea__button text-center">
@@ -303,10 +261,6 @@
              </div>
          </div>
      </div>
-     <!-- counter__section__end-->
-
-     <!-- Announcement Section Start -->
-
      <div class="container info-sec mt-5 mb-4">
          <div class="row">
              <div class="col-md-12">
@@ -400,74 +354,21 @@
              </div>
          </div>
      </section>
-
-
-     <section class="gal-sec" style="background-image:url(<?php echo siteAsset('img/gal-bg-4.jpg') ?>)">
-
-         <div class="container mt-5 gallery-sec">
-             <div class="row pt-3">
-                 <div class="col-md-12">
-                     <h2>Our <span>Gallery</span></h2>
-                     <hr>
-                 </div>
-             </div>
-         </div>
-
-         <section id="carousel">
-             <div class="container mt-5">
-                 <div class="schoolgallery owl-carousel owl-theme">
-                     <?php
-                        if (!empty($aGalleryImages)) {
-                            foreach ($aGalleryImages as $row) {
-                        ?>
-                             <div class="item">
-                                 <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                                     <div class="gallery_product  filter sprinkle">
-                                         <a href="<?php echo mediaUrl($row->image) ?>" data-lightbox="mygallery">
-                                             <img src="<?php echo mediaUrl($row->image) ?>" class="img-responsive">
-                                         </a>
-                                     </div>
-                                 </div>
-                             </div>
-                     <?php
-                            }
-                        }
-                        ?>
-                 </div>
-             </div>
-         </section>
-
-     </section>
-
-     <section id="carousel">
+     <section>
          <div class="container mt-5">
              <div class="aboutarea__button text-center">
                  <div class="default__small__button">Testimonial</div>
              </div>
-             <div class="aboutarea__headding heading__underline text-center mb-5">
-                 <h2>Students</h2>
-             </div>
-             <div class="owl-carousel owl-theme">
-                 <?php
-                    if (!empty($aTestimonial)) {
-                        foreach ($aTestimonial as $row) {
-                    ?>
-                         <div class="item">
-                             <div class="card  text-center  shadow p-3 mb-5 bg-body rounded">
-                                 <p class="mx-3 pt-5"><?php echo get_substring($row->short_content, 200) ?></p>
-                                 <img src="<?php echo mediaUrl($row->image) ?>" class="img-fluid w-25 mx-auto my-4" alt="testimonial images">
-                                 <h4 class="mb-5"><?php echo $row->title; ?></h4>
-                             </div>
-                         </div>
-                 <?php
-                        }
-                    }
-                    ?>
-
+         </div>
+         <div class="container">
+             <div class="row">
+                 <div class="col-md-12">
+                     <script src="https://static.elfsight.com/platform/platform.js" async></script>
+                     <div class="elfsight-app-6266f558-a65a-4ab0-b2d7-8c2c599306f9" data-elfsight-app-lazy></div>
+                 </div>
              </div>
          </div>
      </section>
-
 
 
      <?php require_once('footer.php') ?>

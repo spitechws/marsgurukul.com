@@ -29,13 +29,13 @@
     <?php
     }
     ?>
+    <link rel="stylesheet" type="text/css" href="<?php echo siteAsset('engine1/style.css') ?>" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="<?php echo siteAsset('engine1/style.css') ?>" />
     <meta name="robots" content="index,follow">
     <link rel="icon" href="https://marsgurukul.com/theme/theme1/assets/img/gis.jpg" type="image/x-icon">
     <meta name="description" content="Gurukul International School in Janjgir provides exceptional education with a focus on academics, extracurricular activities, and overall development. Nurturing young minds with experienced faculty, modern facilities, and a supportive learning environment.">
@@ -52,9 +52,7 @@
     <meta name="twitter:site" content="@gurukulinternational">
     <meta name="twitter:creator" content="@gurukulinternational">
     <meta name="facebook-domain-verification" content="">
-
-
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 </head>
 
 <!-- The social media icon bar -->
@@ -107,5 +105,28 @@
         color: white;
     }
 </style>
+<style>
+    .sidebar {
+        position: fixed;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        text-align: center;
+    }
+
+    .sidebar-button {
+        display: block;
+        margin: 0 auto;
+    }
+
+    .close :hover {
+        color: red !important;
+    }
+</style>
+
+
+
+
+</div>
 
 <body class="body__wrapper">

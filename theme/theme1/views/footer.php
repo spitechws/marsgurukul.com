@@ -92,20 +92,13 @@
                     <p>&copy; <?php echo config_item('copyright_text'); ?> </p>
                 </div>
             </div>
-
-
         </div>
     </div>
-
 </div>
 </div>
 <!-- footer__section__end -->
 
 </main>
-
-
-
-
 
 <!-- JS here -->
 <?php
@@ -114,6 +107,7 @@ $css = [
     "js/vendor/jquery-3.6.0.min.js",
     "js/popper.min.js",
     "js/bootstrap.min.js",
+    "js/owl.carousel.min.js",
     "js/isotope.pkgd.min.js",
     "js/slick.min.js",
     "js/jquery.meanmenu.min.js",
@@ -127,8 +121,6 @@ $css = [
     "js/plugins.js",
     "js/swiper-bundle.min.js",
     "js/main.js",
-    "js/owl.carousel.min.js",
-    "js/custom.js"
 ];
 foreach ($css as $link) {
 ?>
@@ -141,48 +133,19 @@ foreach ($css as $link) {
 <script src="https://kit.fontawesome.com/dd6927e325.js" crossorigin="anonymous"></script>
 <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
-<script>
-    $(document).ready(function() {
-        $('.owl-carousel').owlCarousel({
-            loop: true,
-            margin: 10,
-            nav: true,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                600: {
-                    items: 2
-                },
-                1000: {
-                    items: 3
-                }
-            }
-        })
-    })
-</script>
-
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 <script>
-    $(document).ready(function() {
-        $('.schoolgallery').owlCarousel({
-            loop: true,
-            margin: 10,
-            nav: true,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                600: {
-                    items: 2
-                },
-                1000: {
-                    items: 3
-                }
-            }
-        })
-    })
+    var swiper = new Swiper(".mySwiper", {
+        slidesPerView: 3,
+        spaceBetween: 30,
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+    });
 </script>
+
 <script>
     var url = 'https://wati-integration-service.clare.ai/ShopifyWidget/shopifyWidget.js?95951';
     var s = document.createElement('script');
