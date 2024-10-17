@@ -3,7 +3,7 @@
     <div class="">
         <div class="top-nav ">
             <ul class="">
-                <li class=""><a href="<?php echo base_url('') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
+                <li class=""><a href="<?php echo mediaUrl(config_item('cbsc_mandatory_disclosure'), 'site_settings') ?>" class="disclosure"> CBSE Mandatory Disclosure</a></li>
                 <li class=""><a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="disclosure"> Prospectus Download</a></li>
                 <li class=""><a style="font-family: math;" href="tel:<?php echo config_item('site_contact'); ?>" class="phone"><i class="fa-solid fa-phone-volume"></i> <?php echo config_item('site_contact'); ?></a></li>
                 <li class=""><a style="font-family: math;" href="mailto:<?php echo config_item('site_email'); ?>"><i class="fa-regular fa-envelope"></i> <?php echo config_item('site_email'); ?></a></li>
@@ -40,7 +40,7 @@
                                 <li><a class="headerarea__has__dropdown" href="">About Us
                                         <i class="icofont-rounded-down"></i>
                                     </a>
-                                    <ul class="headerarea__submenu">
+                                    <ul class="headerarea__submenu" style="width: 250px;">
                                         <li><a href="<?php echo base_url('about-us') ?>">About MARS Gurukul</a></li>
                                         <li><a href="<?php echo base_url('director') ?>">Meet Our Directors</a></li>
                                         <li><a href="<?php echo base_url('achievements') ?>">Achievements</a></li>
@@ -68,8 +68,8 @@
                                     <ul class="headerarea__submenu">
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('online-admission') ?>">Online Admission Form</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('admission-policy') ?>">Admission Policy</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo base_url('fees') ?>">Fees</a></li>
-                                        <li><a style="font-size: 13px;" href="<?php echo base_url('mess-fees') ?>">Mess Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('fees_structure'), 'site_settings') ?> " target="_blank">Fees</a></li>
+                                        <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('mess_fees'), 'site_settings') ?>">Mess Fees</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo mediaUrl(config_item('academic_calendar'), 'site_settings') ?>" target="_blank">Academic Calendar</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('tc') ?>">TC</a></li>
                                         <li><a style="font-size: 13px;" href="<?php echo base_url('download') ?>">Download</a></li>

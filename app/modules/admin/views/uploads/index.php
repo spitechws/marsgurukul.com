@@ -10,9 +10,9 @@
                         <a class="nav-link <?php echo ($action === 'general') ? 'active' : ''; ?>" href="<?php echo $url ?>=general">Single PDF</a>
                     </li>
 
-                    <li role="presentation" class="<?php get_active('cbse_mandatory', $action) ?>">
+                    <!-- <li role="presentation" class="<?php get_active('cbse_mandatory', $action) ?>">
                         <a class="nav-link  <?php echo ($action === 'cbse_mandatory') ? 'active' : ''; ?>" href="<?php echo $url ?>=cbse_mandatory">CBSE Mandatory Disclosure</a>
-                    </li>
+                    </li> -->
                     <li role="presentation" class="<?php get_active('examination', $action) ?>">
                         <a class="nav-link  <?php echo ($action === 'examination') ? 'active' : ''; ?>" href="<?php echo $url ?>=examination">Examination</a>
                     </li>

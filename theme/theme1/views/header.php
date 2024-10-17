@@ -29,31 +29,30 @@
     <?php
     }
     ?>
+    <link rel="stylesheet" type="text/css" href="<?php echo siteAsset('engine1/style.css') ?>" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="<?php echo siteAsset('engine1/style.css') ?>" />
     <meta name="robots" content="index,follow">
+    <link rel="icon" href="https://marsgurukul.com/theme/theme1/assets/img/gis.jpg" type="image/x-icon">
     <meta name="description" content="Gurukul International School in Janjgir provides exceptional education with a focus on academics, extracurricular activities, and overall development. Nurturing young minds with experienced faculty, modern facilities, and a supportive learning environment.">
     <meta name="keywords" content="Gurukul International School Janjgir, best school in Janjgir, top education in Janjgir, CBSE school Janjgir, quality education Janjgir, extracurricular activities Janjgir, modern learning facilities Janjgir, supportive learning environment, school in Chhattisgarh, Gurukul School Chhattisgarh, CBSE affiliated school Janjgir, holistic development, school with experienced faculty, character building, personality development, creative activities, student-focused education, child-centric learning, best academics in Janjgir, value-based education, skill development Janjgir, technology-enabled classrooms, safe learning environment, well-equipped labs, sports activities, cultural events, arts and crafts, modern infrastructure, experienced teachers, parental involvement, student counseling, academic support, continuous evaluation, smart classes, digital learning, environmental awareness, project-based learning, interactive teaching, affordable school fees, student engagement, teamwork encouragement, leadership development, educational trips, science and technology, library facilities, language proficiency, communication skills, science lab, computer lab, playground, physical education, music and dance, art education, homework assistance, competitive exam preparation, career guidance, innovation in education, 21st-century skills, child development, student well-being, mental health support, supportive administration, school excellence, parent-teacher meetings, regular assessments, student achievements, scholarships, top-ranking school, Janjgir education hub, inclusive education, personalized attention, Gurukul community, environmental initiatives, academic success, supportive learning culture, stress-free learning, discipline and values, extracurricular excellence, Gurukul International School admissions, international school standards, co-educational school, innovation projects, STEM education, language classes, public speaking, confidence building, environmental conservation, school clubs, house activities, community service, life skills, healthy environment, modern amenities, child safety, school events, annual functions, inter-school competitions, student participation, self-esteem building, creativity promotion, curiosity-driven learning, language lab, primary education, secondary education, higher secondary education, digital literacy, school leadership, faculty development, progressive learning, Gurukul values, ethical values, social responsibility, tradition and modernity, learning through play, peer learning, emotional support, proactive learning, value education, holistic student growth, happy schooling, admission process, admissions open, Janjgir schools, experienced faculty, individual support, academic discipline, co-curricular activities, life at Gurukul, premier education, school with sports facilities, role-based learning, quality infrastructure, inspiring future leaders, early childhood education, innovative teaching methods, after-school activities, student-friendly environment, overall development, best education Chhattisgarh, engaging lessons, hands-on learning, holistic approach, and Gurukul mission.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Welcome To Gurukul International School | Janjgir, Chhattisgarh">
     <meta property="og:description" content="Gurukul International School in Janjgir offers comprehensive education focused on academic excellence, personality development, and extracurricular activities. We provide a nurturing environment where students are encouraged to grow into confident and responsible individuals.">
-    <meta property="og:image" content="https://marsgurukul.com/assets/img/site.jpg">
+    <meta property="og:image" content="https://marsgurukul.com/theme/theme1/assets/img/gis.jpg">
     <meta property="og:url" content="https://www.marsgurukul.com/">
     <meta property="og:site_name" content="Gurukul International School">
-    <link rel="icon" href="<?php echo siteAsset('img/site.jpg') ?>" type="image/png">
     <meta name="twitter:title" content="Gurukul International School - Quality Education in Janjgir">
     <meta name="twitter:description" content="Gurukul International School in Janjgir provides quality education with a strong focus on academics, extracurricular activities, and student development. Join us for a well-rounded learning experience.">
     <meta name="twitter:image" content="https://www.marsgurukul.com/assets/img/site.jpg">
     <meta name="twitter:site" content="@gurukulinternational">
     <meta name="twitter:creator" content="@gurukulinternational">
     <meta name="facebook-domain-verification" content="">
-
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 </head>
 
 <!-- The social media icon bar -->
@@ -106,5 +105,28 @@
         color: white;
     }
 </style>
+<style>
+    .sidebar {
+        position: fixed;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        text-align: center;
+    }
+
+    .sidebar-button {
+        display: block;
+        margin: 0 auto;
+    }
+
+    .close :hover {
+        color: red !important;
+    }
+</style>
+
+
+
+
+</div>
 
 <body class="body__wrapper">

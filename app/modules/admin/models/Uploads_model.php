@@ -51,11 +51,13 @@ class Uploads_model extends MY_Model
         $fees_structure = fileUpload('fees_structure', 'site_settings');
         $mess_fees = fileUpload('mess_fees', 'site_settings');
         $academic_calendar = fileUpload('academic_calendar', 'site_settings');
+        $cbsc_mandatory_disclosure = fileUpload('cbsc_mandatory_disclosure', 'site_settings');
         $aInput = array(
             "mess_fees" => $mess_fees['file'],
             "prospectus" => $prospectus['file'],
             "fees_structure" => $fees_structure['file'],
             "academic_calendar" => $academic_calendar['file'],
+            "cbsc_mandatory_disclosure" => $cbsc_mandatory_disclosure['file'],
         );
         foreach ($aInput as $key => $value) {
             $aWhere = ["name" => $key];
