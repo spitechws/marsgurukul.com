@@ -100,7 +100,7 @@
                 <div class="col-6">
                     <div class="mobile-logo">
                         <a class="logo__dark" href="<?php echo base_url('') ?>">
-                            <img src="<?php echo siteAsset('img/gislogo.png') ?>" alt="logo">
+                            <img src="<?php echo siteAsset('img/gis.jpg') ?>" alt="logo">
                         </a>
                     </div>
                 </div>

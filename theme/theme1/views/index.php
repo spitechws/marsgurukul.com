@@ -43,7 +43,7 @@
                          <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font>Admission 2024-25</font> <span><a href=" <?php echo base_url('online-admission') ?>" style="color:#1e5639;">Click here</a></span>
+                                 <font>Admission 2025-26</font> <span><a href=" <?php echo base_url('online-admission') ?>" style="color:#1e5639;">Click here</a></span>
                              </h3>
                              <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
                          </div>
@@ -85,8 +85,7 @@
                                      <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/3.jpg') ?>" alt=""></div>
                                      <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/4.jpg') ?>" alt=""></div>
                                      <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/5.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/6.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/7.jpg') ?>" alt=""></div>
+                                     
                                  </div>
                                  <div class="swiper-pagination"></div>
                              </div>
