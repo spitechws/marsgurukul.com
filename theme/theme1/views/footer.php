@@ -86,15 +86,25 @@
                 </div>
             </div>
         </div>
-        <div class="footerarea__copyright__wrapper footerarea__copyright__wrapper__2">
-            <div class="col-md-12">
+
+    </div>
+</div>
+</div>
+<div class="footerarea__copyright__wrapper footerarea__copyright__wrapper__2" style=" background: #4DC0E5;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
                 <div class="footerarea__copyright__content footerarea__copyright__content__2 text-center">
                     <p>&copy; <?php echo config_item('copyright_text'); ?> </p>
                 </div>
             </div>
+            <div class="col-md-6">
+                <div class="footerarea__copyright__content footerarea__copyright__content__2 text-center">
+                    <p>Develop by ❤️ <a href="https://spitech.in" class="text-white">spitech</a></p>
+                </div>
+            </div>
         </div>
     </div>
-</div>
 </div>
 <!-- footer__section__end -->
 
