@@ -80,12 +80,14 @@
                              <h3>GIS Campus Tour</h3>
                              <div class="swiper mySwiper">
                                  <div class="swiper-wrapper">
-                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/1.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/2.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/3.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/4.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="150px" src="<?php echo siteAsset('img/gallery/5.jpg') ?>" alt=""></div>
-                                     
+                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/1.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/2.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/3.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/4.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/5.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/8.jpg') ?>" alt=""></div>
+                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/9.jpg') ?>" alt=""></div>
+
                                  </div>
                                  <div class="swiper-pagination"></div>
                              </div>
