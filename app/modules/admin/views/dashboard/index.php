@@ -149,4 +149,13 @@ try {
             <div class="card-subtitle">Manage academic calendar</div>
         </a>
     </div>
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="<?php echo base_url('admin_uploads?action=examination'); ?>" class="quick-access-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="icon-wrapper" style="background: rgba(255, 255, 255, 0.2);">
+                <i class="bi bi-mortarboard" style="color: white;"></i>
+            </div>
+            <div class="card-title" style="color: white;">Student Zone</div>
+            <div class="card-subtitle" style="color: rgba(255, 255, 255, 0.9);">Manage student zone content</div>
+        </a>
+    </div>
 </div>
