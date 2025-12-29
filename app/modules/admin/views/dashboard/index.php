@@ -1,16 +1,16 @@
 <?php
 // Get statistics with error handling
 $ci = &get_instance();
-$totalPages = 0;
+$totalJobApplications = 0;
 $totalPosts = 0;
 $totalGallery = 0;
 $totalMessages = 0;
 
 try {
-    // Get total pages
-    $totalPages = get_count('cms');
+    // Get total job applications
+    $totalJobApplications = get_count('job_application');
 } catch (Exception $e) {
-    $totalPages = 0;
+    $totalJobApplications = 0;
 }
 
 try {
@@ -53,13 +53,15 @@ try {
         <h4 class="mb-3" style="color: #2d3748; font-weight: 600;">Overview</h4>
     </div>
     <div class="col-md-6 col-lg-3 mb-4">
-        <div class="stat-card stat-card-primary">
-            <div class="stat-icon">
-                <i class="bi bi-file-text"></i>
+        <a href="<?php echo base_url('admin_job_application'); ?>" style="text-decoration: none; color: inherit;">
+            <div class="stat-card stat-card-primary">
+                <div class="stat-icon">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+                <div class="stat-number"><?php echo $totalJobApplications; ?></div>
+                <div class="stat-label">Job Applications</div>
             </div>
-            <div class="stat-number"><?php echo $totalPages; ?></div>
-            <div class="stat-label">Total Pages</div>
-        </div>
+        </a>
     </div>
     <div class="col-md-6 col-lg-3 mb-4">
         <div class="stat-card stat-card-success">

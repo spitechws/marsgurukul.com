@@ -87,4 +87,50 @@ class HomeModel extends Content_model
         }
         return $this->response;
     }
+
+    public function career_apply()
+    {
+        $this->form_validation->set_rules('name', 'Name', 'required');
+        $this->form_validation->set_rules('email', 'Email', 'required|valid_email');
+        $this->form_validation->set_rules('mobile', 'Mobile Number', 'required');
+        
+        if ($this->form_validation->run()) {
+            $name = $this->input->post('name', true);
+            $email = $this->input->post('email', true);
+            $mobile = $this->input->post('mobile', true);
+            $message = $this->input->post('message', true);
+            $career_id = $this->input->post('career_id', true);
+            
+            // Handle file upload
+            $resume = '';
+            if (!empty($_FILES['resume']['name'])) {
+                $upload = fileUpload('resume', 'job_application');
+                if ($upload['status']) {
+                    $resume = $upload['file'];
+                } else {
+                    $this->response['is_error'] = 1;
+                    $this->response['msg'] = $upload['file'];
+                    return $this->response;
+                }
+            }
+            
+            $aInput = array(
+                "career_id" => filterValue($career_id) ? filterValue($career_id) : 1,
+                "name" => filterValue($name),
+                "email" => filterValue($email),
+                "mobile" => filterValue($mobile),
+                "resume" => $resume,
+                "message" => filterValue($message),
+                "created_date" => date('Y-m-d H:i:s')
+            );
+            
+            $this->db->insert(tbl_prefix() . 'job_application', $aInput);
+            $this->response['is_error'] = 0;
+            $this->response['msg'] = 'Application submitted successfully';
+        } else {
+            $this->response['is_error'] = 1;
+            $this->response['msg'] = validation_errors();
+        }
+        return $this->response;
+    }
 }
