@@ -7,7 +7,6 @@
     <title>Welcome To Gurukul International School | Janjgir, Chhattisgarh, India</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" type="image/x-icon" href="img/favicon.ico">
     <?php metaTags($cms) ?>
     <?php
     $css = [
@@ -37,13 +36,33 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <meta name="robots" content="index,follow">
-    <link rel="icon" href="https://marsgurukul.com/theme/theme1/assets/img/gis.jpg" type="image/x-icon">
+    <?php 
+    $site_favicon = config_item('site_favicon');
+    if (!empty($site_favicon)) {
+        $favicon_url = mediaUrl($site_favicon, 'site_settings');
+        echo '<link rel="icon" href="' . $favicon_url . '" type="image/x-icon">';
+    } else {
+        echo '<link rel="icon" href="' . siteAsset('img/gis.jpg') . '" type="image/x-icon">';
+    }
+    ?>
     <meta name="description" content="Gurukul International School in Janjgir provides exceptional education with a focus on academics, extracurricular activities, and overall development. Nurturing young minds with experienced faculty, modern facilities, and a supportive learning environment.">
     <meta name="keywords" content="Gurukul International School Janjgir, best school in Janjgir, top education in Janjgir, CBSE school Janjgir, quality education Janjgir, extracurricular activities Janjgir, modern learning facilities Janjgir, supportive learning environment, school in Chhattisgarh, Gurukul School Chhattisgarh, CBSE affiliated school Janjgir, holistic development, school with experienced faculty, character building, personality development, creative activities, student-focused education, child-centric learning, best academics in Janjgir, value-based education, skill development Janjgir, technology-enabled classrooms, safe learning environment, well-equipped labs, sports activities, cultural events, arts and crafts, modern infrastructure, experienced teachers, parental involvement, student counseling, academic support, continuous evaluation, smart classes, digital learning, environmental awareness, project-based learning, interactive teaching, affordable school fees, student engagement, teamwork encouragement, leadership development, educational trips, science and technology, library facilities, language proficiency, communication skills, science lab, computer lab, playground, physical education, music and dance, art education, homework assistance, competitive exam preparation, career guidance, innovation in education, 21st-century skills, child development, student well-being, mental health support, supportive administration, school excellence, parent-teacher meetings, regular assessments, student achievements, scholarships, top-ranking school, Janjgir education hub, inclusive education, personalized attention, Gurukul community, environmental initiatives, academic success, supportive learning culture, stress-free learning, discipline and values, extracurricular excellence, Gurukul International School admissions, international school standards, co-educational school, innovation projects, STEM education, language classes, public speaking, confidence building, environmental conservation, school clubs, house activities, community service, life skills, healthy environment, modern amenities, child safety, school events, annual functions, inter-school competitions, student participation, self-esteem building, creativity promotion, curiosity-driven learning, language lab, primary education, secondary education, higher secondary education, digital literacy, school leadership, faculty development, progressive learning, Gurukul values, ethical values, social responsibility, tradition and modernity, learning through play, peer learning, emotional support, proactive learning, value education, holistic student growth, happy schooling, admission process, admissions open, Janjgir schools, experienced faculty, individual support, academic discipline, co-curricular activities, life at Gurukul, premier education, school with sports facilities, role-based learning, quality infrastructure, inspiring future leaders, early childhood education, innovative teaching methods, after-school activities, student-friendly environment, overall development, best education Chhattisgarh, engaging lessons, hands-on learning, holistic approach, and Gurukul mission.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Welcome To Gurukul International School | Janjgir, Chhattisgarh">
     <meta property="og:description" content="Gurukul International School in Janjgir offers comprehensive education focused on academic excellence, personality development, and extracurricular activities. We provide a nurturing environment where students are encouraged to grow into confident and responsible individuals.">
-    <meta property="og:image" content="https://marsgurukul.com/theme/theme1/assets/img/gis.jpg">
+    <?php 
+    $site_logo = config_item('site_logo');
+    if (!empty($site_logo)) {
+        $logo_url = mediaUrl($site_logo, 'site_settings');
+        // mediaUrl already returns full URL, but if it's relative, add base_url
+        if (strpos($logo_url, 'http') !== 0) {
+            $logo_url = base_url() . $logo_url;
+        }
+        echo '<meta property="og:image" content="' . $logo_url . '">';
+    } else {
+        echo '<meta property="og:image" content="https://marsgurukul.com/theme/theme1/assets/img/gis.jpg">';
+    }
+    ?>
     <meta property="og:url" content="https://www.marsgurukul.com/">
     <meta property="og:site_name" content="Gurukul International School">
     <meta name="twitter:title" content="Gurukul International School - Quality Education in Janjgir">

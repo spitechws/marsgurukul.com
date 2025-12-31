@@ -37,51 +37,31 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>1.</td>
-                    <td>PPRT</td>
-                    <td>2</td>
-                  </tr>
-                  <tr>
-                    <td>2.</td>
-                    <td>PPRT Coordinator</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <td>3.</td>
-                    <td>PRT Math</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <td>4.</td>
-                    <td>PRT English</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <td>5.</td>
-                    <td>TGT English</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <td>6.</td>
-                    <td>TGT Math</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <td>7.</td>
-                    <td>TGT Social-Science</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <td>8.</td>
-                    <td>TGT Sanskrit</td>
-                    <td>1</td>
-                  </tr>
-                  <tr>
-                    <td>9.</td>
-                    <td>Academic Coordinator</td>
-                    <td>1</td>
-                  </tr>
+                  <?php
+                  $ci = &get_instance();
+                  $ci->db->select('*');
+                  $ci->db->from(tbl_prefix() . 'current_openings');
+                  $ci->db->where('status', 1);
+                  $ci->db->order_by('sequence_no', 'ASC');
+                  $ci->db->order_by('id', 'ASC');
+                  $aOpenings = $ci->db->get()->result();
+                  if (!empty($aOpenings)) {
+                    $i = 1;
+                    foreach ($aOpenings as $opening) {
+                  ?>
+                    <tr>
+                      <td><?php echo $i++; ?>.</td>
+                      <td><?php echo htmlspecialchars($opening->post_name); ?></td>
+                      <td><?php echo $opening->number_of_posts; ?></td>
+                    </tr>
+                  <?php
+                    }
+                  } else {
+                  ?>
+                    <tr>
+                      <td colspan="3" class="text-center text-muted">No current openings available at the moment.</td>
+                    </tr>
+                  <?php } ?>
                 </tbody>
               </table>
             </div>

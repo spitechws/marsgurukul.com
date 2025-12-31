@@ -25,7 +25,19 @@
                 <div class="col-md-4">
                     <div class="headerarea__left">
                         <div class="headerarea__left__logo rounded mx-auto d-block">
-                            <a href="<?php echo base_url() ?>"><img class="img-fluid" src="<?php echo siteAsset('img/gis.jpg') ?>" alt="logo"></a>
+                            <a href="<?php echo base_url() ?>">
+                                <?php 
+                                $site_logo = config_item('site_logo');
+                                if (!empty($site_logo)) {
+                                    $logo_url = mediaUrl($site_logo, 'site_settings');
+                                    $logo_width = config_item('logo_width') ? config_item('logo_width') : '150';
+                                    $logo_height = config_item('logo_height') ? config_item('logo_height') : '80';
+                                    echo '<img class="img-fluid" src="' . $logo_url . '" alt="logo" style="max-width: ' . $logo_width . 'px; max-height: ' . $logo_height . 'px;">';
+                                } else {
+                                    echo '<img class="img-fluid" src="' . siteAsset('img/gis.jpg') . '" alt="logo">';
+                                }
+                                ?>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -100,7 +112,17 @@
                 <div class="col-6">
                     <div class="mobile-logo">
                         <a class="logo__dark" href="<?php echo base_url('') ?>">
-                            <img src="<?php echo siteAsset('img/gis.jpg') ?>" alt="logo">
+                            <?php 
+                            $site_logo = config_item('site_logo');
+                            if (!empty($site_logo)) {
+                                $logo_url = mediaUrl($site_logo, 'site_settings');
+                                $logo_width = config_item('logo_width') ? config_item('logo_width') : '150';
+                                $logo_height = config_item('logo_height') ? config_item('logo_height') : '80';
+                                echo '<img src="' . $logo_url . '" alt="logo" style="max-width: ' . $logo_width . 'px; max-height: ' . $logo_height . 'px;">';
+                            } else {
+                                echo '<img src="' . siteAsset('img/gis.jpg') . '" alt="logo">';
+                            }
+                            ?>
                         </a>
                     </div>
                 </div>

@@ -63,6 +63,47 @@ class Admin_gallery extends Admin_Controller
         $data['breadcrumb'] = [$this->getModuleUrl() => self::TITLE, '' => 'Add Images to Gallery'];
         loadAdminView(self::VIEW_FOLDER . '/image-form', $data);
     }
+    
+    public function category_images($category_id = 0)
+    {
+        $aCategoryInfo = get_row('content', array("id" => $category_id, "parent_id" => 0));
+        if (!isset($aCategoryInfo->id)) {
+            set_message('Selected category does not exist.', 'e');
+            redirect($this->getModuleUrl());
+        }
+        
+        // Handle multiple image upload
+        if (isset($_POST['submit_multiple'])) {
+            $response = $this->oMainModel->addMultipleImages();
+            if ($response['is_error'] == 0) {
+                set_message($response['msg']);
+                redirect($this->getModuleUrl() . 'category_images/' . $category_id);
+            } else {
+                set_message($response['msg'], 'e');
+            }
+        }
+        
+        // Handle single image upload
+        if (isset($_POST['submitform'])) {
+            $response = $this->oMainModel->addImage();
+            if ($response['is_error'] == 0) {
+                set_message('Image saved successfully');
+                redirect($this->getModuleUrl() . 'category_images/' . $category_id);
+            } else {
+                set_message($response['msg'], 'e');
+            }
+        }
+        
+        $data['aCategoryInfo'] = $aCategoryInfo;
+        $data['aImages'] = $this->oMainModel->getCategoryImages($category_id);
+        $data['moduleUrl'] = $this->getModuleUrl();
+        $data['title'] = "Manage Images : " . $aCategoryInfo->title;
+        $data['breadcrumb'] = [
+            $this->getModuleUrl() => self::TITLE, 
+            '' => 'Manage Images'
+        ];
+        loadAdminView(self::VIEW_FOLDER . '/category-images', $data);
+    }
 
     public function delete($delete_id = 0)
     {
