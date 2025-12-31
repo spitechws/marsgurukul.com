@@ -95,38 +95,3 @@ function pdfCategory($category)
     ];
     return $data[$category];
 }
-
-/**
- * Get class list for student zone
- * Returns array of class values and display names
- */
-function getClassList()
-{
-    return [
-        'play_group' => 'Play Group',
-        'nursery' => 'Nursery',
-        'kg1' => 'KG1',
-        'kg2' => 'KG2',
-        'class_1' => 'Class 1',
-        'class_2' => 'Class 2',
-        'class_3' => 'Class 3',
-        'class_4' => 'Class 4',
-        'class_5' => 'Class 5',
-        'class_6' => 'Class 6',
-        'class_7' => 'Class 7',
-        'class_8' => 'Class 8',
-        'class_9' => 'Class 9',
-        'class_10' => 'Class 10',
-        'class_11' => 'Class 11',
-        'class_12' => 'Class 12',
-    ];
-}
-
-/**
- * Get class display name from class value
- */
-function getClassName($classValue)
-{
-    $classes = getClassList();
-    return isset($classes[$classValue]) ? $classes[$classValue] : $classValue;
-}

@@ -3,60 +3,23 @@ class Gallery_model extends Content_model
 {
     public function add()
     {
-        $this->form_validation->set_rules('title', 'Category Name', "required");
+        $this->form_validation->set_rules('title', 'Gallery Title', "required");
+        $this->form_validation->set_rules('short_content', 'Category', "required");
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
+            $category = $this->input->post('short_content');
             $description = $this->input->post('long_content');
-            $editId = $this->input->post('id');
-            
-            // Handle image upload
-            $categoryImage = '';
-            
-            // Check if a new image file was uploaded
-            if (isset($_FILES['image']['name']) && !empty($_FILES['image']['name'])) {
-                // New image uploaded
-                $image = fileUpload('image', 'content');
-                if ($image['status']) {
-                    // Check if we got a valid file name (not the default 'old_image' string)
-                    if (!empty($image['file']) && $image['file'] != 'old_image' && is_string($image['file'])) {
-                        $categoryImage = trim($image['file']);
-                    }
-                } else {
-                    // Upload failed
-                    $this->response['is_error'] = 1;
-                    $this->response['msg'] = 'Image upload failed: ' . $image['file'];
-                    return $this->response;
-                }
-            }
-            
-            // If no new image uploaded and we're editing, preserve the old image
-            if (empty($categoryImage) && !empty($editId)) {
-                $oldImage = $this->input->post('old_image');
-                // Validate old image value
-                if (!empty($oldImage) && $oldImage != 'old_image' && trim($oldImage) != '' && is_string($oldImage)) {
-                    $categoryImage = trim($oldImage);
-                } else {
-                    // Fallback: Get existing image from database
-                    $existing = get_row($this->getTable(), ['id' => $editId]);
-                    if (!empty($existing->image) && trim($existing->image) != '') {
-                        $categoryImage = trim($existing->image);
-                    }
-                }
-            }
 
             $aInput = array(
-                "title" => $title,
-                "slug" => slug($title),
-                "image" => $categoryImage,
-                "long_content" => $description,
-                "parent_id" => 0  // Categories have parent_id = 0
+                "title " => $title,
+                "slug " => slug($title),
+                "short_content " => $category,
+                'long_content' => $description
             );
-            
             $lastId = $this->saveContent($aInput);
             $this->response['msg'] = $lastId;
             $this->response['is_error'] = 0;
         } else {
-            $this->response['is_error'] = 1;
             $this->response['msg'] = validation_errors();
         }
         return $this->response;
@@ -64,43 +27,24 @@ class Gallery_model extends Content_model
 
     public function list($select = '*', $aWhere = [])
     {
-        // Explicitly select image field to ensure it's included
-        $this->db->select('t1.*');
+        $this->db->select($select);
         $this->db->from(tbl_prefix() . $this->getTable() . ' as t1');
         $this->db->where($aWhere);
-        $this->db->where('t1.module_id', $this->getModule()->id);
-        $this->db->where('t1.parent_id', 0);  // Only categories
+        $this->db->where('module_id', $this->getModule()->id);
+        $this->db->where('parent_id', 0);
         if (!empty($_GET['search_key'])) {
-            $this->db->like('t1.title', $_GET['search_key']);
+            $this->db->like('title', $_GET['search_key']);
         }
-        $this->db->order_by("t1.id", 'desc');
+        $this->db->order_by("id", 'desc');
         $res = $this->db->get()->result();
         foreach ($res as $key => $value) {
-            // Get images count for this category
-            $this->db->select('count(*) as image_count');
-            $this->db->from(tbl_prefix() . $this->getTable());
-            $this->db->where('parent_id', $value->id);
-            $countResult = $this->db->get()->row();
-            $res[$key]->image_count = isset($countResult->image_count) ? $countResult->image_count : 0;
-            
-            // Get first few images for preview
             $this->db->select('id,image,title');
             $this->db->from(tbl_prefix() . $this->getTable());
             $this->db->where('parent_id', $value->id);
             $this->db->order_by('id', 'desc');
-            $this->db->limit(5);  // Show only first 5 images in list
             $res[$key]->aImage = $this->db->get()->result();
         }
         return $res;
-    }
-    
-    public function getCategoryImages($category_id)
-    {
-        $this->db->select('*');
-        $this->db->from(tbl_prefix() . $this->getTable());
-        $this->db->where('parent_id', $category_id);
-        $this->db->order_by('id', 'desc');
-        return $this->db->get()->result();
     }
 
     public function addImage()
@@ -109,73 +53,22 @@ class Gallery_model extends Content_model
         if ($this->form_validation->run()) {
             $parent_id = $this->input->post('parent_id');
             $title = $this->input->post('title');
-            $image = fileUpload('image', 'content');
+            $image = fileUpload('image');
 
-            if ($image['status']) {
+            if ($image[STATUS]) {
                 $aInput = array(
-                    "parent_id" => $parent_id,
-                    "title" => $title,
-                    "image" => $image['file'],
+                    "parent_id " => $parent_id,
+                    "title " => $title,
+                    "image " => $image['file'],
                 );
                 $this->response['msg'] = $this->saveContent($aInput);
                 $this->response['is_error'] = 0;
             } else {
-                $this->response['is_error'] = 1;
                 $this->response['msg'] = $image['file'];
             }
         } else {
-            $this->response['is_error'] = 1;
             $this->response['msg'] = validation_errors();
         }
-        return $this->response;
-    }
-    
-    public function addMultipleImages()
-    {
-        $parent_id = $this->input->post('parent_id');
-        $uploadedImages = [];
-        $errors = [];
-        
-        if (!empty($_FILES['images']['name'][0])) {
-            $files = $_FILES['images'];
-            $count = count($files['name']);
-            
-            for ($i = 0; $i < $count; $i++) {
-                if ($files['error'][$i] == 0) {
-                    $_FILES['image'] = array(
-                        'name' => $files['name'][$i],
-                        'type' => $files['type'][$i],
-                        'tmp_name' => $files['tmp_name'][$i],
-                        'error' => $files['error'][$i],
-                        'size' => $files['size'][$i]
-                    );
-                    
-                    $image = fileUpload('image', 'content');
-                    if ($image['status']) {
-                        $aInput = array(
-                            "parent_id" => $parent_id,
-                            "title" => $files['name'][$i],
-                            "image" => $image['file'],
-                        );
-                        $uploadedImages[] = $this->saveContent($aInput);
-                    } else {
-                        $errors[] = $files['name'][$i] . ': ' . $image['file'];
-                    }
-                }
-            }
-        }
-        
-        if (count($uploadedImages) > 0) {
-            $this->response['is_error'] = 0;
-            $this->response['msg'] = count($uploadedImages) . ' image(s) uploaded successfully';
-            if (count($errors) > 0) {
-                $this->response['msg'] .= '. Errors: ' . implode(', ', $errors);
-            }
-        } else {
-            $this->response['is_error'] = 1;
-            $this->response['msg'] = count($errors) > 0 ? implode(', ', $errors) : 'No images uploaded';
-        }
-        
         return $this->response;
     }
 }

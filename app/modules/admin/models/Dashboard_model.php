@@ -64,69 +64,13 @@ class Dashboard_model extends MY_Model
 
     public function saveSettings()
     {
-        // Handle logo upload
-        $site_logo = '';
-        if (!empty($_FILES['site_logo']['name'])) {
-            $logoUpload = fileUpload('site_logo', 'site_settings');
-            if ($logoUpload['status'] && !empty($logoUpload['file']) && $logoUpload['file'] != 'old_site_logo') {
-                $site_logo = $logoUpload['file'];
-            } else {
-                if (!$logoUpload['status']) {
-                    $this->response['is_error'] = 1;
-                    $this->response['msg'] = $logoUpload['file'];
-                    return $this->response;
-                }
-            }
-        }
-        
-        // If no new logo uploaded, preserve old one
-        if (empty($site_logo)) {
-            $old_logo = isset($_POST['old_site_logo']) ? $_POST['old_site_logo'] : '';
-            if (!empty($old_logo) && $old_logo != 'old_site_logo') {
-                $site_logo = $old_logo;
-            } else {
-                // Get existing logo from database
-                $existing = get_row('config', ['name' => 'site_logo']);
-                if (!empty($existing->value)) {
-                    $site_logo = $existing->value;
-                }
-            }
-        }
-        
-        // Handle favicon upload
-        $site_favicon = '';
-        if (!empty($_FILES['site_favicon']['name'])) {
-            $faviconUpload = fileUpload('site_favicon', 'site_settings');
-            if ($faviconUpload['status'] && !empty($faviconUpload['file']) && $faviconUpload['file'] != 'old_site_favicon') {
-                $site_favicon = $faviconUpload['file'];
-            } else {
-                if (!$faviconUpload['status']) {
-                    $this->response['is_error'] = 1;
-                    $this->response['msg'] = $faviconUpload['file'];
-                    return $this->response;
-                }
-            }
-        }
-        
-        // If no new favicon uploaded, preserve old one
-        if (empty($site_favicon)) {
-            $old_favicon = isset($_POST['old_site_favicon']) ? $_POST['old_site_favicon'] : '';
-            if (!empty($old_favicon) && $old_favicon != 'old_site_favicon') {
-                $site_favicon = $old_favicon;
-            } else {
-                // Get existing favicon from database
-                $existing = get_row('config', ['name' => 'site_favicon']);
-                if (!empty($existing->value)) {
-                    $site_favicon = $existing->value;
-                }
-            }
-        }
-        
+        $site_logo = fileUpload('site_logo', 'site_settings');
+        $site_favicon = fileUpload('site_favicon', 'site_settings');
         $aInput = array(
-            "site_logo" => $site_logo,
-            "site_favicon" => $site_favicon,
-            "logo_width" => isset($_POST['logo_width']) ? $_POST['logo_width'] : '',
-            "logo_height" => isset($_POST['logo_height']) ? $_POST['logo_height'] : '',
+            "site_logo" => $site_logo['file'],
+            "site_favicon" => $site_favicon['file'],
+            "logo_width" => $_POST['logo_width'],
+            "logo_height" => $_POST['logo_height'],
         );
         $appSetting = [];
         foreach (APP_SETTINGS as $key => $value) {
