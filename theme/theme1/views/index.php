@@ -7,7 +7,7 @@
 
  <div id="popup-card">
      <div id="popup-content">
-         <img src="<?php echo siteAsset('popup.png') ?>" style="width: 500px;" alt="Popup Image">
+         <img src="<?php echo siteAsset('popup.jpg') ?>" style="width: 500px;" alt="Popup Image">
          <div id="close-btn">
              <b id="close">Close</b>
          </div>
@@ -43,7 +43,7 @@
                          <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
                          <div class="list-cnt">
                              <h3>
-                                 <font>Admission 2026-27</font> <span><a href=" <?php echo base_url('online-admission') ?>" style="color:#1e5639;">Click here</a></span>
+                                 <font>Admission 2025-26</font> <span><a href=" <?php echo base_url('online-admission') ?>" style="color:#1e5639;">Click here</a></span>
                              </h3>
                              <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
                          </div>

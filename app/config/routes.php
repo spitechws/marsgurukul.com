@@ -17,7 +17,6 @@ $aAdmin = [
     "admin_gallery",
     "admin_banner",
     'admin_post',
-    'admin_current_openings',
 ];
 
 $aAdmin = array_merge($aAdmin, array_keys(MODULES));

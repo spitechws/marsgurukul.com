@@ -62,17 +62,5 @@ class Home_ajax extends Admin_Controller
         echo json_encode($response);
     }
 
-    function career_apply()
-    {
-        $response = $this->oMainModel->career_apply();
-        if ($response['is_error'] == 0)
-        {
-            $response['message'] = 'You have successfully applied. Our HR team will contact you soon.';
-        }
-        $response['csrf_token_name'] = $this->security->get_csrf_token_name();
-        $response['csrf_hash'] = $this->security->get_csrf_hash();
-        echo json_encode($response);
-    }
-
    
 }
