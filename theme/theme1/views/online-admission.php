@@ -23,7 +23,7 @@
       <div class="card mt-5 mb-5">
         <div class="card-body p-5">
           <h5 class="card-title">
-            <p style="font-size:17px;"><span style="color: red;">Please fill the form</span> given below to take admission for session 2025-26, we will process your
+            <p style="font-size:17px;"><span style="color: red;">Please fill the form</span> given below to take admission for session 2026-27, we will process your
               admission form and get back to you as soon as possible</p>
             <?php showMessage(); ?>
           </h5>

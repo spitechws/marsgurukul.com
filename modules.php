@@ -23,7 +23,7 @@ const MODULE_DOWNLOAD= 'admin_download';
 const MODULE_ACHIEVEMENTS= 'admin_achievements';
 const MODULE_FACILITIES= 'admin_facilities';
 const MODULE_MODULE_EVENTS= 'MODULE_EVENTS';
-const MODULE_ADMIN_EVENTS= 'admin_events';
+const MODULE_CURRENT_OPENINGS= 'admin_current_openings';
 
 /************
 Routes
@@ -49,5 +49,5 @@ const MODULES = [
     MODULE_ACHIEVEMENTS =>46,
     MODULE_FACILITIES =>47,
     MODULE_MODULE_EVENTS =>48,
-    MODULE_ADMIN_EVENTS =>49,
+    MODULE_CURRENT_OPENINGS =>49,
 ];
