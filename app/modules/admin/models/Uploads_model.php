@@ -24,13 +24,15 @@ class Uploads_model extends MY_Model
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
             $category = $this->input->post('category');
+            $class = $this->input->post('class'); // Get class from form
             $pdf_file = fileUpload('file_name');
             if ($pdf_file['status']) {
                 $aInput = array(
                     "module" => $module,
                     "file_name" => $pdf_file['file'],
                     "title" => filterValue($title),
-                    "category" => filterValue($category)
+                    "category" => filterValue($category),
+                    "class" => filterValue($class) // Save class
                 );
                 $_POST['rowId'] = $editId;
                 $lastId = parent::save($this->getTable(), $aInput, 'id');
