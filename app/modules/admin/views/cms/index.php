@@ -29,12 +29,10 @@
                                         <td><?php echo $i; ?></td>
                                         <td><?php echo $row->page_title ?></td>
                                         <td><?php echo $row->page_name ?></td>
-                                        <td class="text-center">
-                                            <a href="<?php echo $preview_url; ?>" class="btn btn-md btn-success" target="_blank">Preview</a>
-                                            &nbsp;
-                                            <a class="btn btn-md btn-primary" href="<?php echo $moduleUrl; ?>add/<?php echo $row->cms_id ?>">Edit</a>
-                                            &nbsp;
-                                            <a onclick="return confirm('Are you sure want to delete cms #<?php echo $i; ?>')" class="btn btn-md btn-danger" href="<?php echo $moduleUrl; ?>delete/<?php echo $row->cms_id ?>">Delete</a>
+                                        <td class="text-center text-nowrap">
+                                            <a href="<?php echo $preview_url; ?>" class="btn btn-sm btn-success" target="_blank">Preview</a>
+                                            <a class="btn btn-sm btn-primary" href="<?php echo $moduleUrl; ?>add/<?php echo $row->cms_id ?>">Edit</a>
+                                            <a onclick="return confirm('Are you sure want to delete cms #<?php echo $i; ?>')" class="btn btn-sm btn-danger" href="<?php echo $moduleUrl; ?>delete/<?php echo $row->cms_id ?>">Delete</a>
                                         </td>
                                     </tr>
                                 <?php

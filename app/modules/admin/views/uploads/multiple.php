@@ -12,12 +12,22 @@
     ?>
     <table class="table table-bordered">
         <tr>
+            <td>Class <span class="required">*</span></td>
             <td>Category <span class="required">*</span></td>
             <td>Title <span class="required">*</span></td>
             <td>PDF File <span class="required">*</span></td>
             <td></td>
         </tr>
         <tr>
+            <td>
+                <?php
+                $aClassList = getClassList();
+                $value = formValue('class', $aContentInfo);
+                $html = 'class="form-select"';
+                echo form_dropdown('class', $aClassList, $value, $html)
+                ?>
+                <div class="error" id="error_class"></div>
+            </td>
             <td>
                 <?php
                 $value = formValue('category', $aContentInfo);
@@ -63,7 +73,8 @@
             <thead>
                 <tr>
                     <th width="5%">#</th>
-                    <th width="20%">Category</th>
+                    <th width="15%">Class</th>
+                    <th width="15%">Category</th>
                     <th width="*">Title</th>
                     <th width="10%">Preview</th>
                     <th width="15%">Action</th>
@@ -71,7 +82,7 @@
             </thead>
             <tbody>
                 <?php
-                $columns = 5;
+                $columns = 6;
                 if (!empty($aPDF) && is_array($aPDF)) {
                     $i = getGridSN();
                     foreach ($aPDF as $row) {
@@ -79,6 +90,7 @@
                 ?>
                         <tr>
                             <td><?php echo $i ?></td>
+                            <td><?php echo isset($row->class) && !empty($row->class) ? getClassName($row->class) : '<span class="text-muted">All Classes</span>'; ?></td>
                             <td><?php echo pdfCategory($action)[$row->category] ?></td>
                             <td><?php echo $row->title ?></td>
                             <td><a href="<?php echo mediaDownloadURL($row->file_name, $action) ?>" target="_blank">Preview</a></td>

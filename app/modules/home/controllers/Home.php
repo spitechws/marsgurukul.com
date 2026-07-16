@@ -21,6 +21,10 @@ class Home extends Base_Controller
         foreach ($rows as $row) {
             $pages[] = $row->page_name;
         }
+        // Add hardcoded pages that don't need CMS entries
+        $hardcodedPages = ['student-zone', 'parents-corner', 'teachers-corner', 'director', 'principal-message', 'achievements', 'academic-staff', 'admission-policy', 'contact', 'career', 'gallery', 'facilities', 'tc', 'download', 'online-admission', 'disclosure', 'academic_calendar', 'fees', 'mess-fees', 'location', 'smart-classroom', 'labs', 'sports', 'transport', 'library'];
+        $pages = array_merge($pages, $hardcodedPages);
+        $pages = array_unique($pages);
         checkTheme();
 
         if (config_item('is_suspended') == "1") {
@@ -84,7 +88,13 @@ class Home extends Base_Controller
 
             case "director":
                 break;
+            case "principal-message":
+                break;
             case "student-zone":
+                break;
+            case "parents-corner":
+                break;
+            case "teachers-corner":
                 break;
             case "disclosure":
                 break;
@@ -113,7 +123,12 @@ class Home extends Base_Controller
                 }
                 break;
             case "gallery":
-                $data['aGallery'] = $this->oMainModel->module(MODULE_GALLERY)->all(['parent_id' => 0]);
+                // Get gallery categories ordered by ID DESC (latest first)
+                $this->db->select('*');
+                $this->db->from(tbl_prefix() . 'content');
+                $this->db->where(['parent_id' => 0, 'module_id' => MODULES[MODULE_GALLERY]]);
+                $this->db->order_by('id', 'DESC');
+                $data['aGallery'] = $this->db->get()->result();
                 break;
             case "smart-classroom":
                 break;

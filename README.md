@@ -25,4 +25,4 @@
 - export Maste Tables (category,module_group,modules,message_templates) everytime if there is any changes done on local ,
 - Import master tables to production
 - Create PR from feature branch to master/dev branch
-- Merge PR then it will get deployed automatically by CI/CD
+- Merge PR then it will get deployed automatically by CIandCD
