@@ -150,7 +150,7 @@
                                 if (!empty($aFacilities)) {
                                     foreach ($aFacilities as $row) {
                                 ?>
-                                    <li><a href="<?php echo base_url('facilities?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
+                                    <li><a href="<?php echo base_url('facilities-detail?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
                                 <?php
                                     }
                                 }
@@ -227,6 +227,7 @@
     position: sticky;
     top: 0;
     z-index: 999;
+    display: none !important;
 }
 .header-inner {
     max-width: 1200px;
@@ -344,8 +345,12 @@
     text-decoration: none;
 }
 @media (max-width: 992px) {
-    .header-menu { display: none; }
-    .header-mobile-toggle { display: block; }
+    .header-menu { display: none !important; }
+    .header-mobile-toggle { display: block !important; }
+    .header-logo { display: none !important; }
+}
+@media (min-width: 993px) {
+    .mob_menu_wrapper { display: none !important; }
 }
 </style>
 
@@ -389,7 +394,7 @@
                                     if (!empty($aFacilities)) {
                                         foreach ($aFacilities as $row) {
                                     ?>
-                                            <li><a href="<?php echo base_url('facilities?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
+                                            <li><a href="<?php echo base_url('facilities-detail?category=' . $row->slug) ?>"><?php echo $row->title; ?></a></li>
                                     <?php
                                         }
                                     }

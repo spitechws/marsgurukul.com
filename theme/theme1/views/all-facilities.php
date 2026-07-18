@@ -33,7 +33,7 @@
                             </div>
                         <?php } ?>
                         <div class="gis-af-card-overlay">
-                            <a href="<?php echo base_url('facilities?category=' . url_title($fac->title, '-', true)); ?>" class="gis-af-overlay-btn">
+                            <a href="<?php echo base_url('facilities-detail?category=' . url_title($fac->title, '-', true)); ?>" class="gis-af-overlay-btn">
                                 <i class="fa fa-eye"></i> View Details
                             </a>
                         </div>

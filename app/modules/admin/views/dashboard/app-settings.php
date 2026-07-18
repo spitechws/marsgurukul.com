@@ -100,6 +100,65 @@
         </div>
     </div>
 
+    <!-- Popup Settings Card -->
+    <div class="settings-card">
+        <div class="settings-card-header">
+            <i class="fa fa-clone"></i> Homepage Popup
+        </div>
+        <div class="settings-card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="upload-box">
+                        <label class="upload-label">Popup Image</label>
+                        <?php
+                        $popup_image = '';
+                        $validate_popup = '';
+                        if (isset($aContentInfo->popup_image)) {
+                            $popup_image = $aContentInfo->popup_image;
+                        }
+                        ?>
+                        <label for="popup_image" class="upload-preview-label">
+                            <?php
+                            $attribute = array('id' => 'popup_image_preview', 'height' => '120', 'width' => '300', 'alt' => 'popup_image');
+                            showImage($popup_image, $attribute, 'site_settings');
+                            ?>
+                            <div class="upload-hint"><i class="fa fa-cloud-upload"></i> Click to upload popup image</div>
+                        </label>
+                        <input type="hidden" name="old_popup_image" value="<?php echo $popup_image ?>">
+                        <input id="popup_image" name="popup_image" onchange="previewImg(this, 'popup_image_preview')" type="file" accept="image/*">
+                        <div class="error" id="error_popup_image"></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="upload-box">
+                        <label class="upload-label">Popup Status</label>
+                        <?php
+                        $popup_active = '';
+                        if (isset($_POST['popup_active'])) {
+                            $popup_active = $_POST['popup_active'];
+                        } elseif (isset($aContentInfo->popup_active)) {
+                            $popup_active = $aContentInfo->popup_active;
+                        }
+                        ?>
+                        <div style="display: flex; gap: 16px; margin-top: 10px;">
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px;">
+                                <input type="radio" name="popup_active" value="1" <?php echo $popup_active == '1' ? 'checked' : ''; ?> style="accent-color: #05264E; width: 16px; height: 16px;">
+                                Active
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px;">
+                                <input type="radio" name="popup_active" value="0" <?php echo ($popup_active === '0' || $popup_active === '') ? 'checked' : ''; ?> style="accent-color: #dc3545; width: 16px; height: 16px;">
+                                Inactive
+                            </label>
+                        </div>
+                        <p style="font-size: 12px; color: #888; margin-top: 12px;">
+                            <i class="fa fa-info-circle"></i> When active, the popup image will be shown on the homepage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Site Settings Card -->
     <div class="settings-card">
         <div class="settings-card-header">

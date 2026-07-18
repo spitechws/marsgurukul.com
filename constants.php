@@ -74,6 +74,7 @@ const APP_SETTINGS = [
     'results_link' => 'Results Link',
     'facebook' => 'Facebook',
     'youtube' => 'Youtube',
+    'popup_active' => 'Popup Active (1=Yes, 0=No)',
 ];
 
 const UPLOAD_SINGLE_PDF = [

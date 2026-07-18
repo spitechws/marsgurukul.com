@@ -1,60 +1,62 @@
-<div class="row">
-    <div>
-        <div class="card">
-            <div class="card-header"><?php echo $title; ?> : <?php echo lang('Manage') ?></div>
-            <div class="card-body">
-                <?php             
-                $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal", 'enctype' => 'multipart/form-data');
-                echo form_open('', $attribute);
-                ?>
-                <fieldset>
-                    <div class="text-center">
-                        <?php echo showMessage(); ?>
-                    </div>
-                    <div class="col-sm-6 col-xs-12">
-                        <form method="post" id="form1" name="form1">
-                            <div class="form-group">
-                                <table class="table table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th>Sn.</th>
-                                            <th>Folder Name</th>
-                                            <th>Files</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php
-                                        $aMedia = mediaScan();
-                                        $i = 1;
-                                        foreach ($aMedia as $row) {
-                                        ?>
-                                            <tr>
-                                                <td><?php echo $i++; ?></td>
-                                                <td><?php echo $row->folder_name; ?></td>
-                                                <td><?php echo $row->file_count; ?></td>
-                                            </tr>
-                                        <?php
-                                        }
-                                        ?>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="form-group">
-                                <div class="col-md-12">
-                                    <input type="hidden" name="submitform_media" id="submitform_media" value="submit">
-                                    <button type="button" onclick="deleteMedia()" class="btn btn-danger btn-md">Clean Media Folder</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+<div class="admin-page">
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2><i class="fa fa-refresh"></i> <?php echo $title; ?></h2>
+            <p class="page-subtitle">Clean media folders and reset system</p>
+        </div>
+    </div>
 
-                    
-                </fieldset>
-                <?php echo form_close(); ?>
+    <?php             
+    $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal", 'enctype' => 'multipart/form-data');
+    echo form_open('', $attribute);
+    ?>
+
+    <?php echo showMessage(); ?>
+
+    <div class="form-card">
+        <div class="form-card-header">
+            <i class="fa fa-folder-open"></i> Media Folder Status
+        </div>
+        <div class="form-card-body">
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">#</th>
+                            <th width="*">Folder Name</th>
+                            <th width="20%" class="text-center">Files Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $aMedia = mediaScan();
+                        $i = 1;
+                        foreach ($aMedia as $row) {
+                        ?>
+                            <tr>
+                                <td><span class="row-num"><?php echo $i++; ?></span></td>
+                                <td><span class="title-text"><?php echo $row->folder_name; ?></span></td>
+                                <td class="text-center"><span class="photo-badge"><?php echo $row->file_count; ?> files</span></td>
+                            </tr>
+                        <?php
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-actions">
+                <input type="hidden" name="submitform_media" id="submitform_media" value="submit">
+                <button type="button" onclick="deleteMedia()" class="btn-cancel" style="background: #dc3545; color: white;">
+                    <i class="fa fa-trash"></i> Clean Media Folder
+                </button>
             </div>
         </div>
     </div>
-</div><!--/.row-->
+
+    <?php echo form_close(); ?>
+</div>
+
 <script type="text/javascript">
     function deleteMedia() {
         var response = confirm('Are you sure want to delete all the files from media folder?');

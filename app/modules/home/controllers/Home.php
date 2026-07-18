@@ -22,7 +22,7 @@ class Home extends Base_Controller
             $pages[] = $row->page_name;
         }
         // Add hardcoded pages that don't need CMS entries
-        $hardcodedPages = ['student-zone', 'parents-corner', 'teachers-corner', 'director', 'principal-message', 'achievements', 'academic-staff', 'admission-policy', 'contact', 'career', 'gallery', 'facilities', 'all-facilities', 'tc', 'download', 'online-admission', 'disclosure', 'academic_calendar', 'fees', 'mess-fees', 'location', 'smart-classroom', 'labs', 'sports', 'transport', 'library', 'announcement', 'event', 'achievement-detail'];
+        $hardcodedPages = ['student-zone', 'parents-corner', 'teachers-corner', 'director', 'principal-message', 'achievements', 'academic-staff', 'admission-policy', 'contact', 'career', 'gallery', 'facilities-detail', 'all-facilities', 'tc', 'download', 'online-admission', 'disclosure', 'academic_calendar', 'fees', 'mess-fees', 'location', 'smart-classroom', 'labs', 'sports', 'transport', 'library', 'announcement', 'event', 'achievement-detail'];
         $pages = array_merge($pages, $hardcodedPages);
         $pages = array_unique($pages);
         checkTheme();
@@ -116,7 +116,8 @@ class Home extends Base_Controller
             case "career":
                 break;
 
-            case "facilities":
+            case "facilities-detail":
+                $view_name = 'facilities-detail';
                 if (!empty($_GET['category'])) {
                     $id = slugToId(MODULE_FACILITIES, $_GET['category']);
                     $data['aFacility'] = $this->oMainModel->module(MODULE_FACILITIES)->details(['id' => $id]);

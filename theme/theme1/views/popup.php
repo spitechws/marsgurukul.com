@@ -1,7 +1,13 @@
+<?php
+$popup_active = config_item('popup_active');
+$popup_image = config_item('popup_image');
+if ($popup_active == '1') {
+    $popup_src = !empty($popup_image) ? mediaUrl($popup_image, 'site_settings') : siteAsset('popup.png');
+?>
 <!-- popup start -->
 <div id="popup-card">
     <div id="popup-content">
-        <img src="<?php echo siteAsset('popup.png') ?>" style="width: 500px;" alt="Popup Image">
+        <img src="<?php echo $popup_src; ?>" style="width: 500px;" alt="Popup Image">
         <div id="close-btn">
             <b id="close">Close</b>
         </div>
@@ -24,3 +30,4 @@
     });
 </script>
 <!-- popup close -->
+<?php } ?>

@@ -34,6 +34,17 @@ abstract class Base_Controller extends CI_Controller
     protected function loadCommonData($page_name)
     {
         $cms = get_row('cms', array('page_name' => $page_name));
+        if (empty($cms)) {
+            $cms = new stdClass();
+            $cms->page_name = $page_name;
+            $cms->page_title = ucwords(str_replace('-', ' ', $page_name));
+            $cms->menu = '';
+            $cms->page_content = '';
+            $cms->short_content = '';
+            $cms->meta_keywords = '';
+            $cms->meta_description = '';
+            $cms->meta_robots = 'index,follow';
+        }
         $data['cms'] = $cms;
         $data['menu'] = $cms->menu;
         $data['aFacilities'] = $this->oMainModel->module(MODULE_FACILITIES)->all();

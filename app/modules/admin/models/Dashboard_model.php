@@ -122,9 +122,38 @@ class Dashboard_model extends MY_Model
             }
         }
         
+        // Handle popup image upload
+        $popup_image = '';
+        if (!empty($_FILES['popup_image']['name'])) {
+            $popupUpload = fileUpload('popup_image', 'site_settings');
+            if ($popupUpload['status'] && !empty($popupUpload['file']) && $popupUpload['file'] != 'old_popup_image') {
+                $popup_image = $popupUpload['file'];
+            } else {
+                if (!$popupUpload['status']) {
+                    $this->response['is_error'] = 1;
+                    $this->response['msg'] = $popupUpload['file'];
+                    return $this->response;
+                }
+            }
+        }
+        
+        // If no new popup image uploaded, preserve old one
+        if (empty($popup_image)) {
+            $old_popup = isset($_POST['old_popup_image']) ? $_POST['old_popup_image'] : '';
+            if (!empty($old_popup) && $old_popup != 'old_popup_image') {
+                $popup_image = $old_popup;
+            } else {
+                $existing = get_row('config', ['name' => 'popup_image']);
+                if (!empty($existing->value)) {
+                    $popup_image = $existing->value;
+                }
+            }
+        }
+        
         $aInput = array(
             "site_logo" => $site_logo,
             "site_favicon" => $site_favicon,
+            "popup_image" => $popup_image,
             "logo_width" => isset($_POST['logo_width']) ? $_POST['logo_width'] : '',
             "logo_height" => isset($_POST['logo_height']) ? $_POST['logo_height'] : '',
         );

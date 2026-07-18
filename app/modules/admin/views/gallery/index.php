@@ -1,113 +1,154 @@
-<div class="row">
-    <div>
-        <div class="card">
-            <div class="card-header"><?php echo $title; ?> : Listing</div>
-            <div class="card-body">
-                <?php showMessage(); ?>
-                <?php get_search_form('', $moduleUrl, 'Search By Category Name'); ?>
-                <!--GRID START-->
-                <div class="table-container">
-                    <table class="table table-bordered table-responsive">
-                        <thead>
-                            <tr>
-                                <th width="5%">#</th>
-                                <th width="15%">Category Image</th>
-                                <th width="20%">Category Name</th>
-                                <th width="10%">Image Count</th>
-                                <th width="*">Preview Images</th>
-                                <th width="25%">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php
-                            $columns = 6;
-                            if (!empty($aGrid) && is_array($aGrid)) {
-                                $i = 1;
-                                foreach ($aGrid as $row) {
-                            ?>
-                                    <tr>
-                                        <td><?php echo $i; ?></td>
-                                        <td>
-                                            <?php 
-                                            // Check if image field exists and has value
-                                            $hasImage = isset($row->image) && !empty($row->image) && trim($row->image) != '';
-                                            if ($hasImage) {
-                                                $categoryImage = mediaUrl($row->image, 'content');
-                                                // Verify image path exists
-                                                $imagePath = config_item('media_path') . DIRECTORY_SEPARATOR . 'content' . DIRECTORY_SEPARATOR . $row->image;
-                                                $imageExists = file_exists($imagePath);
-                                                
-                                                if ($imageExists) {
-                                                    echo '<img src="' . $categoryImage . '" height="80" width="80" alt="' . htmlspecialchars($row->title) . '" style="object-fit: cover; border-radius: 8px; border: 2px solid #e0e0e0; cursor: pointer;" onclick="window.open(\'' . $categoryImage . '\', \'_blank\')" title="Click to view full image"/>';
-                                                } else {
-                                                    echo '<div style="width: 80px; height: 80px; background: #fff3cd; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid #ffc107;" title="Image file not found in: ' . htmlspecialchars($row->image) . '">
-                                                        <i class="bi bi-exclamation-triangle" style="font-size: 1.5rem; color: #ffc107;"></i>
-                                                    </div>';
-                                                }
-                                            } else {
-                                                echo '<div style="width: 80px; height: 80px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid #ddd;" title="No category image uploaded. Click Edit to add an image.">
-                                                    <i class="bi bi-image" style="font-size: 2rem; color: #ccc;"></i>
-                                                </div>';
-                                            }
-                                            ?>
-                                        </td>
-                                        <td><strong><?php echo $row->title ?></strong></td>
-                                        <td>
-                                            <span class="badge bg-info" style="font-size: 1rem; padding: 0.5rem 1rem;">
-                                                <?php echo isset($row->image_count) ? $row->image_count : 0; ?> Images
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <?php
-                                            $aImage = isset($row->aImage) ? $row->aImage : [];
-                                            if (!empty($aImage)) {
-                                                $photos = '';
-                                                foreach ($aImage as $value) {
-                                                    $image = mediaUrl($value->image, 'content');
-                                                    $photos .= '<div id="div_' . $value->id . '" class="tbl-img" title="' . $value->title . '" style="margin: 5px; display: inline-block;">';
-                                                    $photos .= '<img src="' . $image . '" height="60" width="60" alt="' . $value->title . '" style="object-fit: cover; border-radius: 4px;"/>';
-                                                    $photos .= '</div>';
-                                                }
-                                                echo $photos;
-                                                if (isset($row->image_count) && $row->image_count > 5) {
-                                                    echo '<div class="text-muted" style="margin-top: 5px; font-size: 0.85rem;">+ ' . ($row->image_count - 5) . ' more</div>';
-                                                }
-                                            } else {
-                                                echo '<span class="text-muted">No images yet</span>';
-                                            }
-                                            ?>
-                                        </td>
-                                        <td class="text-center">
-                                            <a class="btn btn-info btn-sm mb-1" href="<?php echo $moduleUrl; ?>category_images/<?php echo $row->id; ?>" title="Manage Images">
-                                                <i class="bi bi-images"></i> Manage Images
-                                            </a><br>
-                                            <a class="btn btn-primary btn-sm mb-1" href="<?php echo $moduleUrl; ?>add/<?php echo $row->id ?>" title="Edit Category">
-                                                <i class="bi bi-pencil"></i> Edit
-                                            </a>
-                                            <a onclick="return confirm('Are you sure want to delete this category and all its images?')" class="btn btn-danger btn-sm" href="<?php echo $moduleUrl; ?>delete/<?php echo $row->id ?>" title="Delete Category">
-                                                <i class="bi bi-trash"></i> Delete
-                                            </a>
-                                        </td>
-                                    </tr>
-                                <?php
-                                    $i++;
-                                }
-                            } else {
-                                ?>
+<div class="admin-page">
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2><i class="fa fa-images"></i> <?php echo $title; ?></h2>
+            <p class="page-subtitle">Manage photo gallery categories</p>
+        </div>
+        <a href="<?php echo $moduleUrl . 'add' ?>" class="btn-page-add">
+            <i class="fa fa-plus"></i> Add New
+        </a>
+    </div>
+
+    <?php showMessage(); ?>
+
+    <div class="filter-card">
+        <div class="filter-card-header"><i class="fa fa-search"></i> Search</div>
+        <div class="filter-card-body">
+            <form method="get">
+                <div class="filter-row">
+                    <div class="filter-group" style="flex: 2;">
+                        <input type="text" name="search_key" placeholder="Search by category name..." class="filter-input" value="<?php echo formValue('search_key'); ?>">
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" name="search" class="btn-filter-search"><i class="fa fa-search"></i> Search</button>
+                        <button type="button" onclick="reload()" class="btn-filter-reset"><i class="fa fa-refresh"></i> Reset</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-card-header">
+            <span><i class="fa fa-list"></i> Gallery Categories</span>
+            <span class="table-count">
+                <?php
+                $total = 0;
+                if (isset($aGrid->total)) { $total = $aGrid->total; }
+                elseif (is_array($aGrid)) { $total = count($aGrid); }
+                echo $total . ' record(s)';
+                ?>
+            </span>
+        </div>
+        <div class="table-card-body">
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">#</th>
+                            <th width="15%">Category Image</th>
+                            <th width="20%">Category Name</th>
+                            <th width="10%" class="text-center">Image Count</th>
+                            <th width="*">Preview Images</th>
+                            <th width="20%" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $columns = 6;
+                        if (!empty($aGrid) && is_array($aGrid)) {
+                            $i = 1;
+                            foreach ($aGrid as $row) {
+                        ?>
                                 <tr>
-                                    <td colspan="<?php echo $columns ?>" class="text-center">No Records Found</td>
+                                    <td><span class="row-num"><?php echo $i; ?></span></td>
+                                    <td>
+                                        <?php 
+                                        $hasImage = isset($row->image) && !empty($row->image) && trim($row->image) != '';
+                                        if ($hasImage) {
+                                            $categoryImage = mediaUrl($row->image, 'content');
+                                            $imagePath = config_item('media_path') . DIRECTORY_SEPARATOR . 'content' . DIRECTORY_SEPARATOR . $row->image;
+                                            $imageExists = file_exists($imagePath);
+                                            
+                                            if ($imageExists) {
+                                                echo '<div class="image-badge">';
+                                                echo '<img src="' . $categoryImage . '" height="60" width="60" alt="' . htmlspecialchars($row->title) . '" style="object-fit: cover;" onclick="window.open(\'' . $categoryImage . '\', \'_blank\')" title="Click to view full image"/>';
+                                                echo '</div>';
+                                            } else {
+                                                echo '<div class="image-badge" style="background: #fff3cd; border: 2px solid #ffc107;" title="Image file not found">';
+                                                echo '<i class="fa fa-exclamation-triangle" style="font-size: 1.5rem; color: #ffc107;"></i>';
+                                                echo '</div>';
+                                            }
+                                        } else {
+                                            echo '<div class="image-badge" style="background: #f0f0f0; border: 2px solid #ddd;" title="No category image uploaded">';
+                                            echo '<i class="fa fa-image" style="font-size: 2rem; color: #ccc;"></i>';
+                                            echo '</div>';
+                                        }
+                                        ?>
+                                    </td>
+                                    <td><span class="title-text"><?php echo $row->title ?></span></td>
+                                    <td class="text-center">
+                                        <span class="photo-badge">
+                                            <?php echo isset($row->image_count) ? $row->image_count : 0; ?> Photos
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <?php
+                                        $aImage = isset($row->aImage) ? $row->aImage : [];
+                                        if (!empty($aImage)) {
+                                            $photos = '';
+                                            foreach ($aImage as $value) {
+                                                $image = mediaUrl($value->image, 'content');
+                                                $photos .= '<div class="image-badge" style="display: inline-block; margin: 2px;" title="' . $value->title . '">';
+                                                $photos .= '<img src="' . $image . '" height="50" width="50" alt="' . $value->title . '" style="object-fit: cover;"/>';
+                                                $photos .= '</div>';
+                                            }
+                                            echo $photos;
+                                            if (isset($row->image_count) && $row->image_count > 5) {
+                                                echo '<div style="margin-top: 5px; font-size: 0.85rem; color: #666;">+ ' . ($row->image_count - 5) . ' more</div>';
+                                            }
+                                        } else {
+                                            echo '<span style="color: #999;">No images yet</span>';
+                                        }
+                                        ?>
+                                    </td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <a class="btn-action" href="<?php echo $moduleUrl; ?>category_images/<?php echo $row->id; ?>" title="Manage Images" style="background: #17a2b8;">
+                                                <i class="fa fa-images"></i>
+                                            </a>
+                                            <a class="btn-action btn-edit" href="<?php echo $moduleUrl; ?>add/<?php echo $row->id ?>" title="Edit Category">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                            <a onclick="return confirm('Are you sure want to delete this category and all its images?')" class="btn-action btn-delete" href="<?php echo $moduleUrl; ?>delete/<?php echo $row->id ?>" title="Delete Category">
+                                                <i class="fa fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
                                 </tr>
                             <?php
+                                $i++;
                             }
+                        } else {
                             ?>
-                        </tbody>
-                    </table>
-                </div>
-                <!--GRID STOP-->
+                            <tr>
+                                <td colspan="<?php echo $columns ?>" class="text-center">
+                                    <div class="no-records">
+                                        <i class="fa fa-images"></i>
+                                        <p>No gallery categories found</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php
+                        }
+                        ?>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 </div>
+
 <script type="text/javascript">
     function deleteImg(img_id) {
         var response = confirm('Are you sure want to delete gallery image');
