@@ -24,7 +24,8 @@
                 $isEven = $index % 2 === 0;
             ?>
             <div class="col-12" data-aos="<?php echo $isEven ? 'fade-right' : 'fade-left'; ?>">
-                <div class="gis-achievement-card <?php echo $isEven ? '' : 'gis-reverse'; ?>">
+                <a href="<?php echo base_url('achievement-detail?id=' . $row->id); ?>" style="text-decoration:none;color:inherit;">
+                <div class="gis-achievement-card <?php echo $isEven ? '' : 'gis-reverse'; ?>" style="cursor:pointer;">
                     <div class="gis-achievement-image">
                         <img src="<?php echo mediaUrl($row->image); ?>" alt="<?php echo $row->title; ?>">
                         <div class="gis-achievement-overlay">
@@ -40,6 +41,7 @@
                         <p><?php echo $row->short_content; ?></p>
                     </div>
                 </div>
+                </a>
             </div>
             <?php
                 $index++;

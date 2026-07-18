@@ -10,8 +10,12 @@
             </a>
         </div>
         <div class="topbar-right">
+            <?php if (!empty(config_item('cbsc_mandatory_disclosure'))) { ?>
             <a href="<?php echo mediaUrl(config_item('cbsc_mandatory_disclosure'), 'site_settings') ?>" class="topbar-link">CBSE Disclosure</a>
+            <?php } ?>
+            <?php if (!empty(config_item('prospectus'))) { ?>
             <a href="<?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>" class="topbar-link">Prospectus</a>
+            <?php } ?>
             <a href="<?php echo base_url('online-admission') ?>" class="topbar-link">Apply Online</a>
             <a href="<?php echo base_url('student-zone') ?>" class="topbar-link">Student Zone</a>
             <a href="<?php echo base_url('parents-corner') ?>" class="topbar-link">Parents' Corner</a>
@@ -227,36 +231,40 @@
 .header-inner {
     max-width: 1200px;
     margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
     padding: 0 20px;
 }
 .header-logo {
     flex-shrink: 0;
 }
 .header-logo img {
-    display: block;
+    display: block !important;
+}
+.header-menu {
+    display: block !important;
 }
 .header-menu nav ul {
-    display: flex;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    align-items: center;
+    display: flex !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
 }
 .header-menu nav ul > li {
-    position: relative;
+    position: relative !important;
+    display: block !important;
 }
 .header-menu nav ul > li > a {
-    display: block;
-    padding: 22px 16px;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: #05264E;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    position: relative;
+    display: block !important;
+    padding: 22px 16px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: #05264E !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
 }
 .header-menu nav ul > li > a::after {
     content: '';

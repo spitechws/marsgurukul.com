@@ -22,7 +22,7 @@ class Home extends Base_Controller
             $pages[] = $row->page_name;
         }
         // Add hardcoded pages that don't need CMS entries
-        $hardcodedPages = ['student-zone', 'parents-corner', 'teachers-corner', 'director', 'principal-message', 'achievements', 'academic-staff', 'admission-policy', 'contact', 'career', 'gallery', 'facilities', 'tc', 'download', 'online-admission', 'disclosure', 'academic_calendar', 'fees', 'mess-fees', 'location', 'smart-classroom', 'labs', 'sports', 'transport', 'library'];
+        $hardcodedPages = ['student-zone', 'parents-corner', 'teachers-corner', 'director', 'principal-message', 'achievements', 'academic-staff', 'admission-policy', 'contact', 'career', 'gallery', 'facilities', 'all-facilities', 'tc', 'download', 'online-admission', 'disclosure', 'academic_calendar', 'fees', 'mess-fees', 'location', 'smart-classroom', 'labs', 'sports', 'transport', 'library', 'announcement', 'event', 'achievement-detail'];
         $pages = array_merge($pages, $hardcodedPages);
         $pages = array_unique($pages);
         checkTheme();
@@ -122,6 +122,10 @@ class Home extends Base_Controller
                     $data['aFacility'] = $this->oMainModel->module(MODULE_FACILITIES)->details(['id' => $id]);
                 }
                 break;
+            case "all-facilities":
+                $view_name = 'all-facilities';
+                $data['aAllFacilities'] = $this->oMainModel->module(MODULE_FACILITIES)->all();
+                break;
             case "gallery":
                 // Get gallery categories ordered by ID DESC (latest first)
                 $this->db->select('*');
@@ -143,6 +147,30 @@ class Home extends Base_Controller
             case "transport":
                 break;
             case "library":
+                break;
+            case "announcement":
+                $view_name = 'content-detail';
+                if (!empty($_GET['id'])) {
+                    $data['aDetail'] = get_row('content', ['id' => (int)$_GET['id'], 'module_id' => MODULES[MODULE_ANNOUNCEMENT]]);
+                }
+                $data['detailType'] = 'announcement';
+                $data['backUrl'] = base_url();
+                break;
+            case "event":
+                $view_name = 'content-detail';
+                if (!empty($_GET['id'])) {
+                    $data['aDetail'] = get_row('content', ['id' => (int)$_GET['id'], 'module_id' => MODULES[MODULE_EVENTS]]);
+                }
+                $data['detailType'] = 'event';
+                $data['backUrl'] = base_url();
+                break;
+            case "achievement-detail":
+                $view_name = 'content-detail';
+                if (!empty($_GET['id'])) {
+                    $data['aDetail'] = get_row('content', ['id' => (int)$_GET['id'], 'module_id' => MODULES[MODULE_ACHIEVEMENTS]]);
+                }
+                $data['detailType'] = 'achievement';
+                $data['backUrl'] = base_url('achievements');
                 break;
             default:
                 $view_name = 'cms';

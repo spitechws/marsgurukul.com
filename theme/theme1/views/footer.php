@@ -8,7 +8,15 @@
                 <div class="col-lg-5 col-md-6" data-aos="fade-up">
                     <div class="gis-footer-brand">
                         <div class="gis-footer-logo">
-                            <img src="<?php echo mediaUrl(config_item('site_logo'), 'site_settings') ?>" alt="GIS Logo" class="gis-footer-logo-img">
+                            <?php
+                            $site_logo = config_item('site_logo');
+                            if (!empty($site_logo)) {
+                                $logo_url = mediaUrl($site_logo, 'site_settings');
+                            } else {
+                                $logo_url = siteAsset('img/gis.jpg');
+                            }
+                            ?>
+                          
                             <div class="gis-footer-brand-text">
                                 <h4>Gurukul International School</h4>
                                 <span>Janjgir, Chhattisgarh</span>
@@ -165,13 +173,13 @@
 }
 
 .gis-footer-logo-img {
-    width: 58px;
-    height: 58px;
+    width: 65px;
+    height: 65px;
     border-radius: 12px;
     object-fit: contain;
-    background: rgba(255,255,255,0.08);
-    padding: 5px;
-    border: 2px solid rgba(228,192,31,0.3);
+    background: rgba(255,255,255,0.95);
+    padding: 6px;
+    border: 2px solid rgba(228,192,31,0.4);
     flex-shrink: 0;
 }
 

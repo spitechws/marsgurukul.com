@@ -75,69 +75,122 @@
 </head>
 
 <!-- Social Sidebar -->
-<div class="social-sidebar">
-    <a target="_blank" href="<?php echo config_item('facebook') ?>" class="social-icon facebook" title="Facebook">
+<div class="gis-social-sidebar">
+    <a target="_blank" href="<?php echo config_item('facebook') ?>" class="gis-social-item" title="Facebook">
         <i class="fa fa-facebook-f"></i>
+        <span class="gis-social-label">Facebook</span>
     </a>
-    <a target="_blank" href="https://api.whatsapp.com/send?phone=%208184071000&text=Hello,%20I%20have%20a%20question%20about" class="social-icon whatsapp" title="WhatsApp">
+    <a target="_blank" href="https://api.whatsapp.com/send?phone=%208184071000&text=Hello,%20I%20have%20a%20question%20about" class="gis-social-item" title="WhatsApp">
         <i class="fa fa-whatsapp"></i>
+        <span class="gis-social-label">WhatsApp</span>
     </a>
-    <a target="_blank" href="https://www.instagram.com/gurukul_international_school/" class="social-icon instagram" title="Instagram">
+    <a target="_blank" href="https://www.instagram.com/gurukul_international_school/" class="gis-social-item" title="Instagram">
         <i class="fa-brands fa-instagram"></i>
+        <span class="gis-social-label">Instagram</span>
     </a>
-    <a target="_blank" href="<?php echo config_item('youtube'); ?>" class="social-icon youtube" title="YouTube">
+    <a target="_blank" href="<?php echo config_item('youtube'); ?>" class="gis-social-item" title="YouTube">
         <i class="fa fa-youtube"></i>
+        <span class="gis-social-label">YouTube</span>
     </a>
 </div>
 <style>
-.social-sidebar {
+.gis-social-sidebar {
     position: fixed;
-    left: 0;
+    right: 0;
     top: 50%;
     transform: translateY(-50%);
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 6px;
+    padding: 12px 0 12px 12px;
 }
-.social-icon {
-    width: 42px;
-    height: 42px;
+.gis-social-item {
+    position: relative;
+    width: 46px;
+    height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #05264E;
     color: #fff;
-    font-size: 17px;
+    font-size: 18px;
     text-decoration: none;
+    border-radius: 12px 0 0 12px;
     transition: all 0.3s ease;
-    position: relative;
+    box-shadow: -3px 3px 12px rgba(5,38,78,0.2);
 }
-.social-icon::before {
+.gis-social-item::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 3px;
-    height: 100%;
-    background: #E4C01F;
-    transform: scaleY(0);
-    transition: transform 0.3s ease;
+    inset: 0;
+    background: linear-gradient(135deg, #E4C01F, #f0d040);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 12px 0 0 12px;
 }
-.social-icon:hover::before {
-    transform: scaleY(1);
+.gis-social-item:hover::before {
+    opacity: 1;
 }
-.social-icon:hover {
-    transform: translateX(4px);
+.gis-social-item:hover {
+    box-shadow: -5px 5px 20px rgba(5,38,78,0.3);
+    transform: translateX(-4px);
 }
-.facebook { background: #1877F2; }
-.whatsapp { background: #25D366; }
-.instagram { background: linear-gradient(135deg, #833AB4, #E1306C, #F77737); }
-.youtube { background: #FF0000; }
+.gis-social-item:hover i {
+    color: #05264E;
+}
+.gis-social-item i {
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+.gis-social-label {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(8px);
+    background: #05264E;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -3px 3px 12px rgba(5,38,78,0.2);
+}
+.gis-social-label::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 5px solid #05264E;
+}
+.gis-social-item:hover .gis-social-label {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
 @media (max-width: 768px) {
-    .social-icon {
-        width: 36px;
-        height: 36px;
+    .gis-social-sidebar {
+        padding: 8px 0 8px 8px;
+        gap: 4px;
+    }
+    .gis-social-item {
+        width: 38px;
+        height: 38px;
         font-size: 15px;
+        border-radius: 8px 0 0 8px;
+    }
+    .gis-social-label {
+        font-size: 11px;
+        padding: 5px 10px;
     }
 }
 </style>

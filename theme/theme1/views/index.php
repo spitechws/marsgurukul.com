@@ -49,9 +49,95 @@
             </div>
         </div>
     </section>
-
+    <!-- Information Cards Section -->
+    <section class="info-section">
+        <div class="container">
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fa fa-bullhorn"></i>
+                            <h4>Announcements</h4>
+                        </div>
+                        <div class="info-card-body">
+                            <?php
+                            if (!empty($aAnnouncement)) {
+                                foreach ($aAnnouncement as $row) {
+                            ?>
+                                <a href="<?php echo base_url('announcement?id=' . $row->id); ?>" class="info-item">
+                                    <div class="info-date">
+                                        <i class="fa fa-calendar"></i>
+                                        <?php echo date('d M Y', strtotime($row->date)) ?>
+                                    </div>
+                                    <div class="info-title"><?php echo $row->title; ?></div>
+                                    <span class="info-read-more">Read More <i class="fa fa-arrow-right"></i></span>
+                                </a>
+                            <?php
+                                }
+                            }
+                            ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fa fa-calendar-alt"></i>
+                            <h4>Upcoming Events</h4>
+                        </div>
+                        <div class="info-card-body">
+                            <?php
+                            if (!empty($aUpcomingEvents)) {
+                                foreach ($aUpcomingEvents as $row) {
+                            ?>
+                                <a href="<?php echo base_url('event?id=' . $row->id); ?>" class="info-item">
+                                    <div class="info-date">
+                                        <i class="fa fa-calendar"></i>
+                                        <?php echo date('d M Y', strtotime($row->date)) ?>
+                                    </div>
+                                    <div class="info-title"><?php echo $row->title; ?></div>
+                                    <span class="info-read-more">Read More <i class="fa fa-arrow-right"></i></span>
+                                </a>
+                            <?php
+                                }
+                            }
+                            ?>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fa fa-award"></i>
+                            <h4>Achievements</h4>
+                        </div>
+                        <div class="info-card-body">
+                            <?php
+                            if (!empty($aAchivements)) {
+                                foreach ($aAchivements as $row) {
+                            ?>
+                                <a href="<?php echo base_url('achievement-detail?id=' . $row->id); ?>" class="info-item">
+                                    <div class="info-date">
+                                        <i class="fa fa-calendar"></i>
+                                        <?php echo date('d M Y', strtotime($row->date)) ?>
+                                    </div>
+                                    <div class="info-title"><?php echo $row->title; ?></div>
+                                    <span class="info-read-more">Read More <i class="fa fa-arrow-right"></i></span>
+                                </a>
+                            <?php
+                                }
+                            }
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  <!-- Quick Actions Section -->
     <!-- Leadership Messages Section -->
-    <section class="leadership-section">
+    <!-- <section class="leadership-section">
         <div class="container">
             <div class="section-header text-center" data-aos="fade-up">
                 <span class="section-badge">Leadership</span>
@@ -100,6 +186,111 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Legacy / Stats Section -->
+    <section class="gis-legacy-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Left: Content -->
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="gis-legacy-content">
+                        <span class="gis-legacy-badge">Our Legacy</span>
+                        <h2 class="gis-legacy-title">Achieved So Far</h2>
+                        <p class="gis-legacy-desc">
+                            Two decades of academic excellence, holistic growth and a vibrant campus life in the heart of Janjgir.
+                        </p>
+                        <div class="gis-legacy-location-card">
+                            <div class="gis-location-icon">
+                                <i class="fa fa-map-marker"></i>
+                            </div>
+                            <div class="gis-location-text">
+                                <h5>Explore Our Inspiring Campus</h5>
+                                <span>Janjgir, Chhattisgarh · CBSE Affiliated</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Stat Cards -->
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="row g-4">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="gis-stat-card">
+                                <div class="gis-stat-icon gis-stat-icon-navy">
+                                    <i class="fa fa-award"></i>
+                                </div>
+                                <div class="gis-stat-number">20<span>+</span></div>
+                                <div class="gis-stat-label">Years of Excellence</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="gis-stat-card">
+                                <div class="gis-stat-icon gis-stat-icon-green">
+                                    <i class="fa fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="gis-stat-number">50<span>+</span></div>
+                                <div class="gis-stat-label">Expert Faculty Members</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="gis-stat-card">
+                                <div class="gis-stat-icon gis-stat-icon-gold">
+                                    <i class="fa fa-graduation-cap"></i>
+                                </div>
+                                <div class="gis-stat-number">1000<span>+</span></div>
+                                <div class="gis-stat-label">Happy Students</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="gis-facilities-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="gis-fac-badge">Our Campus</span>
+                <h2 class="gis-fac-title">Spaces for <span class="text-gold">Learning & Growth</span></h2>
+                <p class="gis-fac-subtitle">Labs, library, sports and creative corners — thoughtfully designed to support every student's journey at GIS.</p>
+            </div>
+
+            <div class="gis-fac-carousel-wrapper" data-aos="fade-up" data-aos-delay="100">
+                <button class="gis-fac-arrow gis-fac-arrow-left" id="facPrev"><i class="fa fa-chevron-left"></i></button>
+                <div class="gis-fac-carousel-track" id="facTrack">
+                    <?php
+                    if (!empty($aFacilities)) {
+                        foreach ($aFacilities as $fac) {
+                    ?>
+                    <div class="gis-fac-card">
+                        <div class="gis-fac-card-img">
+                            <?php if (!empty($fac->image)) { ?>
+                                <img src="<?php echo mediaUrl($fac->image); ?>" alt="<?php echo $fac->title; ?>">
+                            <?php } else { ?>
+                                <div class="gis-fac-card-img-empty">
+                                    <i class="fa fa-image"></i>
+                                </div>
+                            <?php } ?>
+                        </div>
+                        <div class="gis-fac-card-body">
+                            <h4><?php echo $fac->title; ?></h4>
+                            <p><?php echo !empty($fac->short_content) ? $fac->short_content : 'Well-equipped facility for enhanced learning experience.'; ?></p>
+                        </div>
+                    </div>
+                    <?php
+                        }
+                    }
+                    ?>
+                </div>
+                <button class="gis-fac-arrow gis-fac-arrow-right" id="facNext"><i class="fa fa-chevron-right"></i></button>
+            </div>
+
+            <div class="gis-fac-cta text-center" data-aos="fade-up" data-aos-delay="200">
+                <a href="<?php echo base_url('all-facilities'); ?>" class="gis-fac-btn">View All Facilities <i class="fa fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -178,98 +369,6 @@
     </section>
  
 
-
-
-
-
-    <!-- Information Cards Section -->
-    <section class="info-section">
-        <div class="container">
-            <div class="section-header text-center" data-aos="fade-up">
-                <span class="section-badge">Stay Updated</span>
-                <h2 class="section-title">Our <span class="text-gold">Information</span></h2>
-                <p class="section-subtitle">Latest updates, events, and achievements</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="info-card">
-                        <div class="info-card-header">
-                            <i class="fa fa-bullhorn"></i>
-                            <h4>Announcements</h4>
-                        </div>
-                        <div class="info-card-body">
-                            <?php
-                            if (!empty($aAnnouncement)) {
-                                foreach ($aAnnouncement as $row) {
-                            ?>
-                                <div class="info-item">
-                                    <div class="info-date">
-                                        <i class="fa fa-calendar"></i>
-                                        <?php echo date('d M Y', strtotime($row->date)) ?>
-                                    </div>
-                                    <div class="info-title"><?php echo $row->title; ?></div>
-                                </div>
-                            <?php
-                                }
-                            }
-                            ?>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="info-card">
-                        <div class="info-card-header">
-                            <i class="fa fa-calendar-alt"></i>
-                            <h4>Upcoming Events</h4>
-                        </div>
-                        <div class="info-card-body">
-                            <?php
-                            if (!empty($aUpcomingEvents)) {
-                                foreach ($aUpcomingEvents as $row) {
-                            ?>
-                                <div class="info-item">
-                                    <div class="info-date">
-                                        <i class="fa fa-calendar"></i>
-                                        <?php echo date('d M Y', strtotime($row->date)) ?>
-                                    </div>
-                                    <div class="info-title"><?php echo $row->title; ?></div>
-                                </div>
-                            <?php
-                                }
-                            }
-                            ?>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="info-card">
-                        <div class="info-card-header">
-                            <i class="fa fa-award"></i>
-                            <h4>Achievements</h4>
-                        </div>
-                        <div class="info-card-body">
-                            <?php
-                            if (!empty($aAchivements)) {
-                                foreach ($aAchivements as $row) {
-                            ?>
-                                <div class="info-item">
-                                    <div class="info-date">
-                                        <i class="fa fa-calendar"></i>
-                                        <?php echo date('d M Y', strtotime($row->date)) ?>
-                                    </div>
-                                    <div class="info-title"><?php echo $row->title; ?></div>
-                                </div>
-                            <?php
-                                }
-                            }
-                            ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-  <!-- Quick Actions Section -->
  
     <!-- Testimonials Section -->
     <section class="testimonial-section">
@@ -282,83 +381,52 @@
             <div class="testimonial-carousel-wrapper" data-aos="fade-up" data-aos-delay="100">
                 <div class="testimonial-carousel">
                     <div class="testimonial-track">
+                        <?php
+                        if (!empty($aTestimonial)) {
+                            foreach ($aTestimonial as $testi) {
+                                $initials = '';
+                                $nameParts = explode(' ', trim($testi->title));
+                                foreach ($nameParts as $np) {
+                                    if (!empty($np)) $initials .= strtoupper($np[0]);
+                                }
+                                if (empty($initials)) $initials = 'G';
+                                $role = !empty($testi->long_content) ? $testi->long_content : 'Parent';
+                        ?>
                         <div class="testimonial-slide">
                             <div class="testimonial-card">
                                 <div class="testimonial-stars">
                                     <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
                                 </div>
                                 <p class="testimonial-text">
-                                    "Gurukul International School has transformed my child's learning experience. The teachers are dedicated and the environment is nurturing. We are extremely happy with the progress."
+                                    "<?php echo $testi->short_content; ?>"
                                 </p>
                                 <div class="testimonial-author">
-                                    <div class="author-avatar">RS</div>
+                                    <?php if (!empty($testi->image)) { ?>
+                                    <div class="author-avatar" style="overflow:hidden;">
+                                        <img src="<?php echo mediaUrl($testi->image, 'content'); ?>" alt="<?php echo $testi->title; ?>" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+                                    </div>
+                                    <?php } else { ?>
+                                    <div class="author-avatar"><?php echo $initials; ?></div>
+                                    <?php } ?>
                                     <div class="author-info">
-                                        <h5 class="author-name">Rajesh Sharma</h5>
-                                        <span class="author-role">Parent of Class VIII Student</span>
+                                        <h5 class="author-name"><?php echo $testi->title; ?></h5>
+                                        <span class="author-role"><?php echo $role; ?></span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="testimonial-slide">
-                            <div class="testimonial-card">
-                                <div class="testimonial-stars">
-                                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                </div>
-                                <p class="testimonial-text">
-                                    "The school provides excellent facilities and a perfect blend of academics and extracurricular activities. My daughter loves going to school every day. Highly recommended!"
-                                </p>
-                                <div class="testimonial-author">
-                                    <div class="author-avatar">PK</div>
-                                    <div class="author-info">
-                                        <h5 class="author-name">Priya Kumari</h5>
-                                        <span class="author-role">Parent of Class V Student</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-slide">
-                            <div class="testimonial-card">
-                                <div class="testimonial-stars">
-                                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                </div>
-                                <p class="testimonial-text">
-                                    "As an alumnus, I can proudly say that Gurukul shaped my career and personality. The values and education I received here are the foundation of my success today."
-                                </p>
-                                <div class="testimonial-author">
-                                    <div class="author-avatar">AV</div>
-                                    <div class="author-info">
-                                        <h5 class="author-name">Amit Verma</h5>
-                                        <span class="author-role">Alumni, Batch 2018</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-slide">
-                            <div class="testimonial-card">
-                                <div class="testimonial-stars">
-                                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-                                </div>
-                                <p class="testimonial-text">
-                                    "The smart classrooms, modern labs, and experienced faculty make Gurukul the best choice for quality education in Janjgir. My son has excelled in both studies and sports."
-                                </p>
-                                <div class="testimonial-author">
-                                    <div class="author-avatar">SG</div>
-                                    <div class="author-info">
-                                        <h5 class="author-name">Sunita Gupta</h5>
-                                        <span class="author-role">Parent of Class X Student</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <?php } } ?>
                     </div>
                 </div>
                 <button class="testi-btn testi-prev"><i class="fa fa-chevron-left"></i></button>
                 <button class="testi-btn testi-next"><i class="fa fa-chevron-right"></i></button>
                 <div class="testi-dots">
-                    <span class="testi-dot active"></span>
-                    <span class="testi-dot"></span>
-                    <span class="testi-dot"></span>
-                    <span class="testi-dot"></span>
+                    <?php
+                    $count = !empty($aTestimonial) ? count($aTestimonial) : 0;
+                    for ($i = 0; $i < $count; $i++) {
+                        echo '<span class="testi-dot' . ($i === 0 ? ' active' : '') . '"></span>';
+                    }
+                    ?>
                 </div>
             </div>
         </div>
@@ -624,6 +692,303 @@
 .action-link:hover {
     color: #05264E;
     gap: 12px;
+}
+
+/* Legacy / Stats Section */
+.gis-legacy-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 50%, #0d4a8a 100%);
+    position: relative;
+    overflow: hidden;
+}
+.gis-legacy-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(228,192,31,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.gis-legacy-content {
+    position: relative;
+    z-index: 2;
+}
+.gis-legacy-badge {
+    display: inline-block;
+    background: rgba(228,192,31,0.15);
+    border: 1px solid rgba(228,192,31,0.3);
+    color: #E4C01F;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+.gis-legacy-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+.gis-legacy-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 420px;
+}
+.gis-legacy-location-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 18px 22px;
+    max-width: 420px;
+}
+.gis-location-icon {
+    width: 48px;
+    height: 48px;
+    background: #E4C01F;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.gis-location-icon i {
+    font-size: 20px;
+    color: #05264E;
+}
+.gis-location-text h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 4px 0;
+}
+.gis-location-text span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+}
+.gis-stat-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+.gis-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+.col-md-4:nth-child(1) .gis-stat-card::before { background: #E4C01F; }
+.col-md-4:nth-child(2) .gis-stat-card::before { background: #4CAF50; }
+.col-md-4:nth-child(3) .gis-stat-card::before { background: #05264E; }
+.gis-stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.gis-stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+.gis-stat-icon i {
+    font-size: 24px;
+    color: #fff;
+}
+.gis-stat-icon-navy { background: linear-gradient(135deg, #05264E, #0a3a6b); }
+.gis-stat-icon-green { background: linear-gradient(135deg, #4CAF50, #66BB6A); }
+.gis-stat-icon-gold { background: linear-gradient(135deg, #E4C01F, #f0d040); }
+.gis-stat-icon-gold i { color: #05264E; }
+.gis-stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: #05264E;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+.gis-stat-number span {
+    color: #E4C01F;
+    font-size: 28px;
+}
+.gis-stat-label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ===== Facilities Section ===== */
+.gis-facilities-section {
+    padding: 80px 0;
+    background: #f8f6f0;
+}
+.gis-fac-badge {
+    display: inline-block;
+    background: rgba(5,38,78,0.08);
+    border: 1px solid rgba(5,38,78,0.15);
+    color: #05264E;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+.gis-fac-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #05264E;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+.gis-fac-subtitle {
+    font-size: 16px;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+}
+.gis-fac-carousel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+.gis-fac-carousel-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: 1;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 10px 0;
+}
+.gis-fac-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+.gis-fac-card {
+    flex: 0 0 calc(33.333% - 16px);
+    max-width: calc(33.333% - 16px);
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(5,38,78,0.08);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+.gis-fac-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(5,38,78,0.14);
+}
+.gis-fac-card-img {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+.gis-fac-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.gis-fac-card:hover .gis-fac-card-img img {
+    transform: scale(1.05);
+}
+.gis-fac-card-img-empty {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8e4d8, #d5cfc0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gis-fac-card-img-empty i {
+    font-size: 40px;
+    color: #aaa;
+}
+.gis-fac-card-body {
+    padding: 22px 24px 26px;
+}
+.gis-fac-card-body h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05264E;
+    margin: 0 0 10px 0;
+}
+.gis-fac-card-body p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+    margin: 0;
+}
+.gis-fac-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #05264E;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(5,38,78,0.3);
+    z-index: 2;
+}
+.gis-fac-arrow:hover {
+    background: #E4C01F;
+    color: #05264E;
+    transform: scale(1.1);
+}
+.gis-fac-cta {
+    margin-top: 40px;
+}
+.gis-fac-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #05264E;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(5,38,78,0.25);
+}
+.gis-fac-btn:hover {
+    background: #E4C01F;
+    color: #05264E;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(228,192,31,0.35);
+    text-decoration: none;
 }
 
 /* Campus Tour Section */
@@ -1109,6 +1474,10 @@
     padding: 15px;
     border-bottom: 1px solid #e9ecef;
     transition: all 0.3s ease;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
 
 .info-item:last-child {
@@ -1118,6 +1487,21 @@
 .info-item:hover {
     background: #f8f9fa;
     border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.info-read-more {
+    display: inline-block;
+    font-size: 12px;
+    color: #E4C01F;
+    font-weight: 600;
+    margin-top: 6px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover .info-read-more {
+    color: #05264E;
 }
 
 .info-date {
@@ -1350,6 +1734,55 @@
         width: 100%;
         justify-content: center;
     }
+    
+    .gis-legacy-section {
+        padding: 50px 0;
+    }
+    .gis-legacy-title {
+        font-size: 28px;
+    }
+    .gis-legacy-desc {
+        font-size: 14px;
+    }
+    .gis-stat-number {
+        font-size: 28px;
+    }
+    .gis-stat-number span {
+        font-size: 22px;
+    }
+    .gis-stat-icon {
+        width: 48px;
+        height: 48px;
+    }
+    .gis-stat-icon i {
+        font-size: 20px;
+    }
+    
+    .gis-facilities-section {
+        padding: 50px 0;
+    }
+    .gis-fac-title {
+        font-size: 28px;
+    }
+    .gis-fac-subtitle {
+        font-size: 14px;
+    }
+    .gis-fac-card {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .gis-fac-card-img {
+        height: 180px;
+    }
+    .gis-fac-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+    .gis-fac-btn {
+        padding: 14px 28px;
+        font-size: 14px;
+    }
 }
 </style>
 
@@ -1439,5 +1872,355 @@
     startAutoPlay();
 })();
 </script>
+
+<script>
+(function() {
+    const track = document.getElementById('facTrack');
+    const prevBtn = document.getElementById('facPrev');
+    const nextBtn = document.getElementById('facNext');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    function getScrollAmount() {
+        const card = track.querySelector('.gis-fac-card');
+        if (!card) return 300;
+        return card.offsetWidth + 24;
+    }
+
+    prevBtn.addEventListener('click', function() {
+        track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', function() {
+        track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+})();
+</script>
+
+<!-- Social Media Feed Section -->
+<section class="gis-social-feed-section">
+    <div class="container">
+        <div class="section-header text-center" data-aos="fade-up">
+            <span class="gis-sf-badge">Stay Connected</span>
+            <h2 class="gis-sf-title">Follow Us on <span class="text-gold">Social Media</span></h2>
+            <p class="gis-sf-subtitle">Get latest updates, events, and moments from Gurukul International School</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Instagram Feed -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="gis-sf-card gis-sf-instagram">
+                    <div class="gis-sf-card-header">
+                        <div class="gis-sf-platform-icon gis-sf-icon-insta">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div class="gis-sf-platform-info">
+                            <h4>Instagram</h4>
+                            <span>@gurukul_international_school</span>
+                        </div>
+                        <a href="https://www.instagram.com/gurukul_international_school" target="_blank" class="gis-sf-follow-btn">Follow</a>
+                    </div>
+                    <div class="gis-sf-card-body">
+                        <div class="gis-sf-insta-feed">
+                            <a href="https://www.instagram.com/gurukul_international_school" target="_blank" class="gis-sf-insta-cta">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Follow us on Instagram for latest photos & updates</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facebook Feed -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="gis-sf-card gis-sf-facebook">
+                    <div class="gis-sf-card-header">
+                        <div class="gis-sf-platform-icon gis-sf-icon-fb">
+                            <i class="fa fa-facebook-f"></i>
+                        </div>
+                        <div class="gis-sf-platform-info">
+                            <h4>Facebook</h4>
+                            <span>Gurukul International School</span>
+                        </div>
+                        <a href="https://www.facebook.com/share/1EfqEePpvq/" target="_blank" class="gis-sf-follow-btn">Follow</a>
+                    </div>
+                    <div class="gis-sf-card-body">
+                        <div class="gis-sf-fb-feed">
+                            <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EfqEePpvq%2F&tabs=timeline&width=340&height=400&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true&appId" width="100%" height="400" style="border:none;overflow:hidden;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YouTube Feed -->
+            <div class="col-lg-4 col-md-12" data-aos="fade-up" data-aos-delay="300">
+                <div class="gis-sf-card gis-sf-youtube">
+                    <div class="gis-sf-card-header">
+                        <div class="gis-sf-platform-icon gis-sf-icon-yt">
+                            <i class="fa fa-youtube"></i>
+                        </div>
+                        <div class="gis-sf-platform-info">
+                            <h4>YouTube</h4>
+                            <span>Gurukul International School</span>
+                        </div>
+                        <a href="https://youtube.com/@gurukulinternationalschool1262" target="_blank" class="gis-sf-follow-btn">Subscribe</a>
+                    </div>
+                    <div class="gis-sf-card-body">
+                        <div class="gis-sf-yt-feed">
+                            <iframe src="https://www.youtube.com/embed/videoseries?list=UUgurukulinternationalschool1262" width="100%" height="200" style="border:none;border-radius:12px;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <a href="https://youtube.com/@gurukulinternationalschool1262" target="_blank" class="gis-sf-yt-channel">
+                            <i class="fa fa-play-circle"></i> Watch more videos on our channel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ===== Social Media Feed Section ===== */
+.gis-social-feed-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, #fff 0%, #f8f6f0 100%);
+}
+.gis-sf-badge {
+    display: inline-block;
+    background: rgba(5,38,78,0.08);
+    border: 1px solid rgba(5,38,78,0.15);
+    color: #05264E;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+.gis-sf-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #05264E;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+.gis-sf-subtitle {
+    font-size: 16px;
+    color: #666;
+    max-width: 550px;
+    margin: 0 auto 50px;
+    line-height: 1.7;
+}
+
+/* Card */
+.gis-sf-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(5,38,78,0.08);
+    border: 1px solid rgba(5,38,78,0.06);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.gis-sf-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(5,38,78,0.14);
+}
+
+/* Card Header */
+.gis-sf-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #f0ede5;
+}
+.gis-sf-platform-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    flex-shrink: 0;
+}
+.gis-sf-icon-insta { background: linear-gradient(135deg, #833AB4, #E1306C, #F77737); }
+.gis-sf-icon-fb { background: #1877F2; }
+.gis-sf-icon-yt { background: #FF0000; }
+
+.gis-sf-platform-info { flex: 1; }
+.gis-sf-platform-info h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #05264E;
+    margin: 0 0 2px 0;
+}
+.gis-sf-platform-info span {
+    font-size: 12px;
+    color: #999;
+    font-weight: 500;
+}
+.gis-sf-follow-btn {
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+.gis-sf-instagram .gis-sf-follow-btn {
+    background: linear-gradient(135deg, #833AB4, #E1306C);
+    color: #fff;
+}
+.gis-sf-facebook .gis-sf-follow-btn {
+    background: #1877F2;
+    color: #fff;
+}
+.gis-sf-youtube .gis-sf-follow-btn {
+    background: #FF0000;
+    color: #fff;
+}
+.gis-sf-follow-btn:hover {
+    transform: scale(1.05);
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+/* Card Body */
+.gis-sf-card-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.gis-sf-iframe {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* Instagram Feed */
+.gis-sf-insta-feed {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.gis-sf-insta-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #f0e6f6, #fce4ec, #fff3e0);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+.gis-sf-insta-cta i {
+    font-size: 36px;
+    background: linear-gradient(135deg, #833AB4, #E1306C, #F77737);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.gis-sf-insta-cta span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #05264E;
+    line-height: 1.5;
+}
+.gis-sf-insta-cta:hover {
+    transform: scale(1.03);
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(225,48,108,0.2);
+}
+
+/* Facebook Feed */
+.gis-sf-fb-feed {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.gis-sf-fb-feed iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+}
+
+/* YouTube Feed */
+.gis-sf-yt-feed {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+.gis-sf-yt-feed iframe {
+    width: 100%;
+    height: 200px;
+    border: none;
+    border-radius: 12px;
+}
+.gis-sf-yt-channel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #f8f6f0;
+    border-radius: 10px;
+    color: #05264E;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.gis-sf-yt-channel i {
+    color: #FF0000;
+    font-size: 16px;
+}
+.gis-sf-yt-channel:hover {
+    background: #05264E;
+    color: #fff;
+    text-decoration: none;
+}
+.gis-sf-yt-channel:hover i {
+    color: #E4C01F;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .gis-sf-card-body {
+        min-height: 400px;
+    }
+}
+@media (max-width: 768px) {
+    .gis-social-feed-section {
+        padding: 50px 0;
+    }
+    .gis-sf-title {
+        font-size: 28px;
+    }
+    .gis-sf-subtitle {
+        font-size: 14px;
+    }
+    .gis-sf-card-header {
+        padding: 16px;
+    }
+    .gis-sf-platform-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    .gis-sf-follow-btn {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+}
+</style>
 
 <?php require_once('footer.php') ?>

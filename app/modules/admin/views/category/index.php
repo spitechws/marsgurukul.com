@@ -1,62 +1,98 @@
-<div class="row">
-    <div>
-        <div class="card">
-            <div class="card-body">
-                <?php showMessage(); ?>
-                <?php get_search_form('', $moduleUrl, 'Search by category'); ?>
+<div class="admin-page">
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2><i class="fa fa-th-large"></i> <?php echo $title; ?></h2>
+            <p class="page-subtitle">Manage content categories</p>
+        </div>
+        <a href="<?php echo $moduleUrl . 'add' ?>" class="btn-page-add">
+            <i class="fa fa-plus"></i> Add New
+        </a>
+    </div>
 
-                <div>
-                    <div class="table-container">
-                        <table class="table table-bordered table-responsive ">
-                            <thead>
-                                <tr>
-                                    <th width="5%">#</th>
-                                    <th width="*">Category</th>
-                                    <th width="25%">Slug</th>
-                                    <th width="10%">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php
-                                $columns = 4;
-                                if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)) {
-                                    $i = getGridSN();
-                                    foreach ($aGrid->rows as $row) {
-                                ?>
-                                        <tr>
-                                            <td><?php echo $i ?></td>
-                                            <td><?php echo $row->category ?></td>
-                                            <td><?php echo $row->slug ?></td>
-                                            <td class="text-center">
-                                                <?php formButton(BUTTON_EDIT, $moduleUrl . 'add/' . $row->id); ?>
-                                                <?php formButton(BUTTON_DELETE, $moduleUrl . 'delete/' . $row->id); ?>
-                                            </td>
-                                        </tr>
-                                    <?php
-                                        $i++;
-                                    }
-                                } else {
-                                    ?>
-                                    <tr>
-                                        <td colspan="<?php echo $columns ?>" class="text-center">No Records Found</td>
-                                    </tr>
-                                <?php
-                                }
-                                ?>
-                            </tbody>
-                        </table>
-                        <?php
-                        if (isset($aGrid->pages)) {
-                            echo $aGrid->pages;
-                        }
-                        ?>
+    <?php showMessage(); ?>
+
+    <div class="filter-card">
+        <div class="filter-card-header"><i class="fa fa-search"></i> Search</div>
+        <div class="filter-card-body">
+            <form method="get">
+                <div class="filter-row">
+                    <div class="filter-group" style="flex: 2;">
+                        <input type="text" name="search_key" placeholder="Search by category..." class="filter-input" value="<?php echo formValue('search_key'); ?>">
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" name="search" class="btn-filter-search"><i class="fa fa-search"></i> Search</button>
+                        <button type="button" onclick="reload()" class="btn-filter-reset"><i class="fa fa-refresh"></i> Reset</button>
                     </div>
                 </div>
-
-            </div>
+            </form>
         </div>
+    </div>
 
-
+    <div class="table-card">
+        <div class="table-card-header">
+            <span><i class="fa fa-list"></i> Category List</span>
+            <span class="table-count">
+                <?php
+                $total = 0;
+                if (isset($aGrid->total)) { $total = $aGrid->total; }
+                elseif (isset($aGrid->rows) && is_array($aGrid->rows)) { $total = count($aGrid->rows); }
+                echo $total . ' record(s)';
+                ?>
+            </span>
+        </div>
+        <div class="table-card-body">
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">#</th>
+                            <th width="*">Category</th>
+                            <th width="25%">Slug</th>
+                            <th width="12%" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $columns = 4;
+                        if (isset($aGrid->rows) && is_array($aGrid->rows) && !empty($aGrid->rows)) {
+                            $i = getGridSN();
+                            foreach ($aGrid->rows as $row) {
+                        ?>
+                                <tr>
+                                    <td><span class="row-num"><?php echo $i ?></span></td>
+                                    <td><span class="title-text"><?php echo $row->category ?></span></td>
+                                    <td><code><?php echo $row->slug ?></code></td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <?php formButton(BUTTON_EDIT, $moduleUrl . 'add/' . $row->id); ?>
+                                            <?php formButton(BUTTON_DELETE, $moduleUrl . 'delete/' . $row->id); ?>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <?php
+                                $i++;
+                            }
+                        } else {
+                            ?>
+                            <tr>
+                                <td colspan="<?php echo $columns ?>" class="text-center">
+                                    <div class="no-records">
+                                        <i class="fa fa-folder-open"></i>
+                                        <p>No categories found</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php if (isset($aGrid->pages)) { ?>
+                <div class="pagination-wrap">
+                    <?php echo $aGrid->pages; ?>
+                </div>
+            <?php } ?>
+        </div>
     </div>
 </div>
-</div><!--/.row-->

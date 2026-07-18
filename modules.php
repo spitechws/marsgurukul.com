@@ -22,7 +22,7 @@ const MODULE_TC= 'admin_tc';
 const MODULE_DOWNLOAD= 'admin_download';
 const MODULE_ACHIEVEMENTS= 'admin_achievements';
 const MODULE_FACILITIES= 'admin_facilities';
-const MODULE_MODULE_EVENTS= 'MODULE_EVENTS';
+const MODULE_EVENTS= 'MODULE_EVENTS';
 const MODULE_CURRENT_OPENINGS= 'admin_current_openings';
 
 /************
@@ -48,6 +48,6 @@ const MODULES = [
     MODULE_DOWNLOAD =>45,
     MODULE_ACHIEVEMENTS =>46,
     MODULE_FACILITIES =>47,
-    MODULE_MODULE_EVENTS =>48,
+    MODULE_EVENTS =>48,
     MODULE_CURRENT_OPENINGS =>49,
 ];
