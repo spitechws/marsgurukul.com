@@ -93,8 +93,15 @@ const CONSTACT_DESIGNATION_LIST = [
     'secretary' => 'Secretary',
     'tresurer' => 'Tresurer',
     'director' => 'Director',
+    'academic_incharge' => 'Academic Incharge',
+    'wing_incharge' => 'Wing Incharge',
     'hod' => 'HOD',
     'teacher' => 'Teacher',
+];
+
+const STAFF_SECTION_LIST = [
+    'academic' => 'Academic',
+    'administration' => 'Administration',
 ];
 
 const DEPARTMENT_LIST = [

@@ -110,6 +110,16 @@
                     ?>
                     <div class="error" id="error_designation"></div>
                 </div>
+                <div class="form-field">
+                    <label class="form-label">Section <span class="required">*</span></label>
+                    <?php
+                    $aOption = array_merge(['' => '-Select-'], STAFF_SECTION_LIST);
+                    $value = formValue('staff_section', $aContentInfo);
+                    $attribute = 'id="staff_section" class="form-select form-input"';
+                    echo form_dropdown('staff_section', $aOption, $value, $attribute);
+                    ?>
+                    <div class="error" id="error_staff_section"></div>
+                </div>
             </div>
             <div class="form-field-full">
                 <label class="form-label">Message</label>

@@ -135,4 +135,21 @@ class Admin_gallery extends Admin_Controller
             $this->oMainModel->delete($aWhere);
         }
     }
+
+    /**
+     * Ajax: shift a gallery category one slot up or down.
+     * Returns is_error=0 only when a row actually moved, so the UI can tell the
+     * difference between "already first/last" and a real failure.
+     */
+    public function change_order()
+    {
+        $response = [IS_ERROR => 1, 'msg' => 'Nothing moved'];
+        $id = (int) $this->input->post('rowId');
+        $direction = $this->input->post('direction') === 'up' ? 'up' : 'down';
+        if ($id > 0 && $this->oMainModel->moveOrder($id, $direction)) {
+            $response[IS_ERROR] = 0;
+            $response['msg'] = 'Order updated';
+        }
+        echo json_encode($response);
+    }
 }

@@ -3,6 +3,11 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php?/$1 [L]
 
+# Raise PHP upload limits for this app (works with mod_php, no Apache restart needed)
+php_value upload_max_filesize 50M
+php_value post_max_size 64M
+php_value max_execution_time 300
+
 #RewriteCond %{HTTP_HOST} !^www\. [NC]
 #RewriteRule ^(.*)$ http://www.%{HTTP_HOST}/$1 [R=301,L]
 

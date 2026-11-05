@@ -2,7 +2,7 @@
     <div class="page-header">
         <div class="page-header-left">
             <h2><i class="fa fa-building"></i> <?php echo $title; ?></h2>
-            <p class="page-subtitle">Manage school facilities</p>
+            <p class="page-subtitle">Manage campus facilities and infrastructure</p>
         </div>
         <a href="<?php echo $moduleUrl . 'add' ?>" class="btn-page-add">
             <i class="fa fa-plus"></i> Add New

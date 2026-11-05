@@ -22,7 +22,7 @@ class Home extends Base_Controller
             $pages[] = $row->page_name;
         }
         // Add hardcoded pages that don't need CMS entries
-        $hardcodedPages = ['student-zone', 'parents-corner', 'teachers-corner', 'director', 'principal-message', 'achievements', 'academic-staff', 'admission-policy', 'contact', 'career', 'gallery', 'facilities-detail', 'all-facilities', 'tc', 'download', 'online-admission', 'disclosure', 'academic_calendar', 'fees', 'mess-fees', 'location', 'smart-classroom', 'labs', 'sports', 'transport', 'library', 'announcement', 'event', 'achievement-detail'];
+        $hardcodedPages = ['student-zone', 'parents-corner', 'teachers-corner', 'director', 'principal-message', 'admin-message', 'achievements', 'academic-staff', 'admission-policy', 'contact', 'career', 'gallery', 'facilities-detail', 'all-facilities', 'activity-detail', 'life-detail', 'blog', 'blog-detail', 'tc', 'download', 'online-admission', 'disclosure', 'academic_calendar', 'fees', 'mess-fees', 'location', 'smart-classroom', 'labs', 'sports', 'transport', 'library', 'announcement', 'event', 'achievement-detail'];
         $pages = array_merge($pages, $hardcodedPages);
         $pages = array_unique($pages);
         checkTheme();
@@ -90,6 +90,8 @@ class Home extends Base_Controller
                 break;
             case "principal-message":
                 break;
+            case "admin-message":
+                break;
             case "student-zone":
                 break;
             case "parents-corner":
@@ -125,13 +127,67 @@ class Home extends Base_Controller
                 break;
             case "all-facilities":
                 $view_name = 'all-facilities';
-                $data['aAllFacilities'] = $this->oMainModel->module(MODULE_FACILITIES)->all();
+                break;
+            case "activity-detail":
+                $view_name = 'activity-detail';
+                if (!empty($_GET['category'])) {
+                    $id = slugToId(MODULE_ACTIVITIES, $_GET['category']);
+                    $data['aActivity'] = $this->oMainModel->module(MODULE_ACTIVITIES)->details(['id' => $id]);
+                }
+                break;
+            case "life-detail":
+                $view_name = 'life-detail';
+                if (!empty($_GET['category'])) {
+                    $id = slugToId(MODULE_LIFE_AT_GIS, $_GET['category']);
+                    $data['aLifeItem'] = $this->oMainModel->module(MODULE_LIFE_AT_GIS)->details(['id' => $id]);
+                }
+                break;
+            case "blog":
+                $view_name = 'blog';
+                if (!empty($_GET['category'])) {
+                    $catId = slugToId(MODULE_BLOGS, $_GET['category']);
+                    $data['aBlogCategory'] = $this->oMainModel->module(MODULE_BLOGS)->details(['id' => $catId]);
+                    // Load blog posts under this category
+                    $this->db->where('module_id', MODULES[MODULE_BLOGS]);
+                    $this->db->where('parent_id', (int) $catId);
+                    $this->db->where('status', 1);
+                    $this->db->order_by('date', 'DESC');
+                    $this->db->order_by('id', 'DESC');
+                    $data['aBlogPosts'] = $this->db->get(tbl_prefix() . 'content')->result();
+                } else {
+                    // No category: show ALL blog posts from all categories
+                    $data['aBlogCategory'] = null;
+                    $this->db->where('module_id', MODULES[MODULE_BLOGS]);
+                    $this->db->where('parent_id >', 0);
+                    $this->db->where('status', 1);
+                    $this->db->order_by('date', 'DESC');
+                    $this->db->order_by('id', 'DESC');
+                    $data['aBlogPosts'] = $this->db->get(tbl_prefix() . 'content')->result();
+                }
+                break;
+            case "blog-detail":
+                $view_name = 'blog-detail';
+                if (!empty($_GET['id'])) {
+                    $blogId = (int) $_GET['id'];
+                    $data['aBlogPost'] = $this->oMainModel->module(MODULE_BLOGS)->details(['id' => $blogId]);
+                    // Trending/Recent posts for sidebar (across all categories)
+                    $this->db->where('module_id', MODULES[MODULE_BLOGS]);
+                    $this->db->where('parent_id >', 0);
+                    $this->db->where('status', 1);
+                    $this->db->where('id !=', $blogId);
+                    $this->db->order_by('date', 'DESC');
+                    $this->db->order_by('id', 'DESC');
+                    $this->db->limit(5);
+                    $data['aBlogTrending'] = $this->db->get(tbl_prefix() . 'content')->result();
+                }
                 break;
             case "gallery":
-                // Get gallery categories ordered by ID DESC (latest first)
+                // Same sequence as the admin grid: manual sort_order first, id DESC only
+                // as the tie-break for rows that were never reordered.
                 $this->db->select('*');
                 $this->db->from(tbl_prefix() . 'content');
                 $this->db->where(['parent_id' => 0, 'module_id' => MODULES[MODULE_GALLERY]]);
+                $this->db->order_by('sort_order', 'ASC');
                 $this->db->order_by('id', 'DESC');
                 $data['aGallery'] = $this->db->get()->result();
                 break;

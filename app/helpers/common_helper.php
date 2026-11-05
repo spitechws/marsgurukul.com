@@ -12,7 +12,20 @@ function fileUpload($file_control, $upload_dir = 'content', $file_format = FILE_
 {
     $old_file = 'old_' . $file_control;
     $response = ['status' => true, 'file' => $old_file];
-    if (!empty($_FILES[$file_control]['name'])) {
+
+    // Detect a real upload attempt: a file input was submitted (key present in
+    // $_FILES) even if PHP rejected it (e.g. oversized -> name becomes empty).
+    $attempted = isset($_FILES[$file_control]);
+    $phpErr = $attempted ? (int) $_FILES[$file_control]['error'] : UPLOAD_ERR_NO_FILE;
+
+    if ($attempted && $phpErr !== UPLOAD_ERR_NO_FILE && $phpErr !== UPLOAD_ERR_OK) {
+        // Surface the actual PHP upload error instead of silently keeping the old file.
+        $response['status'] = false;
+        $response['file'] = uploadErrorMessage($phpErr, $file_control);
+        return $response;
+    }
+
+    if ($attempted && !empty($_FILES[$file_control]['name'])) {
         $fileUpload = upload_media($file_control, $file_format, $upload_dir);
         if (isset($fileUpload['error'])) {
             $response['status'] = false;
@@ -24,9 +37,34 @@ function fileUpload($file_control, $upload_dir = 'content', $file_format = FILE_
             remove_media($old_file, $upload_dir);
         }
     } else {
-        $response['file']  = $_POST[$old_file];
+        $response['file']  = isset($_POST[$old_file]) ? $_POST[$old_file] : '';
     }
     return $response;
+}
+
+/**
+ * Human readable message for PHP upload error codes.
+ */
+function uploadErrorMessage($code, $field = 'file')
+{
+    $limit = ini_get('upload_max_filesize');
+    switch ($code) {
+        case UPLOAD_ERR_INI_SIZE:
+        case UPLOAD_ERR_FORM_SIZE:
+            return "The file is too large. Maximum allowed upload size is " . $limit . ".";
+        case UPLOAD_ERR_PARTIAL:
+            return "The file was only partially uploaded. Please try again.";
+        case UPLOAD_ERR_NO_FILE:
+            return "No file was selected.";
+        case UPLOAD_ERR_NO_TMP_DIR:
+            return "Server error: missing temporary upload folder.";
+        case UPLOAD_ERR_CANT_WRITE:
+            return "Server error: failed to write file to disk.";
+        case UPLOAD_ERR_EXTENSION:
+            return "Upload blocked by a PHP extension.";
+        default:
+            return "Upload failed for '" . $field . "'.";
+    }
 }
 
 function preventUrlDirectAccess($page_name)

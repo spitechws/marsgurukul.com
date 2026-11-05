@@ -47,7 +47,62 @@ abstract class Base_Controller extends CI_Controller
         }
         $data['cms'] = $cms;
         $data['menu'] = $cms->menu;
-        $data['aFacilities'] = $this->oMainModel->module(MODULE_FACILITIES)->all();
+        // Load facilities as nested tree (parent → children) for Campus Review menu
+        $this->db->where('module_id', MODULES[MODULE_FACILITIES]);
+        $this->db->order_by('parent_id', 'ASC');
+        $this->db->order_by('sort_order', 'ASC');
+        $this->db->order_by('id', 'ASC');
+        $aAllFacilities = $this->db->get(tbl_prefix() . 'content')->result();
+        $aFacilityTree = [];
+        $aChildren = [];
+        foreach ($aAllFacilities as $f) {
+            if (empty($f->parent_id) || $f->parent_id == 0) {
+                $aFacilityTree[$f->id] = $f;
+            } else {
+                $aChildren[$f->parent_id][] = $f;
+            }
+        }
+        foreach ($aFacilityTree as $id => $parent) {
+            $aFacilityTree[$id]->children = isset($aChildren[$id]) ? $aChildren[$id] : [];
+        }
+        $data['aFacilities'] = array_values($aFacilityTree);
+
+        // Load activities for the Activities menu
+        $this->db->where('module_id', MODULES[MODULE_ACTIVITIES]);
+        $this->db->where('status', 1);
+        $this->db->order_by('sort_order', 'ASC');
+        $this->db->order_by('id', 'ASC');
+        $data['aActivities'] = $this->db->get(tbl_prefix() . 'content')->result();
+
+        // Load Life at GIS as nested tree (parent → children) for menu
+        $this->db->where('module_id', MODULES[MODULE_LIFE_AT_GIS]);
+        $this->db->where('status', 1);
+        $this->db->order_by('parent_id', 'ASC');
+        $this->db->order_by('sort_order', 'ASC');
+        $this->db->order_by('id', 'ASC');
+        $aAllLife = $this->db->get(tbl_prefix() . 'content')->result();
+        $aLifeTree = [];
+        $aLifeChildren = [];
+        foreach ($aAllLife as $item) {
+            if (empty($item->parent_id) || $item->parent_id == 0) {
+                $aLifeTree[$item->id] = $item;
+            } else {
+                $aLifeChildren[$item->parent_id][] = $item;
+            }
+        }
+        foreach ($aLifeTree as $id => $parent) {
+            $aLifeTree[$id]->children = isset($aLifeChildren[$id]) ? $aLifeChildren[$id] : [];
+        }
+        $data['aLifeAtGis'] = array_values($aLifeTree);
+
+        // Load active blog categories for the Blogs menu
+        $this->db->where('module_id', MODULES[MODULE_BLOGS]);
+        $this->db->where('parent_id', 0);
+        $this->db->where('status', 1);
+        $this->db->order_by('sort_order', 'ASC');
+        $this->db->order_by('id', 'ASC');
+        $data['aBlogs'] = $this->db->get(tbl_prefix() . 'content')->result();
+
         return $data;
     }
 }

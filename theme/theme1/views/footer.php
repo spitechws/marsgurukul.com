@@ -74,8 +74,8 @@
                             <h5 class="gis-footer-heading">Quick Links</h5>
                             <ul>
                                 <li><a href="<?php echo base_url() ?>"><i class="fa fa-angle-right"></i> Home</a></li>
-                                <li><a href="<?php echo base_url('about-us') ?>"><i class="fa fa-angle-right"></i> About Us</a></li>
-                                <li><a href="<?php echo base_url('academic-staff') ?>"><i class="fa fa-angle-right"></i> Academics</a></li>
+                                <li><a href="<?php echo base_url('about-us') ?>"><i class="fa fa-angle-right"></i> Our School</a></li>
+                                <li><a href="<?php echo base_url('academic-staff') ?>"><i class="fa fa-angle-right"></i> Team Gurukul</a></li>
                                 <li><a href="<?php echo base_url('gallery') ?>"><i class="fa fa-angle-right"></i> Gallery</a></li>
                                 <li><a href="<?php echo base_url('achievements') ?>"><i class="fa fa-angle-right"></i> Achievements</a></li>
                             </ul>
