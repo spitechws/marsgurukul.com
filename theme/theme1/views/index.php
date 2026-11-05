@@ -200,7 +200,7 @@
                         <span class="gis-legacy-badge">Our Legacy</span>
                         <h2 class="gis-legacy-title">Achieved So Far</h2>
                         <p class="gis-legacy-desc">
-                            Two decades of academic excellence, holistic growth and a vibrant campus life in the heart of Janjgir.
+                            A legacy of academic excellence since 2016, holistic growth and a vibrant campus life in the heart of Janjgir.
                         </p>
                         <div class="gis-legacy-location-card">
                             <div class="gis-location-icon">
@@ -222,8 +222,8 @@
                                 <div class="gis-stat-icon gis-stat-icon-navy">
                                     <i class="fa fa-award"></i>
                                 </div>
-                                <div class="gis-stat-number">20<span>+</span></div>
-                                <div class="gis-stat-label">Years of Excellence</div>
+                                <div class="gis-stat-number">2016</div>
+                                <div class="gis-stat-label">Established In</div>
                             </div>
                         </div>
                         <div class="col-md-4 col-sm-6">
@@ -231,7 +231,7 @@
                                 <div class="gis-stat-icon gis-stat-icon-green">
                                     <i class="fa fa-chalkboard-teacher"></i>
                                 </div>
-                                <div class="gis-stat-number">50<span>+</span></div>
+                                <div class="gis-stat-number">71</div>
                                 <div class="gis-stat-label">Expert Faculty Members</div>
                             </div>
                         </div>
@@ -240,7 +240,7 @@
                                 <div class="gis-stat-icon gis-stat-icon-gold">
                                     <i class="fa fa-graduation-cap"></i>
                                 </div>
-                                <div class="gis-stat-number">1000<span>+</span></div>
+                                <div class="gis-stat-number">705</div>
                                 <div class="gis-stat-label">Happy Students</div>
                             </div>
                         </div>
