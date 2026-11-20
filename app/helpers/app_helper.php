@@ -47,14 +47,21 @@ function site_developed_by()
 
 function site_logo()
 {
-    $img_name = 'site_settings/' . config_item('site_logo');
-    $attribute = array(
-        "height" => config_item('logo_height'),
-        "width" => config_item('logo_width'),
-        "alt" => config_item('site_logo'),
-        "class" => "site-logo"
-    );
-    echo showImage($img_name, $attribute);
+    $logo = config_item('site_logo');
+    $width = config_item('logo_width') ?: '200';
+    $height = config_item('logo_height') ?: '60';
+    $alt = config_item('site_name') ?: 'Logo';
+
+    if (empty($logo)) {
+        $img_src = config_item('media_url') . 'default/no-image.jpg';
+    } else {
+        $img_src = config_item('media_url') . 'site_settings/' . $logo;
+        $img_path = config_item('media_path') . '/site_settings/' . $logo;
+        if (!file_exists($img_path)) {
+            $img_src = config_item('media_url') . 'default/no-image.jpg';
+        }
+    }
+    echo '<img src="' . $img_src . '" height="' . $height . '" width="' . $width . '" alt="' . $alt . '" class="site-logo" />';
 }
 
 function site_favicon()

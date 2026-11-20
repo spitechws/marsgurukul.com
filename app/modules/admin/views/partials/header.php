@@ -10,6 +10,7 @@
     <link href="<?php assets(); ?>css/datepicker3.css" rel="stylesheet">
     <link href="<?php assets(); ?>css/styles.css" rel="stylesheet">
     <link href="<?php assets(); ?>css/admin.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <!--[if lt IE 9]>
 <script src="js/html5shiv.js"></script>

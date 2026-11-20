@@ -22,8 +22,11 @@ const MODULE_TC= 'admin_tc';
 const MODULE_DOWNLOAD= 'admin_download';
 const MODULE_ACHIEVEMENTS= 'admin_achievements';
 const MODULE_FACILITIES= 'admin_facilities';
-const MODULE_MODULE_EVENTS= 'MODULE_EVENTS';
+const MODULE_EVENTS= 'admin_events';
 const MODULE_CURRENT_OPENINGS= 'admin_current_openings';
+const MODULE_ACTIVITIES= 'admin_activities';
+const MODULE_LIFE_AT_GIS= 'admin_life_at_gis';
+const MODULE_BLOGS= 'admin_blogs';
 
 /************
 Routes
@@ -48,6 +51,9 @@ const MODULES = [
     MODULE_DOWNLOAD =>45,
     MODULE_ACHIEVEMENTS =>46,
     MODULE_FACILITIES =>47,
-    MODULE_MODULE_EVENTS =>48,
+    MODULE_EVENTS =>48,
     MODULE_CURRENT_OPENINGS =>49,
+    MODULE_ACTIVITIES =>50,
+    MODULE_LIFE_AT_GIS =>51,
+    MODULE_BLOGS =>52,
 ];

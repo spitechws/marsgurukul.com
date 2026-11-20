@@ -51,7 +51,14 @@ class Gallery_model extends Content_model
                 "long_content" => $description,
                 "parent_id" => 0  // Categories have parent_id = 0
             );
-            
+
+            // A brand-new category must land at the top of the list. Since the list is
+            // ordered sort_order ASC, take the current minimum and go one below it.
+            // On edit the existing sort_order is left untouched so manual order survives.
+            if (empty($editId)) {
+                $aInput['sort_order'] = $this->nextTopSortOrder();
+            }
+
             $lastId = $this->saveContent($aInput);
             $this->response['msg'] = $lastId;
             $this->response['is_error'] = 0;
@@ -73,6 +80,9 @@ class Gallery_model extends Content_model
         if (!empty($_GET['search_key'])) {
             $this->db->like('t1.title', $_GET['search_key']);
         }
+        // sort_order drives the manual sequence; id DESC is only the tie-break so that
+        // rows never touched by the order controls still show newest-first.
+        $this->db->order_by("t1.sort_order", 'asc');
         $this->db->order_by("t1.id", 'desc');
         $res = $this->db->get()->result();
         foreach ($res as $key => $value) {
@@ -177,5 +187,86 @@ class Gallery_model extends Content_model
         }
         
         return $this->response;
+    }
+
+    /**
+     * Category ids in their current display order. Same ordering rules as list()
+     * so what the admin sees is exactly what gets renumbered.
+     *
+     * @return int[]
+     */
+    private function orderedCategoryIds()
+    {
+        $this->db->select('id');
+        $this->db->from(tbl_prefix() . $this->getTable());
+        $this->db->where('module_id', $this->getModule()->id);
+        $this->db->where('parent_id', 0);
+        $this->db->order_by('sort_order', 'asc');
+        $this->db->order_by('id', 'desc');
+        $aRows = $this->db->get()->result();
+
+        $aIds = [];
+        foreach ($aRows as $oRow) {
+            $aIds[] = (int) $oRow->id;
+        }
+        return $aIds;
+    }
+
+    /**
+     * Value that puts a new row at the very top of an ASC-ordered list.
+     *
+     * @return int
+     */
+    private function nextTopSortOrder()
+    {
+        $this->db->select('MIN(sort_order) AS min_order');
+        $this->db->from(tbl_prefix() . $this->getTable());
+        $this->db->where('module_id', $this->getModule()->id);
+        $this->db->where('parent_id', 0);
+        $oRow = $this->db->get()->row();
+        $min = isset($oRow->min_order) ? (int) $oRow->min_order : 0;
+        return $min - 1;
+    }
+
+    /**
+     * Move a category one slot up or down.
+     *
+     * Rather than swapping two values (which breaks when rows share a sort_order,
+     * as every legacy row does at the default 0), the whole list is rebuilt with the
+     * row repositioned and then renumbered 1..N. That keeps the sequence gap-free and
+     * normalises duplicates on the very first move.
+     *
+     * @param  int    $id
+     * @param  string $direction 'up' or 'down'
+     * @return bool   false when nothing moved (unknown id or already at the edge)
+     */
+    public function moveOrder($id, $direction)
+    {
+        $aIds = $this->orderedCategoryIds();
+        $index = array_search((int) $id, $aIds);
+        if ($index === false) {
+            return false;
+        }
+
+        $target = ($direction === 'up') ? $index - 1 : $index + 1;
+        if ($target < 0 || $target >= count($aIds)) {
+            return false;
+        }
+
+        unset($aIds[$index]);
+        $aIds = array_values($aIds);
+        array_splice($aIds, $target, 0, [(int) $id]);
+
+        $this->db->trans_start();
+        foreach ($aIds as $position => $rowId) {
+            $this->db->update(
+                tbl_prefix() . $this->getTable(),
+                ['sort_order' => $position + 1],
+                ['id' => $rowId]
+            );
+        }
+        $this->db->trans_complete();
+
+        return $this->db->trans_status();
     }
 }

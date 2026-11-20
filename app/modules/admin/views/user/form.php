@@ -1,137 +1,134 @@
-<div class="row">
-    <div>
-        <div class="card">
-            <div class="card-header"><?php echo $title; ?> : Manage</div>
-            <div class="card-body">
+<div class="admin-page">
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2><i class="fa fa-users"></i> <?php echo $title; ?> : Manage</h2>
+            <p class="page-subtitle">Add or edit admin user</p>
+        </div>
+        <a href="<?php echo $moduleUrl ?>" class="btn-page-back">
+            <i class="fa fa-arrow-left"></i> Back to List
+        </a>
+    </div>
+
+    <?php
+    $edit_id = 0;
+    $activeClass = '';
+    if (isset($aContentInfo->user_id)) {
+        $edit_id = $aContentInfo->user_id;
+        $activeClass = 'hide';
+    }
+    $attribute = array("id" => "form1", "method" => "post", "class" => "admin-form");
+    echo form_open('', $attribute);
+    echo form_hidden('user_id', $edit_id);
+    ?>
+
+    <div class="form-card">
+        <div class="form-card-header">
+            <i class="fa fa-user"></i> User Information
+        </div>
+        <div class="form-card-body">
+            <div class="form-row-2col">
+                <div class="form-field">
+                    <label class="form-label">User Role <span class="required">*</span></label>
+                    <?php
+                    $role_id = '';
+                    if (isset($_POST['role_id'])) {
+                        $role_id = $_POST['role_id'];
+                    } elseif (isset($aContentInfo->role_id)) {
+                        $role_id = $aContentInfo->role_id;
+                    }
+                    $aOption = array('' => 'Select User Role');
+                    if (isset($aRole) && is_array($aRole) && !empty($aRole)) {
+                        foreach ($aRole as $key => $value) {
+                            $aOption[$value->role_id] = $value->role;
+                        }
+                    }
+                    $attribute = 'id="role_id" class="form-select form-input" validate="Required" ';
+                    echo form_dropdown('role_id', $aOption, $role_id, $attribute);
+                    ?>
+                    <div class="error" id="error_role_id"></div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Status <span class="required">*</span></label>
+                    <?php
+                    $status = '';
+                    if (isset($_POST['status'])) {
+                        $status = $_POST['status'];
+                    } elseif (isset($aContentInfo->status)) {
+                        $status = $aContentInfo->status;
+                    }
+                    $aOption = array('1' => 'Active', "0" => "Inactive");
+                    $attribute = 'id="status" class="form-select form-input" validate="Required" ';
+                    echo form_dropdown('status', $aOption, $status, $attribute);
+                    ?>
+                    <div class="error" id="error_status"></div>
+                </div>
+            </div>
+            <div class="form-field">
+                <label class="form-label">Name <span class="required">*</span></label>
                 <?php
-                $edit_id = 0;
-                $activeClass = '';
-                if (isset($aContentInfo->user_id)) {
-                    $edit_id = $aContentInfo->user_id;
-                    $activeClass = 'hide';
+                $name = '';
+                if (isset($_POST['name'])) {
+                    $name = $_POST['name'];
+                } elseif (isset($aContentInfo->name)) {
+                    $name = $aContentInfo->name;
                 }
-                $attribute = array("id" => "form1", "method" => "post", "class" => "form-horizontal");
-                echo form_open('', $attribute);
-                echo form_hidden('user_id', $edit_id);
                 ?>
-                <fieldset>
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">User Role<span class="required">*</span></label>
-                        <div class="col-md-6">
-                            <?php
-                            $role_id = '';
-                            if (isset($_POST['role_id'])) {
-                                $role_id = $_POST['role_id'];
-                            } elseif (isset($aContentInfo->role_id)) {
-                                $role_id = $aContentInfo->role_id;
-                            }
-                            $aOption = array('' => 'Select User Role');
-                            if (isset($aRole) && is_array($aRole) && !empty($aRole)) {
-                                foreach ($aRole as $key => $value) {
-                                    $aOption[$value->role_id] = $value->role;
-                                }
-                            }
-                            $attribute = 'id="role_id" class="form-control" validate="Required" ';
-                            echo form_dropdown('role_id', $aOption, $role_id, $attribute);
-                            ?>
-                            <div class="error" id="error_role_id"></div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">Name
-                            <span class="required">*</span></label>
-                        <div class="col-md-6">
-                            <?php
-                            $name = '';
-                            if (isset($_POST['name'])) {
-                                $name = $_POST['name'];
-                            } elseif (isset($aContentInfo->name)) {
-                                $name = $aContentInfo->name;
-                            }
-                            ?>
-                            <input id="name" name="name" validate="Required" type="text" placeholder="Name" class="form-control" value="<?php echo $name ?>">
-                            <div class="error" id="error_name"></div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">Mobile<span class="required">*</span></label>
-                        <div class="col-md-6">
-                            <?php
-                            $mobile = '';
-                            if (isset($_POST['mobile'])) {
-                                $mobile = $_POST['mobile'];
-                            } elseif (isset($aContentInfo->mobile)) {
-                                $mobile = $aContentInfo->mobile;
-                            }
-                            ?>
-                            <input validate="Required|Mobile" id="mobile" name="mobile" type="text" class="form-control" placeholder="Mobile Number" value="<?php echo $mobile ?>">
-                            <div id="error_mobile" class="error"><?php echo form_error('mobile') ?></div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">Email<span class="required">*</span></label>
-                        <div class="col-md-6">
-                            <?php
-                            $email = '';
-                            if (isset($_POST['email'])) {
-                                $email = $_POST['email'];
-                            } elseif (isset($aContentInfo->email)) {
-                                $email = $aContentInfo->email;
-                            }
-                            ?>
-                            <input validate="Required|Email" id="email" name="email" type="text" class="form-control" placeholder="Eamil Id" value="<?php echo $email ?>">
-                            <div id="error_email" class="error"><?php echo form_error('email') ?></div>
-                        </div>
-                    </div>
-
-                    <div class="form-group <?php echo $activeClass ?>">
-                        <label class="col-md-3 control-label">Password<span class="required">*</span></label>
-                        <div class="col-md-6">
-                            <?php
-                            $password = '';
-                            if (isset($_POST['password'])) {
-                                $password = $_POST['password'];
-                            } elseif (isset($aContentInfo->password)) {
-                                $password = $aContentInfo->password;
-                            }
-                            ?>
-                            <input validate="Required" id="password" name="password" type="password" class="form-control" value="<?php echo $password ?>">
-                            <div id="error_password" class="error"><?php echo form_error('password') ?></div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-md-3 control-label">Status<span class="required">*</span></label>
-                        <div class="col-md-6">
-                            <?php
-                            $status = '';
-                            if (isset($_POST['status'])) {
-                                $status = $_POST['status'];
-                            } elseif (isset($aContentInfo->status)) {
-                                $status = $aContentInfo->status;
-                            }
-                            $aOption = array('1' => 'Active', "0" => "Inactive");
-                            $attribute = 'id="status" class="form-control" validate="Required" ';
-                            echo form_dropdown('status', $aOption, $status, $attribute);
-                            ?>
-                            <div class="error" id="error_status"></div>
-                        </div>
-                    </div>
-                    <!-- Form actions -->
-                    <div class="form-group">
-                        <div class="col-md-6 col-md-offset-3">
-                            <input type="hidden" name="submitform" id="submitform" value="submit">
-                            <button type="button" onclick="formValidate('form1')" class="btn btn-primary btn-md">Save</button>
-                            &nbsp;&nbsp;&nbsp;
-                            <button type="button" class="btn btn-danger btn-md" onclick="history.go(-1)">Cancel</button>
-                        </div>
-                    </div>
-                </fieldset>
-                <?php echo form_close(); ?>
+                <input id="name" name="name" validate="Required" type="text" placeholder="Enter full name" class="form-input" value="<?php echo $name ?>">
+                <div class="error" id="error_name"></div>
+            </div>
+            <div class="form-row-2col">
+                <div class="form-field">
+                    <label class="form-label">Mobile <span class="required">*</span></label>
+                    <?php
+                    $mobile = '';
+                    if (isset($_POST['mobile'])) {
+                        $mobile = $_POST['mobile'];
+                    } elseif (isset($aContentInfo->mobile)) {
+                        $mobile = $aContentInfo->mobile;
+                    }
+                    ?>
+                    <input validate="Required|Mobile" id="mobile" name="mobile" type="text" class="form-input" placeholder="Mobile number" value="<?php echo $mobile ?>">
+                    <div id="error_mobile" class="error"><?php echo form_error('mobile') ?></div>
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Email <span class="required">*</span></label>
+                    <?php
+                    $email = '';
+                    if (isset($_POST['email'])) {
+                        $email = $_POST['email'];
+                    } elseif (isset($aContentInfo->email)) {
+                        $email = $aContentInfo->email;
+                    }
+                    ?>
+                    <input validate="Required|Email" id="email" name="email" type="text" class="form-input" placeholder="Email address" value="<?php echo $email ?>">
+                    <div id="error_email" class="error"><?php echo form_error('email') ?></div>
+                </div>
+            </div>
+            <div class="form-field <?php echo $activeClass ?>">
+                <label class="form-label">Password <span class="required">*</span></label>
+                <?php
+                $password = '';
+                if (isset($_POST['password'])) {
+                    $password = $_POST['password'];
+                } elseif (isset($aContentInfo->password)) {
+                    $password = $aContentInfo->password;
+                }
+                ?>
+                <input validate="Required" id="password" name="password" type="password" class="form-input" value="<?php echo $password ?>">
+                <div id="error_password" class="error"><?php echo form_error('password') ?></div>
             </div>
         </div>
     </div>
-</div><!--/.row-->
+
+    <div class="form-actions">
+        <input type="hidden" name="submitform" id="submitform" value="submit">
+        <button type="button" onclick="formValidate('form1')" class="btn-form-save">
+            <i class="fa fa-save"></i> Save User
+        </button>
+        <button type="button" class="btn-form-cancel" onclick="history.go(-1)">
+            <i class="fa fa-times"></i> Cancel
+        </button>
+    </div>
+
+    <?php echo form_close(); ?>
+</div>

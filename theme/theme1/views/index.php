@@ -1,375 +1,1904 @@
- <?php require_once('header.php') ?>
- <?php require_once('menu.php') ?>
- <?php require_once('slider.php') ?>
- <?php require_once('popup.php') ?>
+<?php require_once('header.php') ?>
+<?php require_once('menu.php') ?>
+<?php require_once('slider.php') ?>
+<?php require_once('popup.php') ?>
 
- <!-- popup start -->
+<!-- Modern Announcement Bar -->
+<div class="modern-marquee">
+    <div class="marquee-content">
+        <span>Welcome To Gurukul International School | Janjgir, A Day Boarding Sr. Sec. English Medium School Run By Mars Education Society - Janjgir</span>
+        <span class="marquee-separator">★</span>
+        <span>Admissions Open for 2026-27</span>
+        <span class="marquee-separator">★</span>
+        <span>Excellence in Education Since Establishment</span>
+    </div>
+</div>
 
- <div id="popup-card">
-     <div id="popup-content">
-         <img src="<?php echo siteAsset('popup.png') ?>" style="width: 500px;" alt="Popup Image">
-         <div id="close-btn">
-             <b id="close">Close</b>
-         </div>
-         <div class="btn btn-danger">
-             <a class="text-white" href="<?php echo base_url('online-admission') ?>">Apply Now</a>
-         </div>
-     </div>
- </div>
- <script>
-     const close = document.getElementById('close');
-     close.addEventListener('mouseover', () => {
-         close.style.color = 'red';
-     });
-     close.addEventListener('mouseout', () => {
-         close.style.color = '';
-     });
- </script>
- <!-- popup close -->
-
- <main class="main_wrapper overflow-hidden">
-     <div class="main">
-         <marquee class="marq" scrollamount="12" direction="left" style="margin-top: 20px;background: #e4c01f;">
-             <div class="geek1 text-black">
-                 Welcome To Gurukul International School | Janjagir , A Day Boarding Sr. Sec. English Medium School Run By Mars Education Society - Janjgir
-             </div>
-         </marquee>
-     </div>
-     <section class="why-choose mt-md-5">
-         <div class="container">
-             <div class="row">
-                 <div class="col-sm-12 col-md-6">
-                     <div class="choose-list">
-                         <div class="icon"><i class="fa fa-book" aria-hidden="true"></i></div>
-                         <div class="list-cnt">
-                             <h3>
-                                 <font>Admission 2026-27</font> <span><a href=" <?php echo base_url('online-admission') ?>" style="color:#1e5639;">Click here</a></span>
-                             </h3>
-                             <p>Admissions is open to all the classes from Pre-Nursery, Nursery, Prep, Class I to XII for Day Scholars and from class V to XII for Boarders.</p>
-                         </div>
-                         <span class="number">01</span> <i class="fa fa-leaf" aria-hidden="true"></i>
-                     </div>
-                     <div class="choose-list">
-                         <div class="icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div>
-                         <div class="list-cnt">
-                             <h3>
-                                 <font>Prospectus</font> <span><a href=" <?php echo mediaUrl(config_item('prospectus'), 'site_settings') ?>">Click here</a></span>
-                             </h3>
-                             <p>Click on the link above to find out more about Gurukul International School</p>
-                         </div>
-                         <span class="number">02</span> <i class="fa fa-leaf" aria-hidden="true"></i>
-                     </div>
-                     <div class="choose-list">
-                         <div class="icon"><i class="fa fa-trophy" aria-hidden="true"></i></div>
-
-                         <div class="list-cnt">
-                             <h3>
-                                 <font>Career & Guidance Cell</font> <span><a href=" <?php echo base_url('career') ?>">Click here</a></span>
-                             </h3>
-                             <p>The Career guidance and counselling programme at Gurukul International School aims to help students make more informed and better educational and career choices. </p>
-                         </div>
-                         <span class=" number">03</span> <i class="fa fa-leaf" aria-hidden="true"></i>
-                     </div>
-                 </div>
-
-                 <div class="col-sm-12 col-md-6 " style="padding-top:30px">
-                     <div class="choose-cnt">
-                         <h2>Welcome to <span>GIS, Janjgir</span> </h2>
-                         <p align="justify">Gurukul International School, Janjgir is run by MARS EDUCATION SOCIETY, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. </p>
-                         <div class="equipmets">
-                             <h3>GIS Campus Tour</h3>
-                             <div class="swiper mySwiper">
-                                 <div class="swiper-wrapper">
-                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/1.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/2.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/3.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/4.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/5.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/8.jpg') ?>" alt=""></div>
-                                     <div class="swiper-slide"> <img width="300px" src="<?php echo siteAsset('img/gallery/9.jpg') ?>" alt=""></div>
-
-                                 </div>
-                                 <div class="swiper-pagination"></div>
-                             </div>
-                         </div>
-
-                     </div>
-                 </div>
-
-             </div>
-         </div>
-     </section>
-     <div class="aboutarea__2 sp_top_30">
-         <div class="container">
-             <div class="row">
-                 <div class="col-md-6 col-sm-12 col-12" data-aos="fade-up">
-                     <div class="aboutarea__content__wraper">
-                         <div class="aboutarea__button">
-                             <div class="default__small__button">About Us</div>
-                         </div>
-                         <div class="aboutarea__headding heading__underline">
-                             <h2>Gurukul International School</h2>
-                         </div>
-                         <div class="aboutarea__para aboutarea__para__2">
-                             <p class="text-black">Gurukul International School, Janjgir is run by <b class="text-danger fw-2">MARS EDUCATION SOCIETY</b>, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future We are committed to provide value based education to the children of our school. It is our school’s vision that when the students pass out from the school, they should not be the one in the crowd, but they should stand out in the crowd they pass through.</p>
-
-                             <div class="populerarea__button__2">
-                                 <a class="default__button" href="#">Read More
-                                     <i class="icofont-long-arrow-right"></i>
-                                 </a>
-                             </div>
-                         </div>
-
-                     </div>
-                 </div>
-                 <div class="col-md-6">
-                     <div class="about pt-5">
-                         <img src="<?php echo siteAsset('img/about.jpg') ?>" style="" class="img-fluid mx-auto rounded" alt="">
-                     </div>
-
-                 </div>
-             </div>
-         </div>
-     </div>
-     <section>
-         <div class="ch-msg">
-             <div class="container">
-                 <div class="row pb-5 ">
-                     <div class="col-md-6">
-                         <div class="row mesg text-center">
-                             <div class="col-sm-12 mt-5 mb-3">
-                                 <h3>Message From The President</h3>
-                             </div>
-                             <div class="col-md-6 d-flex read-more" data-aos="fade-right">
-                                 <a href="<?php echo base_url('director') ?>">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                             </div>
-                             <div class="col-md-6 head-row " data-aos="fade-left">
-                                 <a href="#"><img src="<?php echo siteAsset('img/rajesh.jpg') ?>" alt=""></a>
-                             </div>
-                         </div>
-                     </div>
-                     <div class="col-md-6">
-                         <div class="row mesg text-center">
-                             <div class="col-sm-12 mt-5 mb-3">
-                                 <h3>Message From The Vice President</h3>
-                             </div>
-                             <div class="col-md-6 d-flex read-more " data-aos="fade-right">
-                                 <a href="<?php echo base_url('director') ?>">Read More <i class="fa-solid fa-arrow-right"></i></a>
-                             </div>
-                             <div class="col-md-6 head-row" data-aos="fade-left">
-                                 <a href="#"><img src="<?php echo siteAsset('img/satish.jpg') ?>" alt=""></a>
-                             </div>
-                         </div>
-                     </div>
-                 </div>
-             </div>
-         </div>
-     </section>
-     <div class="populerarea__2 sp_top_50 sp_bottom_50">
-         <div class="container">
-             <div class="row">
-                 <div class="aboutarea__headding heading__underline text-center">
-                     <h2>Facilities We Offer</h2>
-                 </div>
-                 <div class=" col-md-12 col-sm-12 col-12 service__wrap__content">
-                     <div class="service__animate__shape__2">
-                         <img loading="lazy" src="<?php echo siteAsset('img/service/service__shape__bg__1.png') ?>" alt="">
-                     </div>
-                     <div class="row">
-                         <?php
-                            if (!empty($aFacilities)) {
-                                foreach ($aFacilities as $row) {
-                            ?>
-                                 <div class="col-md-3 col-sm-12" data-aos="fade-up">
-                                     <div class="single__service">
-                                         <div class="service__img">
-                                             <img src="<?php echo mediaUrl($row->image); ?>" class="img-fluid" alt="">
-                                         </div>
-                                         <div class="service__content service__content__2">
-                                             <h3><?php echo $row->title; ?></h3>
-                                             <p><?php echo get_substring($row->short_content, 200); ?></p>
-                                         </div>
-                                         <div class="service__button">
-                                             <!-- Add button content if needed -->
-                                         </div>
-                                     </div>
-                                 </div>
-                         <?php
-                                }
-                            }
-                            ?>
-
-                     </div>
-                 </div>
-             </div>
-         </div>
-     </div>
-     </div>
-     <div class="counterarea sp_bottom_100 sp_top_50">
-         <div class="container">
-             <div class="aboutarea__button text-center">
-                 <div class="default__small__button">Our Goals</div>
-                 <p class="mb-5" style="font-size: 18px;font-family: math;color: black;font-weight: 700;">Here you can review some statistics about our school .</p>
-             </div>
-
-             <div class="row counterarea-mob">
-                 <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
-                     <div class="counterarea__text__wraper">
-                         <div class="counter__img">
-                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__1.png') ?>" alt="counter">
-                         </div>
-                         <div class="counter__content__wraper">
-                             <div class="counter__number">
-                                 <span class="counter"><?php echo config_item('certified_teachers'); ?></span>+
-
-                             </div>
-                             <p>Certified Teachers</p>
-
-                         </div>
-                     </div>
-                 </div>
-                 <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
-                     <div class="counterarea__text__wraper">
-                         <div class="counter__img">
-                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__2.png') ?>" alt="counter">
-                         </div>
-                         <div class="counter__content__wraper">
-                             <div class="counter__number">
-                                 <span class="counter"><?php echo config_item('acres_campus'); ?></span>+
-
-                             </div>
-                             <p>Acres Campus</p>
-
-                         </div>
-                     </div>
-                 </div>
-                 <div class="col-xl-4 col-lg-3 col-md-6 col-sm-6 col-12" data-aos="fade-up">
-                     <div class="counterarea__text__wraper">
-                         <div class="counter__img">
-                             <img loading="lazy" src="<?php echo siteAsset('img/counter/counter__3.png') ?>" alt="counter">
-                         </div>
-                         <div class="counter__content__wraper">
-                             <div class="counter__number">
-                                 <span class="counter"><?php echo config_item('satisfied_parents'); ?></span>+
-
-                             </div>
-                             <p>Satisfied Parents</p>
-
-                         </div>
-                     </div>
-                 </div>
-
-             </div>
-         </div>
-     </div>
-     <div class="container info-sec mt-5 mb-4">
-         <div class="row">
-             <div class="col-md-12">
-                 <h2>Our <span>Information</span></h2>
-                 <hr>
-             </div>
-         </div>
-     </div>
-
-     <section>
-         <div class="container justify-content-center  col-md-12 col-sm-12 col-12 ">
-             <div class="row">
-                 <div class="col-md-4 col-sm-12  card-3">
-                     <div class="card-top-1 card-top-2">
-                         <h4 class="text-center"><i class="fa-solid fa-scroll"></i> Announcements</h4>
-                     </div>
-                     <marquee behavior="" direction="down">
-                         <?php
+<main class="main_wrapper overflow-hidden">
+   
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="welcome-content">
+                        <span class="section-badge">Welcome to GIS</span>
+                        <h2 class="section-title">Gurukul International School, <span class="text-gold">Janjgir</span></h2>
+                        <p class="section-description">
+                            Gurukul International School, Janjgir is run by <strong>MARS EDUCATION SOCIETY</strong>, Janjgir with firm belief that children are valuable assets for our country and we need to invest in their future adequately. Invest not only monetarily however investment in terms of quality education, good habits and better understanding of the challenges upcoming in their future.
+                        </p>
+                        <p class="section-description">
+                            We are committed to provide value based education to the children of our school. It is our school's vision that when the students pass out from the school, they should not be the one in the crowd, but they should stand out in the crowd they pass through.
+                        </p>
+                        <div class="welcome-buttons">
+                            <a href="<?php echo base_url('about-us') ?>" class="btn btn-primary-custom">
+                                <i class="fa fa-info-circle me-2"></i>Learn More
+                            </a>
+                            <a href="<?php echo base_url('online-admission') ?>" class="btn btn-secondary-custom">
+                                <i class="fa fa-graduation-cap me-2"></i>Apply Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="welcome-image-wrapper">
+                        <img src="<?php echo siteAsset('img/about.jpg') ?>" class="img-fluid rounded-4 shadow-lg" alt="GIS Campus">
+                        <div class="image-decoration"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Information Cards Section -->
+    <section class="info-section">
+        <div class="container">
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fa fa-bullhorn"></i>
+                            <h4>Announcements</h4>
+                        </div>
+                        <div class="info-card-body">
+                            <?php
                             if (!empty($aAnnouncement)) {
                                 foreach ($aAnnouncement as $row) {
                             ?>
-                                 <div class="info-1">
-                                     <div class="date text-start">
-                                         <h6>
-                                             <?php echo date('d-m-Y', strtotime($row->date)) ?>
-                                             <span class="text-danger" style="font-style: italic">New</span>
-                                         </h6>
-                                     </div>
-                                     <div class="title text-start">
-                                         <h6><?php echo $row->title; ?></h6>
-                                     </div>
-                                 </div>
-                         <?php
+                                <a href="<?php echo base_url('announcement?id=' . $row->id); ?>" class="info-item">
+                                    <div class="info-date">
+                                        <i class="fa fa-calendar"></i>
+                                        <?php echo date('d M Y', strtotime($row->date)) ?>
+                                    </div>
+                                    <div class="info-title"><?php echo $row->title; ?></div>
+                                    <span class="info-read-more">Read More <i class="fa fa-arrow-right"></i></span>
+                                </a>
+                            <?php
                                 }
                             }
                             ?>
-                     </marquee>
-                 </div>
-                 <div class="col-md-4 col-sm-12  card-3">
-                     <div class="card-top-1 card-top-2">
-                         <h4 class="text-center"><i class="fa-solid fa-calendar-days"></i> Upcoming Events</h4>
-                     </div>
-                     <marquee behavior="" direction="up">
-                         <?php
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fa fa-calendar-alt"></i>
+                            <h4>Upcoming Events</h4>
+                        </div>
+                        <div class="info-card-body">
+                            <?php
                             if (!empty($aUpcomingEvents)) {
                                 foreach ($aUpcomingEvents as $row) {
                             ?>
-                                 <div class="info-1">
-                                     <div class="date text-start">
-                                         <h6>
-                                             <?php echo date('d-m-Y', strtotime($row->date)) ?>
-                                             <span class="text-danger" style="font-style: italic">New</span>
-                                         </h6>
-                                     </div>
-                                     <div class="title text-start">
-                                         <h6><?php echo $row->title; ?></h6>
-                                     </div>
-                                 </div>
-                         <?php
+                                <a href="<?php echo base_url('event?id=' . $row->id); ?>" class="info-item">
+                                    <div class="info-date">
+                                        <i class="fa fa-calendar"></i>
+                                        <?php echo date('d M Y', strtotime($row->date)) ?>
+                                    </div>
+                                    <div class="info-title"><?php echo $row->title; ?></div>
+                                    <span class="info-read-more">Read More <i class="fa fa-arrow-right"></i></span>
+                                </a>
+                            <?php
                                 }
                             }
                             ?>
-                     </marquee>
-                 </div>
-                 <div class="col-md-4 col-sm-12  card-3">
-                     <div class="card-top-1 card-top-2">
-                         <h4 class="text-center"><i class="fa-solid fa-award"></i> Achievements</h4>
-                     </div>
-                     <marquee behavior="" direction="down">
-                         <?php
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fa fa-award"></i>
+                            <h4>Achievements</h4>
+                        </div>
+                        <div class="info-card-body">
+                            <?php
                             if (!empty($aAchivements)) {
                                 foreach ($aAchivements as $row) {
                             ?>
-                                 <div class="info-1">
-                                     <div class="date text-start">
-                                         <h6>
-                                             <?php echo date('d-m-Y', strtotime($row->date)) ?>
-                                             <span class="text-danger" style="font-style: italic">New</span>
-                                         </h6>
-                                     </div>
-                                     <div class="title text-start">
-                                         <h6><?php echo $row->title; ?></h6>
-                                     </div>
-                                 </div>
-                         <?php
+                                <a href="<?php echo base_url('achievement-detail?id=' . $row->id); ?>" class="info-item">
+                                    <div class="info-date">
+                                        <i class="fa fa-calendar"></i>
+                                        <?php echo date('d M Y', strtotime($row->date)) ?>
+                                    </div>
+                                    <div class="info-title"><?php echo $row->title; ?></div>
+                                    <span class="info-read-more">Read More <i class="fa fa-arrow-right"></i></span>
+                                </a>
+                            <?php
                                 }
                             }
                             ?>
-                     </marquee>
-                 </div>
-             </div>
-         </div>
-     </section>
-     <section>
-         <div class="container mt-5">
-             <div class="aboutarea__button text-center">
-                 <div class="default__small__button">Testimonial</div>
-             </div>
-         </div>
-         <div class="container">
-             <div class="row">
-                 <div class="col-md-12">
-                     <script src="https://static.elfsight.com/platform/platform.js" async></script>
-                     <div class="elfsight-app-6266f558-a65a-4ab0-b2d7-8c2c599306f9" data-elfsight-app-lazy></div>
-                 </div>
-             </div>
-         </div>
-     </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  <!-- Quick Actions Section -->
+    <!-- Leadership Messages Section -->
+    <!-- <section class="leadership-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-badge">Leadership</span>
+                <h2 class="section-title">Message From <span class="text-gold">Leadership</span></h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="leader-card">
+                        <div class="leader-left">
+                            <div class="leader-avatar-wrap">
+                                <img src="<?php echo siteAsset('img/rajesh.jpg') ?>" alt="President" class="leader-avatar">
+                            </div>
+                            <h4 class="leader-name">The President</h4>
+                            <span class="leader-role">Mars Education Society</span>
+                        </div>
+                        <div class="leader-right">
+                            <div class="leader-quote-icon"><i class="fa fa-quote-left"></i></div>
+                            <p class="leader-text">
+                                Leading with vision and commitment to educational excellence, guiding the institution towards achieving new heights of success. The President's dedication to fostering a culture of innovation and academic rigor has been instrumental in shaping the future of our students...
+                            </p>
+                            <a href="<?php echo base_url('director') ?>" class="leader-show-more">
+                                Read More <i class="fa fa-arrow-right"></i>
+                            </a>
+                          
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-left">
+                            <div class="leader-avatar-wrap">
+                                <img src="<?php echo siteAsset('img/satish.jpg') ?>" alt="Vice President" class="leader-avatar">
+                            </div>
+                            <h4 class="leader-name">The Vice President</h4>
+                            <span class="leader-role">Mars Education Society</span>
+                        </div>
+                        <div class="leader-right">
+                            <div class="leader-quote-icon"><i class="fa fa-quote-left"></i></div>
+                            <p class="leader-text">
+                                Supporting the vision with dedication and strategic planning, ensuring smooth operations and continuous growth. The Vice President's commitment to excellence drives our institution forward with innovative approaches to education...
+                            </p>
+                            <a href="<?php echo base_url('director') ?>" class="leader-show-more">
+                                Read More <i class="fa fa-arrow-right"></i>
+                            </a>
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
 
+    <!-- Legacy / Stats Section -->
+    <section class="gis-legacy-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Left: Content -->
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="gis-legacy-content">
+                        <span class="gis-legacy-badge">Our Legacy</span>
+                        <h2 class="gis-legacy-title">Achieved So Far</h2>
+                        <p class="gis-legacy-desc">
+                            A legacy of academic excellence since 2016, holistic growth and a vibrant campus life in the heart of Janjgir.
+                        </p>
+                        <div class="gis-legacy-location-card">
+                            <div class="gis-location-icon">
+                                <i class="fa fa-map-marker"></i>
+                            </div>
+                            <div class="gis-location-text">
+                                <h5>Explore Our Inspiring Campus</h5>
+                                <span>Janjgir, Chhattisgarh · CBSE Affiliated</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-     <?php require_once('footer.php') ?>
+                <!-- Right: Stat Cards -->
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="row g-4">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="gis-stat-card">
+                                <div class="gis-stat-icon gis-stat-icon-navy">
+                                    <i class="fa fa-award"></i>
+                                </div>
+                                <div class="gis-stat-number">2016</div>
+                                <div class="gis-stat-label">Established In</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="gis-stat-card">
+                                <div class="gis-stat-icon gis-stat-icon-green">
+                                    <i class="fa fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="gis-stat-number">71</div>
+                                <div class="gis-stat-label">Expert Faculty Members</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="gis-stat-card">
+                                <div class="gis-stat-icon gis-stat-icon-gold">
+                                    <i class="fa fa-graduation-cap"></i>
+                                </div>
+                                <div class="gis-stat-number">705</div>
+                                <div class="gis-stat-label">Happy Students</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="gis-facilities-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="gis-fac-badge">Our Campus</span>
+                <h2 class="gis-fac-title">Spaces for <span class="text-gold">Learning & Growth</span></h2>
+                <p class="gis-fac-subtitle">Labs, library, sports and creative corners — thoughtfully designed to support every student's journey at GIS.</p>
+            </div>
+
+            <div class="gis-fac-carousel-wrapper" data-aos="fade-up" data-aos-delay="100">
+                <button class="gis-fac-arrow gis-fac-arrow-left" id="facPrev"><i class="fa fa-chevron-left"></i></button>
+                <div class="gis-fac-carousel-track" id="facTrack">
+                    <?php
+                    if (!empty($aFacilities)) {
+                        foreach ($aFacilities as $fac) {
+                    ?>
+                    <div class="gis-fac-card">
+                        <div class="gis-fac-card-img">
+                            <?php if (!empty($fac->image)) { ?>
+                                <img src="<?php echo mediaUrl($fac->image); ?>" alt="<?php echo $fac->title; ?>">
+                            <?php } else { ?>
+                                <div class="gis-fac-card-img-empty">
+                                    <i class="fa fa-image"></i>
+                                </div>
+                            <?php } ?>
+                        </div>
+                        <div class="gis-fac-card-body">
+                            <h4><?php echo $fac->title; ?></h4>
+                            <?php
+                                $facDesc = !empty($fac->short_content) ? strip_tags($fac->short_content) : 'Well-equipped facility for enhanced learning experience.';
+                                $facWords = explode(' ', $facDesc);
+                                $facShort = implode(' ', array_slice($facWords, 0, 20));
+                                $facSlug = !empty($fac->slug) ? $fac->slug : url_title($fac->title, '-', true);
+                            ?>
+                            <p><?php echo $facShort; ?>... <a href="<?php echo base_url('facilities-detail?category=' . $facSlug); ?>" class="gis-fac-read-more">Read More <i class="fa fa-arrow-right"></i></a></p>
+                        </div>
+                    </div>
+                    <?php
+                        }
+                    }
+                    ?>
+                </div>
+                <button class="gis-fac-arrow gis-fac-arrow-right" id="facNext"><i class="fa fa-chevron-right"></i></button>
+            </div>
+
+            <div class="gis-fac-cta text-center" data-aos="fade-up" data-aos-delay="200">
+                <a href="<?php echo base_url('all-facilities'); ?>" class="gis-fac-btn">View All Facilities <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Tour Section -->
+    <section class="campus-tour-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="tour-info">
+                        <span class="section-badge">Virtual Tour</span>
+                        <h2 class="tour-title">GIS Campus <span class="text-gold">Gallery</span></h2>
+                        <p class="tour-desc">
+                            Explore our state-of-the-art campus facilities designed to provide the best learning environment for our students.
+                        </p>
+                        <ul class="tour-features">
+                            <li><i class="fa fa-check-circle"></i> Modern Classrooms & Labs</li>
+                            <li><i class="fa fa-check-circle"></i> Sports & Recreation Areas</li>
+                            <li><i class="fa fa-check-circle"></i> Library & Study Spaces</li>
+                            <li><i class="fa fa-check-circle"></i> Safe & Green Campus</li>
+                        </ul>
+                        <a href="<?php echo base_url('gallery') ?>" class="tour-cta">
+                            View Full Gallery <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="campus-carousel-wrapper">
+                        <div class="campus-carousel">
+                            <div class="carousel-track">
+                                <div class="carousel-slide">
+                                    <img src="<?php echo siteAsset('img/gallery/1.JPG') ?>" alt="Campus">
+                                    <div class="slide-caption">Academic Block</div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="<?php echo siteAsset('img/gallery/2.JPG') ?>" alt="Campus">
+                                    <div class="slide-caption">Science Lab</div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="<?php echo siteAsset('img/gallery/3.JPG') ?>" alt="Campus">
+                                    <div class="slide-caption">Library</div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="<?php echo siteAsset('img/gallery/4.JPG') ?>" alt="Campus">
+                                    <div class="slide-caption">Sports Area</div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="<?php echo siteAsset('img/gallery/5.JPG') ?>" alt="Campus">
+                                    <div class="slide-caption">Computer Lab</div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="<?php echo siteAsset('img/gallery/8.JPG') ?>" alt="Campus">
+                                    <div class="slide-caption">Campus View</div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="<?php echo siteAsset('img/gallery/9.JPG') ?>" alt="Campus">
+                                    <div class="slide-caption">Main Building</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-prev"><i class="fa fa-chevron-left"></i></button>
+                        <button class="carousel-btn carousel-next"><i class="fa fa-chevron-right"></i></button>
+                        <div class="carousel-indicators">
+                            <span class="indicator active"></span>
+                            <span class="indicator"></span>
+                            <span class="indicator"></span>
+                            <span class="indicator"></span>
+                            <span class="indicator"></span>
+                            <span class="indicator"></span>
+                            <span class="indicator"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+
+ 
+    <!-- Testimonials Section -->
+    <section class="testimonial-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <span class="section-badge">Testimonials</span>
+                <h2 class="section-title">What People <span class="text-gold">Say</span></h2>
+                <p class="section-subtitle">Hear from our students, parents, and community</p>
+            </div>
+            <div class="testimonial-carousel-wrapper" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial-carousel">
+                    <div class="testimonial-track">
+                        <?php
+                        if (!empty($aTestimonial)) {
+                            foreach ($aTestimonial as $testi) {
+                                $initials = '';
+                                $nameParts = explode(' ', trim($testi->title));
+                                foreach ($nameParts as $np) {
+                                    if (!empty($np)) $initials .= strtoupper($np[0]);
+                                }
+                                if (empty($initials)) $initials = 'G';
+                                $role = !empty($testi->long_content) ? $testi->long_content : 'Parent';
+                        ?>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-stars">
+                                    <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                </div>
+                                <p class="testimonial-text">
+                                    "<?php echo $testi->short_content; ?>"
+                                </p>
+                                <div class="testimonial-author">
+                                    <?php if (!empty($testi->image)) { ?>
+                                    <div class="author-avatar" style="overflow:hidden;">
+                                        <img src="<?php echo mediaUrl($testi->image, 'content'); ?>" alt="<?php echo $testi->title; ?>" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+                                    </div>
+                                    <?php } else { ?>
+                                    <div class="author-avatar"><?php echo $initials; ?></div>
+                                    <?php } ?>
+                                    <div class="author-info">
+                                        <h5 class="author-name"><?php echo $testi->title; ?></h5>
+                                        <span class="author-role"><?php echo $role; ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <?php } } ?>
+                    </div>
+                </div>
+                <button class="testi-btn testi-prev"><i class="fa fa-chevron-left"></i></button>
+                <button class="testi-btn testi-next"><i class="fa fa-chevron-right"></i></button>
+                <div class="testi-dots">
+                    <?php
+                    $count = !empty($aTestimonial) ? count($aTestimonial) : 0;
+                    for ($i = 0; $i < $count; $i++) {
+                        echo '<span class="testi-dot' . ($i === 0 ? ' active' : '') . '"></span>';
+                    }
+                    ?>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<style>
+/* Modern Marquee */
+.modern-marquee {
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 100%);
+    color: #fff;
+    padding: 15px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.marquee-content {
+    display: flex;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+}
+
+.marquee-content span {
+    padding: 0 50px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.marquee-separator {
+    color: #E4C01F;
+    font-size: 20px;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Hero Stats Section */
+.hero-stats-section {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(5, 38, 78, 0.1);
+    transition: all 0.3s ease;
+    border-left: 4px solid #E4C01F;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(5, 38, 78, 0.15);
+}
+
+.stat-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon i {
+    font-size: 32px;
+    color: #E4C01F;
+}
+
+.stat-content h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #05264E;
+    margin: 0 0 5px 0;
+}
+
+.stat-content p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Welcome Section */
+.welcome-section {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.section-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #E4C01F 0%, #f0d040 100%);
+    color: #05264E;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title {
+   font-size: 30px;
+    font-weight: 700;
+    color: #05264E;
+    margin-bottom: 25px;
+    line-height: 1.2;
+    font-family: sans-serif;
+}
+
+.text-gold {
+    color: #E4C01F;
+}
+
+.section-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.welcome-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-primary-custom {
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 100%);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(5, 38, 78, 0.3);
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(5, 38, 78, 0.4);
+    color: #fff;
+}
+
+.btn-secondary-custom {
+    background: linear-gradient(135deg, #E4C01F 0%, #f0d040 100%);
+    color: #05264E;
+    padding: 14px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(228, 192, 31, 0.3);
+}
+
+.btn-secondary-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(228, 192, 31, 0.4);
+    color: #05264E;
+}
+
+.welcome-image-wrapper {
+    position: relative;
+}
+
+.welcome-image-wrapper img {
+    position: relative;
+    z-index: 2;
+}
+
+.image-decoration {
+    position: absolute;
+    top: 20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    border: 4px solid #E4C01F;
+    border-radius: 16px;
+    z-index: 1;
+}
+
+/* Quick Actions Section */
+.quick-actions-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.action-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 35px;
+    height: 100%;
+    box-shadow: 0 10px 30px rgba(5, 38, 78, 0.08);
+    transition: all 0.3s ease;
+    border-top: 4px solid #E4C01F;
+}
+
+.action-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(5, 38, 78, 0.15);
+}
+
+.action-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.action-icon i {
+    font-size: 36px;
+    color: #E4C01F;
+}
+
+.action-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #05264E;
+    margin-bottom: 15px;
+}
+
+.info-card-header h4{
+    color: #fff;
+    margin: 0;
+    font-weight: 700;
+}
+.action-description {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.action-link {
+    color: #E4C01F;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.action-link:hover {
+    color: #05264E;
+    gap: 12px;
+}
+
+/* Legacy / Stats Section */
+.gis-legacy-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 50%, #0d4a8a 100%);
+    position: relative;
+    overflow: hidden;
+}
+.gis-legacy-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(228,192,31,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.gis-legacy-content {
+    position: relative;
+    z-index: 2;
+}
+.gis-legacy-badge {
+    display: inline-block;
+    background: rgba(228,192,31,0.15);
+    border: 1px solid rgba(228,192,31,0.3);
+    color: #E4C01F;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+.gis-legacy-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+.gis-legacy-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 420px;
+}
+.gis-legacy-location-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 18px 22px;
+    max-width: 420px;
+}
+.gis-location-icon {
+    width: 48px;
+    height: 48px;
+    background: #E4C01F;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.gis-location-icon i {
+    font-size: 20px;
+    color: #05264E;
+}
+.gis-location-text h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 4px 0;
+}
+.gis-location-text span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+}
+.gis-stat-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+.gis-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+.col-md-4:nth-child(1) .gis-stat-card::before { background: #E4C01F; }
+.col-md-4:nth-child(2) .gis-stat-card::before { background: #4CAF50; }
+.col-md-4:nth-child(3) .gis-stat-card::before { background: #05264E; }
+.gis-stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.gis-stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+.gis-stat-icon i {
+    font-size: 24px;
+    color: #fff;
+}
+.gis-stat-icon-navy { background: linear-gradient(135deg, #05264E, #0a3a6b); }
+.gis-stat-icon-green { background: linear-gradient(135deg, #4CAF50, #66BB6A); }
+.gis-stat-icon-gold { background: linear-gradient(135deg, #E4C01F, #f0d040); }
+.gis-stat-icon-gold i { color: #05264E; }
+.gis-stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: #05264E;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+.gis-stat-number span {
+    color: #E4C01F;
+    font-size: 28px;
+}
+.gis-stat-label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ===== Facilities Section ===== */
+.gis-facilities-section {
+    padding: 80px 0;
+    background: #f8f6f0;
+}
+.gis-fac-badge {
+    display: inline-block;
+    background: rgba(5,38,78,0.08);
+    border: 1px solid rgba(5,38,78,0.15);
+    color: #05264E;
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+.gis-fac-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #05264E;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+.gis-fac-subtitle {
+    font-size: 16px;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+}
+.gis-fac-carousel-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+}
+.gis-fac-carousel-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex: 1;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 10px 0;
+}
+.gis-fac-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+.gis-fac-card {
+    flex: 0 0 calc(33.333% - 16px);
+    max-width: calc(33.333% - 16px);
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(5,38,78,0.08);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+.gis-fac-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(5,38,78,0.14);
+}
+.gis-fac-card-img {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+.gis-fac-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.gis-fac-card:hover .gis-fac-card-img img {
+    transform: scale(1.05);
+}
+.gis-fac-card-img-empty {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8e4d8, #d5cfc0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gis-fac-card-img-empty i {
+    font-size: 40px;
+    color: #aaa;
+}
+.gis-fac-card-body {
+    padding: 22px 24px 26px;
+}
+.gis-fac-card-body h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #05264E;
+    margin: 0 0 10px 0;
+}
+.gis-fac-card-body p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+    margin: 0;
+}
+.gis-fac-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #05264E;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(5,38,78,0.3);
+    z-index: 2;
+}
+.gis-fac-arrow:hover {
+    background: #E4C01F;
+    color: #05264E;
+    transform: scale(1.1);
+}
+.gis-fac-cta {
+    margin-top: 40px;
+}
+.gis-fac-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #05264E;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(5,38,78,0.25);
+}
+.gis-fac-btn:hover {
+    background: #E4C01F;
+    color: #05264E;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(228,192,31,0.35);
+    text-decoration: none;
+}
+
+/* Campus Tour Section */
+.campus-tour-section {
+    padding: 70px 0;
+    background: #fff;
+}
+
+/* Left Info Panel */
+.tour-info {
+    padding-right: 20px;
+}
+
+.tour-info .section-badge {
+    margin-bottom: 16px;
+}
+
+.tour-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #05264E;
+    margin-bottom: 16px;
+    line-height: 1.2;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.tour-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.tour-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px 0;
+}
+
+.tour-features li {
+    font-size: 15px;
+    color: #333;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.tour-features li:last-child {
+    border-bottom: none;
+}
+
+.tour-features li i {
+    color: #E4C01F;
+    font-size: 16px;
+}
+
+.tour-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #05264E, #0a3a6b);
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.tour-cta:hover {
+    background: linear-gradient(135deg, #E4C01F, #f0d04a);
+    color: #05264E;
+    gap: 12px;
+    text-decoration: none;
+}
+
+/* Right Carousel */
+.campus-carousel-wrapper {
+    position: relative;
+}
+
+.campus-carousel {
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(5, 38, 78, 0.12);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    position: relative;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 18px 22px;
+    background: linear-gradient(transparent, rgba(5, 38, 78, 0.9));
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    color: #05264E;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background: #E4C01F;
+    color: #05264E;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+    left: -20px;
+}
+
+.carousel-next {
+    right: -20px;
+}
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background: #E4C01F;
+    transform: scale(1.3);
+}
+
+@media (max-width: 992px) {
+    .tour-info {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+    .carousel-slide img {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tour-title {
+        font-size: 28px;
+    }
+    .carousel-slide img {
+        height: 240px;
+    }
+    .carousel-prev {
+        left: 10px;
+    }
+    .carousel-next {
+        right: 10px;
+    }
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+}
+
+/* Leadership Section */
+.leadership-section {
+    padding: 70px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.section-header {
+    margin-bottom: 40px;
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-top: 12px;
+}
+
+/* Leadership Cards - Split Design */
+.leader-card {
+    display: flex;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(5, 38, 78, 0.1);
+    height: 100%;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.leader-card:hover {
+    box-shadow: 0 14px 40px rgba(5, 38, 78, 0.16);
+    transform: translateY(-4px);
+}
+
+/* Left Navy Panel */
+.leader-left {
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 100%);
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    text-align: center;
+}
+
+.leader-avatar-wrap {
+    margin-bottom: 16px;
+}
+
+.leader-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #E4C01F;
+    padding: 3px;
+    background: rgba(255,255,255,0.1);
+}
+
+.leader-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.leader-role {
+    font-size: 14px;
+    color: #E4C01F;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Right White Panel */
+.leader-right {
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.leader-quote-icon {
+    font-size: 24px;
+    color: #E4C01F;
+    margin-bottom: 14px;
+    opacity: 0.6;
+}
+
+.leader-text {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.75;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.leader-show-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #05264E;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    background: rgba(228, 192, 31, 0.12);
+    transition: all 0.3s ease;
+    width: fit-content;
+}
+
+.leader-show-more:hover {
+    background: #E4C01F;
+    color: #05264E;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.leader-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+    color: #555;
+}
+
+.leader-footer strong {
+    color: #05264E;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .leader-card {
+        flex-direction: column;
+    }
+    .leader-left {
+        min-width: auto;
+        padding: 25px 20px;
+    }
+    .leader-avatar {
+        width: 100px;
+        height: 100px;
+    }
+    .leader-name {
+        font-size: 18px;
+    }
+    .leader-right {
+        padding: 22px 20px;
+    }
+}
+
+/* Facilities Section */
+.facilities-section {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.facility-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(5, 38, 78, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.facility-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(5, 38, 78, 0.15);
+}
+
+.facility-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.facility-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.facility-card:hover .facility-image img {
+    transform: scale(1.1);
+}
+
+.facility-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 38, 78, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.facility-card:hover .facility-overlay {
+    opacity: 1;
+}
+
+.facility-overlay i {
+    font-size: 40px;
+    color: #E4C01F;
+}
+
+.facility-content {
+    padding: 25px;
+}
+
+.facility-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #05264E;
+    margin-bottom: 10px;
+}
+
+.facility-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Info Section */
+.info-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.info-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(5, 38, 78, 0.08);
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(5, 38, 78, 0.15);
+}
+
+.info-card-header {
+    background: linear-gradient(135deg, #05264E 0%, #0a3a6b 100%);
+    padding: 25px;
+    text-align: center;
+    color: #fff;
+}
+
+.info-card-header i {
+    font-size: 36px;
+    color: #E4C01F;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.info-card-header h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.info-card-body {
+    padding: 25px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.info-item {
+    padding: 15px;
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item:hover {
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.info-read-more {
+    display: inline-block;
+    font-size: 12px;
+    color: #E4C01F;
+    font-weight: 600;
+    margin-top: 6px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover .info-read-more {
+    color: #05264E;
+}
+
+.info-date {
+    font-size: 13px;
+    color: #E4C01F;
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-title {
+    font-size: 15px;
+    color: #05264E;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Testimonial Section */
+.testimonial-section {
+    padding: 70px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* Testimonial Carousel */
+.testimonial-carousel-wrapper {
+    position: relative;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 15px;
+}
+
+.testimonial-carousel {
+    overflow: hidden;
+    border-radius: 16px;
+    margin: 0 auto;
+    max-width: 1100px;
+}
+
+.testimonial-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.testimonial-slide {
+    min-width: 50%;
+    padding: 0 8px;
+}
+
+.testimonial-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 35px 30px;
+    box-shadow: 0 10px 30px rgba(5, 38, 78, 0.08);
+    position: relative;
+    border-top: 4px solid #E4C01F;
+}
+
+.testimonial-card::before {
+    content: '\201C';
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 60px;
+    color: rgba(228, 192, 31, 0.15);
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+.testimonial-stars {
+    margin-bottom: 16px;
+}
+
+.testimonial-stars i {
+    color: #E4C01F;
+    font-size: 16px;
+    margin-right: 2px;
+}
+
+.testimonial-text {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.75;
+    margin-bottom: 22px;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+.author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #05264E, #0a3a6b);
+    color: #E4C01F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.author-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #05264E;
+    margin-bottom: 2px;
+}
+
+.author-role {
+    font-size: 13px;
+    color: #888;
+}
+
+.testi-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    color: #05264E;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.testi-btn:hover {
+    background: #E4C01F;
+    color: #05264E;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.testi-prev {
+    left: -20px;
+}
+
+.testi-next {
+    right: -20px;
+}
+
+.testi-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.testi-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testi-dot.active {
+    background: #E4C01F;
+    transform: scale(1.3);
+}
+
+@media (max-width: 768px) {
+    .testimonial-slide {
+        min-width: 100%;
+    }
+    .testimonial-card {
+        padding: 25px 20px;
+    }
+    .testi-prev {
+        left: 5px;
+    }
+    .testi-next {
+        right: 5px;
+    }
+    .testi-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 32px;
+    }
+    
+    .stat-card {
+        padding: 20px;
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .stat-icon i {
+        font-size: 28px;
+    }
+    
+    .stat-content h3 {
+        font-size: 24px;
+    }
+    
+    .action-card, .facility-card, .info-card {
+        padding: 25px;
+    }
+    
+    .welcome-buttons {
+        flex-direction: column;
+    }
+    
+    .btn-primary-custom, .btn-secondary-custom {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .gis-legacy-section {
+        padding: 50px 0;
+    }
+    .gis-legacy-title {
+        font-size: 28px;
+    }
+    .gis-legacy-desc {
+        font-size: 14px;
+    }
+    .gis-stat-number {
+        font-size: 28px;
+    }
+    .gis-stat-number span {
+        font-size: 22px;
+    }
+    .gis-stat-icon {
+        width: 48px;
+        height: 48px;
+    }
+    .gis-stat-icon i {
+        font-size: 20px;
+    }
+    
+    .gis-facilities-section {
+        padding: 50px 0;
+    }
+    .gis-fac-title {
+        font-size: 28px;
+    }
+    .gis-fac-subtitle {
+        font-size: 14px;
+    }
+    .gis-fac-card {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .gis-fac-card-img {
+        height: 180px;
+    }
+    .gis-fac-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+    .gis-fac-btn {
+        padding: 14px 28px;
+        font-size: 14px;
+    }
+}
+</style>
+
+<script>
+(function() {
+    const track = document.querySelector('.carousel-track');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const indicators = document.querySelectorAll('.indicator');
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let autoPlayInterval;
+
+    function goToSlide(index) {
+        currentIndex = (index + totalSlides) % totalSlides;
+        track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+        indicators.forEach((ind, i) => {
+            ind.classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    function nextSlide() {
+        goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+        goToSlide(currentIndex - 1);
+    }
+
+    function startAutoPlay() {
+        autoPlayInterval = setInterval(nextSlide, 4000);
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayInterval);
+        startAutoPlay();
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', function() { nextSlide(); resetAutoPlay(); });
+    if (prevBtn) prevBtn.addEventListener('click', function() { prevSlide(); resetAutoPlay(); });
+    indicators.forEach((ind, i) => {
+        ind.addEventListener('click', function() { goToSlide(i); resetAutoPlay(); });
+    });
+
+    startAutoPlay();
+})();
+</script>
+
+<script>
+(function() {
+    const track = document.querySelector('.testimonial-track');
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.testi-dot');
+    const prevBtn = document.querySelector('.testi-prev');
+    const nextBtn = document.querySelector('.testi-next');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let autoPlayInterval;
+
+    function goToSlide(index) {
+        currentIndex = (index + totalSlides) % totalSlides;
+        track.style.transform = 'translateX(-' + (currentIndex * 50) + '%)';
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    function startAutoPlay() {
+        autoPlayInterval = setInterval(nextSlide, 5000);
+    }
+
+    function resetAutoPlay() {
+        clearInterval(autoPlayInterval);
+        startAutoPlay();
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', function() { nextSlide(); resetAutoPlay(); });
+    if (prevBtn) prevBtn.addEventListener('click', function() { prevSlide(); resetAutoPlay(); });
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', function() { goToSlide(i); resetAutoPlay(); });
+    });
+
+    startAutoPlay();
+})();
+</script>
+
+<script>
+(function() {
+    const track = document.getElementById('facTrack');
+    const prevBtn = document.getElementById('facPrev');
+    const nextBtn = document.getElementById('facNext');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    function getScrollAmount() {
+        const card = track.querySelector('.gis-fac-card');
+        if (!card) return 300;
+        return card.offsetWidth + 24;
+    }
+
+    prevBtn.addEventListener('click', function() {
+        track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', function() {
+        track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+    });
+})();
+</script>
+
+<?php require_once('footer.php') ?>

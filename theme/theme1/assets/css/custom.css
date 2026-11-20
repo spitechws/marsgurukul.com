@@ -637,8 +637,8 @@ section.why-choose .choose-list .list-cnt h3 span {
 
 @media only screen and (max-width: 600px) {
   #carouselExampleControls .carousel-item img {
-    width: 412px;
-    height: 160px;
+    width: 100%;
+    height: auto;
   }
 
   .news-sec h2 {

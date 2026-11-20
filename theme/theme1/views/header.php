@@ -74,73 +74,125 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 </head>
 
-<!-- The social media icon bar -->
-<div class="icon-bar" style="z-index:100;">
-    <a target="_blank" href="<?php echo config_item('facebook') ?>" class="facebook"><i class="fa fa-facebook"></i></a>
-    <a target="_blank" href="https://api.whatsapp.com/send?phone=%208184071000&text=Hello,%20I%20have%20a%20question%20about" class="whatsapp"><i class="fa fa-whatsapp"></i></a>
-    <a target="_blank" href="https://www.instagram.com/gurukul_international_school/" class="instagram"><i class="fa-brands fa-instagram"></i></a>
-    <a target="_blank" href="<?php echo config_item('youtube'); ?>" class="youtube"><i class="fa fa-youtube"></i></a>
+<!-- Social Sidebar -->
+<div class="gis-social-sidebar">
+    <a target="_blank" href="<?php echo config_item('facebook') ?>" class="gis-social-item" title="Facebook">
+        <i class="fa fa-facebook-f"></i>
+        <span class="gis-social-label">Facebook</span>
+    </a>
+    <a target="_blank" href="https://api.whatsapp.com/send?phone=%208184071000&text=Hello,%20I%20have%20a%20question%20about" class="gis-social-item" title="WhatsApp">
+        <i class="fa fa-whatsapp"></i>
+        <span class="gis-social-label">WhatsApp</span>
+    </a>
+    <a target="_blank" href="https://www.instagram.com/gurukul_international_school/" class="gis-social-item" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+        <span class="gis-social-label">Instagram</span>
+    </a>
+    <a target="_blank" href="<?php echo config_item('youtube'); ?>" class="gis-social-item" title="YouTube">
+        <i class="fa fa-youtube"></i>
+        <span class="gis-social-label">YouTube</span>
+    </a>
 </div>
 <style>
-    .icon-bar {
-        position: fixed;
-        top: 50%;
-        -webkit-transform: translateY(-50%);
-        -ms-transform: translateY(-50%);
-        transform: translateY(-50%);
+.gis-social-sidebar {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0 12px 12px;
+}
+.gis-social-item {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #05264E;
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 12px 0 0 12px;
+    transition: all 0.3s ease;
+    box-shadow: -3px 3px 12px rgba(5,38,78,0.2);
+}
+.gis-social-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #E4C01F, #f0d040);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 12px 0 0 12px;
+}
+.gis-social-item:hover::before {
+    opacity: 1;
+}
+.gis-social-item:hover {
+    box-shadow: -5px 5px 20px rgba(5,38,78,0.3);
+    transform: translateX(-4px);
+}
+.gis-social-item:hover i {
+    color: #05264E;
+}
+.gis-social-item i {
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+.gis-social-label {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(8px);
+    background: #05264E;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -3px 3px 12px rgba(5,38,78,0.2);
+}
+.gis-social-label::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 5px solid #05264E;
+}
+.gis-social-item:hover .gis-social-label {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+@media (max-width: 768px) {
+    .gis-social-sidebar {
+        padding: 8px 0 8px 8px;
+        gap: 4px;
     }
-
-    .icon-bar a {
-        display: block;
-        text-align: center;
-        padding: 16px;
-        transition: all 0.3s ease;
-        color: white;
-        font-size: 20px;
+    .gis-social-item {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+        border-radius: 8px 0 0 8px;
     }
-
-    .icon-bar a:hover {
-        background-color: #000;
+    .gis-social-label {
+        font-size: 11px;
+        padding: 5px 10px;
     }
-
-    .facebook {
-        background: #3B5998;
-        color: white;
-    }
-
-    .whatsapp {
-        background: #25D366;
-        color: white;
-    }
-
-    .instagram {
-        background: #C13584;
-        color: white;
-    }
-
-
-    .youtube {
-        background: #bb0000;
-        color: white;
-    }
-</style>
-<style>
-    .sidebar {
-        position: fixed;
-        top: 50%;
-        right: 0;
-        transform: translateY(-50%);
-        text-align: center;
-    }
-
-    .sidebar-button {
-        display: block;
-        margin: 0 auto;
-    }
-
-    .close :hover {
-        color: red !important;
-    }
+}
 </style>
 
 
