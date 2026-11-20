@@ -24,13 +24,15 @@ class Uploads_model extends MY_Model
         if ($this->form_validation->run()) {
             $title = $this->input->post('title');
             $category = $this->input->post('category');
+            $class = $this->input->post('class'); // Get class from form
             $pdf_file = fileUpload('file_name');
             if ($pdf_file['status']) {
                 $aInput = array(
                     "module" => $module,
                     "file_name" => $pdf_file['file'],
                     "title" => filterValue($title),
-                    "category" => filterValue($category)
+                    "category" => filterValue($category),
+                    "class" => filterValue($class) // Save class
                 );
                 $_POST['rowId'] = $editId;
                 $lastId = parent::save($this->getTable(), $aInput, 'id');
@@ -47,19 +49,29 @@ class Uploads_model extends MY_Model
 
     public function uploadSingle()
     {
-        $prospectus = fileUpload('prospectus', 'site_settings');
-        $fees_structure = fileUpload('fees_structure', 'site_settings');
-        $mess_fees = fileUpload('mess_fees', 'site_settings');
-        $academic_calendar = fileUpload('academic_calendar', 'site_settings');
-        $cbsc_mandatory_disclosure = fileUpload('cbsc_mandatory_disclosure', 'site_settings');
-        $aInput = array(
-            "mess_fees" => $mess_fees['file'],
-            "prospectus" => $prospectus['file'],
-            "fees_structure" => $fees_structure['file'],
-            "academic_calendar" => $academic_calendar['file'],
-            "cbsc_mandatory_disclosure" => $cbsc_mandatory_disclosure['file'],
-        );
-        foreach ($aInput as $key => $value) {
+        $keys = array_keys(UPLOAD_SINGLE_PDF);
+        $uploaded = [];
+        $errors = [];
+        foreach ($keys as $key) {
+            $result = fileUpload($key, 'site_settings');
+            if (empty($result['status'])) {
+                // Only report an error when the user actually tried to send a file
+                // for this field (a real upload failure), not on untouched fields.
+                if (!empty($_FILES[$key])) {
+                    $errors[] = UPLOAD_SINGLE_PDF[$key] . ': ' . $result['file'];
+                }
+                continue;
+            }
+            $uploaded[$key] = $result['file'];
+        }
+
+        if (!empty($errors)) {
+            $this->response['msg'] = implode('<br>', $errors);
+            $this->response['is_error'] = 1;
+            return $this->response;
+        }
+
+        foreach ($uploaded as $key => $value) {
             $aWhere = ["name" => $key];
             $row = get_row('config', $aWhere);
             if (empty($row->name)) {

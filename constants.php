@@ -74,6 +74,7 @@ const APP_SETTINGS = [
     'results_link' => 'Results Link',
     'facebook' => 'Facebook',
     'youtube' => 'Youtube',
+    'popup_active' => 'Popup Active (1=Yes, 0=No)',
 ];
 
 const UPLOAD_SINGLE_PDF = [
@@ -87,13 +88,20 @@ const UPLOAD_SINGLE_PDF = [
 const CONSTACT_DESIGNATION_LIST = [
     'president' => 'President',
     'vice_president' => 'Vice President',
-    'princpal' => 'Princpal',
+    'principal' => 'Principal',
     'administrator' => 'Administrator',
     'secretary' => 'Secretary',
     'tresurer' => 'Tresurer',
     'director' => 'Director',
+    'academic_incharge' => 'Academic Incharge',
+    'wing_incharge' => 'Wing Incharge',
     'hod' => 'HOD',
     'teacher' => 'Teacher',
+];
+
+const STAFF_SECTION_LIST = [
+    'academic' => 'Academic',
+    'administration' => 'Administration',
 ];
 
 const DEPARTMENT_LIST = [

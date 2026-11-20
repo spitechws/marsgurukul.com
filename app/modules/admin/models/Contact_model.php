@@ -53,6 +53,7 @@ class Contact_model extends MY_Model
             $mobile = $this->input->post('mobile');
             $message = $this->input->post('message');
             $subject = $this->input->post('subject');
+            $staff_section = $this->input->post('staff_section');
 
             $photo = fileUpload('photo', 'contact');
             $photo = $photo['status'] ? $photo['file'] : '';
@@ -67,6 +68,7 @@ class Contact_model extends MY_Model
                 "mobile" => $mobile,
                 "designation" => filterValue($designation),
                 "subject" => $subject,
+                "staff_section" => $staff_section,
             );
             $_POST['rowId'] = $editId;
             $lastId = $this->save($this->getTable(), $aInput, 'id');

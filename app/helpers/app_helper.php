@@ -47,14 +47,21 @@ function site_developed_by()
 
 function site_logo()
 {
-    $img_name = 'site_settings/' . config_item('site_logo');
-    $attribute = array(
-        "height" => config_item('logo_height'),
-        "width" => config_item('logo_width'),
-        "alt" => config_item('site_logo'),
-        "class" => "site-logo"
-    );
-    echo showImage($img_name, $attribute);
+    $logo = config_item('site_logo');
+    $width = config_item('logo_width') ?: '200';
+    $height = config_item('logo_height') ?: '60';
+    $alt = config_item('site_name') ?: 'Logo';
+
+    if (empty($logo)) {
+        $img_src = config_item('media_url') . 'default/no-image.jpg';
+    } else {
+        $img_src = config_item('media_url') . 'site_settings/' . $logo;
+        $img_path = config_item('media_path') . '/site_settings/' . $logo;
+        if (!file_exists($img_path)) {
+            $img_src = config_item('media_url') . 'default/no-image.jpg';
+        }
+    }
+    echo '<img src="' . $img_src . '" height="' . $height . '" width="' . $width . '" alt="' . $alt . '" class="site-logo" />';
 }
 
 function site_favicon()
@@ -94,4 +101,39 @@ function pdfCategory($category)
         'academic_calendar' => $academicCalendar,
     ];
     return $data[$category];
+}
+
+/**
+ * Get class list for student zone
+ * Returns array of class values and display names
+ */
+function getClassList()
+{
+    return [
+        'play_group' => 'Play Group',
+        'nursery' => 'Nursery',
+        'kg1' => 'KG1',
+        'kg2' => 'KG2',
+        'class_1' => 'Class 1',
+        'class_2' => 'Class 2',
+        'class_3' => 'Class 3',
+        'class_4' => 'Class 4',
+        'class_5' => 'Class 5',
+        'class_6' => 'Class 6',
+        'class_7' => 'Class 7',
+        'class_8' => 'Class 8',
+        'class_9' => 'Class 9',
+        'class_10' => 'Class 10',
+        'class_11' => 'Class 11',
+        'class_12' => 'Class 12',
+    ];
+}
+
+/**
+ * Get class display name from class value
+ */
+function getClassName($classValue)
+{
+    $classes = getClassList();
+    return isset($classes[$classValue]) ? $classes[$classValue] : $classValue;
 }

@@ -17,6 +17,7 @@ $aAdmin = [
     "admin_gallery",
     "admin_banner",
     'admin_post',
+    'admin_current_openings',
 ];
 
 $aAdmin = array_merge($aAdmin, array_keys(MODULES));
@@ -31,5 +32,5 @@ foreach ($aAdmin as $controller) {
 $route["home_ajax/(:any)"] = "home/Home_ajax/$1";
 $route["home_ajax"] = "home/Home_ajax/index/";
 
-$str_admin = implode("|", $aAdmin);
+$str_admin = implode("|", array_map(function ($c) { return preg_quote($c, '#') . '(/|$)'; }, $aAdmin));
 $route['^(?!' . $str_admin . ').*'] = "home/$0";
