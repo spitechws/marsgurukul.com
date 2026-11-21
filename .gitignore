@@ -23,6 +23,7 @@ bin-release/
 #media files
 
 !media/.keep
+!media/site_settings/.keep
 .scannerwork
 
 vendor
